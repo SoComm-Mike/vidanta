@@ -678,6 +678,10 @@ function syUpload(){const u={};LOG.forEach(e=>{const c=Object.assign({},e);delet
 function syBegin(code,name){const u=syUpload();if(!syJoin)u['info/started']=Date.now();SY={code,name:name||''};store.set('sync',SY);SV={};store.set('syncsv',SV);OUT=[];if(Object.keys(u).length)OUT.push({k:nk(),u});store.set('syncout',OUT);syJoin=null;syStart();syView();syRefresh()}
 function syStop(){syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
 function syNorm(v){const c=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length>=6&&c.length<=16?syGroup(c):''}
+function isIOS(){return/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)}
+function isPhone(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+function homeSteps(){const i='<b>iPhone:</b> tap Share (the square with an arrow), then <b>Add to Home Screen</b>.',a='<b>Android:</b> tap the ⋮ menu, then <b>Install app</b> or <b>Add to Home screen</b>.';return isIOS()?i:/Android/.test(navigator.userAgent)?a:i+'<br>'+a}
+function syInvite(){share('Vidanta trip spending',`Join my Vidanta trip spending. Open this link, add the guide to your home screen (iPhone: Share, then Add to Home Screen. Android: menu, then Install app), then open it from your home screen and enter trip code ${SY.code} in the setup guide.`,'j='+SY.code)}
 function syStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 let syErr='',syChecking=false,syTyped='',syNameT=null;
 function syName(){const v=(syNameT!=null?syNameT:(SY&&SY.name)||store.get('myname','')).trim().slice(0,20);return v}
@@ -689,14 +693,14 @@ async function syJoinCode(){const inp=$('#sycode');syTyped=inp?inp.value:'';if(s
  catch(e){syChecking=false;syErr="Couldn't check the code. Make sure you're online and try again.";render()}}
 function syJoinBox(){return`<label class="jlbl" for="sycode">Have a trip code?</label><div class="jrow"><input id="sycode" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20" value="${esc(syTyped)}" aria-describedby="syerr"><button id="syjoincode"${syChecking?' disabled':''}>${syChecking?'Checking…':'Join'}</button></div>${syErr?`<p class="jerr" id="syerr" role="alert">${esc(syErr)}</p>`:''}`}
 function syHTML(){if(!DBURL)return'';
- if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to share trip spending. When either of you closes out a tab, it shows up on both phones. Your running tab and favorites stay your own.</p>${syNameBox(false)}${syErr?`<p class="jerr" role="alert">${esc(syErr)}</p>`:''}<div class="tabact"><button class="close" id="syjoin">Join ${syStandalone()?'shared tab':'here in the browser'}</button><button class="clr" id="synot">Not now</button></div>${syStandalone()?'':`<div class="jtip"><p class="meta" style="margin:0 0 10px">Added the guide to your home screen? Join there instead, since links open in the browser, not the app. Open the Vidanta app, go to your tab, and enter trip code <b>${esc(syJoin)}</b>.</p><button class="clr" id="sycopy">Copy code</button></div>`}</section>`;
+ if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to share trip spending. When either of you closes out a tab, it shows up on both phones. Your running tab and favorites stay your own.</p>${syNameBox(false)}${syErr?`<p class="jerr" role="alert">${esc(syErr)}</p>`:''}<div class="tabact"><button class="close" id="syjoin">Join ${syStandalone()?'shared tab':'here in the browser'}</button><button class="clr" id="synot">Not now</button></div>${syStandalone()?'':`<div class="jtip"><p class="meta" style="margin:0 0 10px"><b>Best way:</b> add the guide to your home screen first, then open it from there and enter trip code <b>${esc(syJoin)}</b> in the setup guide. Links always open in the browser, and the home-screen app keeps its own copy, so joining here won't carry over.<br><br>${homeSteps()}</p><button class="clr" id="sycopy">Copy code</button></div>`}</section>`;
  if(!SH())return`<section class="sec share"><h3>Share trip spending</h3><p class="meta">Each phone keeps its own running tab. When either of you closes one out, it shows up in trip spending on both phones, with your name on it. Favorites stay on each phone. No sign-in needed.</p>${syNameBox(false)}<div class="tabact" style="margin-top:12px"><button class="close" id="systart">Start sharing</button></div>${syJoinBox()}</section>`;
  const n=OUT.length,stx=n?(navigator.onLine===false||!syLive?`Offline. ${n} change${n==1?'':'s'} will sync when you're back online.`:`Saving ${n} change${n==1?'':'s'}…`):syLive?'Trip spending is shared and up to date':'Trip spending is shared. Offline, showing the last saved version.';
  return`<section class="sec share"><div class="sys"><span class="sdot ${n?'wait':syLive?'ok':'off'}" aria-hidden="true"></span><span>${stx}</span></div><div class="tabact"><button class="close" id="syinv">Invite another phone</button><button class="clr" id="systop">${syLeave?'Tap again to stop':'Stop sharing here'}</button></div>${SY.name&&syNameT==null?`<p class="note">Your close-outs are labeled <b>${esc(SY.name)}</b>. <button class="golink" id="syrename">Change</button></p>`:`${syNameBox(true)}${SY.name?'':'<p class="note">Add your name so trip spending shows whose meal it was.</p>'}`}${syErr?`<p class="jerr" role="alert">${esc(syErr)}</p>`:''}<p class="note">Trip code ${esc(SY.code)}. Anyone with the code can see and add to your trip spending, so only share it with people on the trip.</p></section>`}
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='5dc9a89031b5';let updShown=false,updLast=0;
+const BUILD='8c078f9d5729';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -705,11 +709,13 @@ setTimeout(updCheck,3000);setInterval(()=>{if(!document.hidden){updLast=0;updChe
 
 // ===== First-run setup guide: where you're staying, your name, sharing =====
 const W={s:1,err:'',busy:false},HASH0=location.hash;
-function wOpen(){W.s=1;W.err='';W.busy=false;$('#wsheet').hidden=false;wRender()}
-function wClose(){$('#wsheet').hidden=true;store.set('welcomed',true);store.set('towerAsked',true);render()}
+function wInstallFirst(){return isPhone()&&!syStandalone()}
+function wOpen(){W.s=wInstallFirst()?0:1;W.err='';W.busy=false;$('#wsheet').hidden=false;wRender()}
+function wClose(){$('#wsheet').hidden=true;if(W.s!==0){store.set('welcomed',true);store.set('towerAsked',true)}render()}
 function wName(){return(store.get('myname','')||(SY&&SY.name)||'').trim()}
 function wRender(){const el=$('#win');if(!el)return;let h='';const sa=syStandalone(),err=W.err?`<p class="jerr" role="alert">${esc(W.err)}</p>`:'';
- if(W.s==1)h=`<p class="wstep">Step 1 of 3</p><h2 id="wh">Welcome to the Vidanta Resort Guide</h2><p class="meta">Every restaurant, bar, spa and golf course at Vidanta Nuevo Vallarta, with menus, prices and what's open now. Three quick questions and you're set.</p><h3>Where are you staying?</h3><p class="meta">So the guide can show how far each spot is. You can change it anytime.</p><div class="tlist">${TOWERS.map(([c,l])=>`<button data-wt="${c}" aria-pressed="${c==st.tower}"><span>${esc(l)}</span>${c==st.tower?'<span>✓</span>':''}</button>`).join('')}</div><button class="tskip" id="wnext">${st.tower?'Next':'Skip'}</button>`;
+ if(W.s==0)h=`<h2 id="wh">Add the guide to your home screen first</h2><p class="meta">It opens full screen like an app and works offline, even on resort Wi-Fi. The home-screen app keeps its own settings, separate from this browser, so set it up there and you only do it once.</p><h3>How</h3><p class="meta">${homeSteps()}</p><p class="meta">Then open <b>Vidanta</b> from your home screen. This setup guide will be waiting there.</p><button class="tskip" id="wbrowser">Continue in the browser instead</button>`;
+ else if(W.s==1)h=`<p class="wstep">Step 1 of 3</p><h2 id="wh">Welcome to the Vidanta Resort Guide</h2><p class="meta">Every restaurant, bar, spa and golf course at Vidanta Nuevo Vallarta, with menus, prices and what's open now. Three quick questions and you're set.</p><h3>Where are you staying?</h3><p class="meta">So the guide can show how far each spot is. You can change it anytime.</p><div class="tlist">${TOWERS.map(([c,l])=>`<button data-wt="${c}" aria-pressed="${c==st.tower}"><span>${esc(l)}</span>${c==st.tower?'<span>✓</span>':''}</button>`).join('')}</div><button class="tskip" id="wnext">${st.tower?'Next':'Skip'}</button>`;
  else if(W.s==2)h=`<p class="wstep">Step 2 of 3</p><h2 id="wh">What's your name?</h2><p class="meta">If you share trip spending with others, your meals are labeled with it. Otherwise it just stays on this phone.</p><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike" value="${esc(wName())}" aria-label="Your name"></div><div class="wbtns"><button class="close" id="wsavename">Next</button></div><button class="tskip" id="wskipname">Skip</button>`;
  else if(W.s==3){if(SH())h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">You're already sharing</h2><p class="meta">This phone shares trip spending with trip code <b>${esc(SY.code)}</b>. Invite more people anytime from the bottom of your tab.</p><div class="wbtns"><button class="close" id="wfinish">Next</button></div>`;
   else h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Traveling with others?</h2><p class="meta">Share trip spending so everyone sees what's been spent. Each person keeps their own running tab, and when someone closes theirs out, it shows up for everyone with their name on it.</p>${wName()?'':`<label class="jlbl first" for="wname">Your name (needed to share)</label><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike"></div>`}<div class="wopt"><button id="wstart">Start a shared trip<small>You get a short code to send to the others.</small></button><button id="wjoinmode">I have a trip code<small>Someone already started one and sent you a code.</small></button><button id="wsolo">Just me for now<small>You can start sharing later from your tab.</small></button></div>${err}`}
@@ -726,13 +732,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(!b.closest('#wsheet'))return;
  if(b.dataset.wt){st.tower=b.dataset.wt;store.set('tower',st.tower);W.s=2;wRender();return}
  if(b.id=='wnext'){W.s=2;wRender();return}
+ if(b.id=='wbrowser'){W.s=1;wRender();return}
  if(b.id=='wsavename'){wTakeName();W.s=3;W.err='';wRender();return}
  if(b.id=='wskipname'){W.s=3;W.err='';wRender();return}
  if(b.id=='wstart'){const name=wTakeName();if(!name){W.err='Add your name first, so your meals are labeled.';wRender();return}syJoin=null;syBegin(mkCode(),name);W.s=32;wRender();return}
  if(b.id=='wjoinmode'){wTakeName();W.s=31;W.err='';wRender();return}
  if(b.id=='wjoin'){wDoJoin();return}
  if(b.id=='wback'){W.s=3;W.err='';wRender();return}
- if(b.id=='winvite'){share('Vidanta trip spending',`Share trip spending with me in the Vidanta guide: open the setup guide or your tab and enter trip code ${SY.code}. Don't have the guide yet? Use this link:`,'j='+SY.code);return}
+ if(b.id=='winvite'){syInvite();return}
  if(b.id=='wsolo'||b.id=='wfinish'){W.s=4;W.err='';wRender();return}
  if(b.id=='wdone'){wClose();return}});
 document.addEventListener('keydown',e=>{if($('#wsheet').hidden)return;if(e.key=='Escape')wClose();if(e.key=='Enter'&&e.target.id=='wcode'){e.preventDefault();wDoJoin()}if(e.key=='Enter'&&e.target.id=='wname'&&W.s==2){e.preventDefault();$('#wsavename').click()}});
@@ -891,7 +898,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.id=='updx'){$('#upd').hidden=true;return}
   if(b.id=='tabclose'){closeTab();render();return}
   if(b.id=='systart'){if(syNeedName())return;store.set('myname',syName());syBegin(mkCode(),syName());syNameT=null;syErr='';toast('Sharing is on');render();return}
-  if(b.id=='syinv'){share('Vidanta trip spending',`Share trip spending with me in the Vidanta guide: open your tab and enter trip code ${SY.code}. Don't have the guide yet? Use this link:`,'j='+SY.code);return}
+  if(b.id=='syinv'){syInvite();return}
   if(b.id=='syjoincode'){syJoinCode();return}
   if(b.id=='sycopy'){navigator.clipboard.writeText(syJoin).then(()=>toast('Code copied'),()=>toast(syJoin));return}
   if(b.id=='syjoin'){if(syNeedName())return;store.set('myname',syName());syBegin(syJoin,syName());syNameT=null;syErr='';toast('Joined shared trip spending');render();return}
