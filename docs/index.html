@@ -219,6 +219,8 @@ body.hastab main{padding-bottom:100px}
 .pickc{margin-top:10px;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:2px solid var(--coral);background:var(--chip)}
 .pickc small{color:var(--mute)}.pickc b{font:700 22px Fraunces,Georgia,serif}.pickc span{color:var(--mute);font-size:14px}
 .pickc .go{align-self:flex-start;margin-top:8px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+/* Share buttons are hidden for now: links open in the browser, not the home-screen app. Delete this line to bring them back. */
+.shr{display:none!important}
 .shr{flex:none;border:0;background:none;color:var(--mute);cursor:pointer;padding:7px;width:32px;height:32px;grid-column:4;grid-row:2;align-self:start;justify-self:center}
 .shr svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .shr.big{width:44px;height:44px;padding:11px}
@@ -718,7 +720,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='d87a97aeb961';let updShown=false,updLast=0;
+const BUILD='6f93645ca2e5';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
