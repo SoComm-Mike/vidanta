@@ -672,7 +672,7 @@ function sunLine(){const el=$('#sun');if(!el)return;try{const t=Date.now(),[y,m,
  else if(c<S){const left=S-c;h=`<span>${SUNUP}Sunrise ${fm(R)}</span><span${left<=60?' class="gold"':''}>${SUNDN}Sunset ${fm(S)} <small>${left<=60?'golden hour, ':''}in ${dur(left)}</small></span>`}
  else h=`<span>${SUNDN}Sunset was ${fm(S)}</span><span>${SUNUP}Sunrise tomorrow ${fm(R2)}</span>`;
  el.innerHTML=h;el.setAttribute('aria-label',el.textContent)}catch(e){el.innerHTML=''}}
-const WXU='https://api.open-meteo.com/v1/forecast?latitude='+SUNLL[0]+'&longitude='+SUNLL[1]+'&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FBahia_Banderas&temperature_unit=fahrenheit&forecast_days=3';
+const WXU='https://api.open-meteo.com/v1/forecast?latitude='+SUNLL[0]+'&longitude='+SUNLL[1]+'&current=temperature_2m,weather_code,is_day&hourly=weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FBahia_Banderas&temperature_unit=fahrenheit&forecast_days=3';
 const WXI={sun:'<circle cx="12" cy="12" r="4.2" stroke="#ffd36a" fill="#ffd36a"/><path stroke="#ffd36a" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
  moon:'<path stroke="#fdf2c8" fill="#fdf2c8" d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
  cloud:'<path stroke="#fff" fill="rgba(255,255,255,.92)" d="M7 18.5h10a3.8 3.8 0 0 0 .4-7.6A5.5 5.5 0 0 0 6.8 12 3.3 3.3 0 0 0 7 18.5z"/>',
@@ -685,16 +685,22 @@ function wxSvg(c,day){const k=wxKind(c)[0],sm=day?WXI.sun:WXI.moon,cl=WXI.cloud;
  return`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`}
 function wxGet(){try{return JSON.parse(localStorage.getItem('vid.wx')||'null')}catch(e){return null}}
 let wxI=0,wxN=0;
-function wxDay(dy,j,label,cur,c){const T=x=>Math.round(x)+'°',code=cur?c.weather_code:dy.weather_code[j],p=dy.precipitation_probability_max?.[j];
+// The daily code is the day's worst hour (an hour of dawn fog makes the whole day "Foggy"),
+// so describe the day from its 9am to 6pm hours: rain if it rains for 2+ hours, otherwise the most common sky.
+function wxDayCode(d,j){try{const h=d.hourly,day=d.daily.time[j];if(!h||!h.time)return d.daily.weather_code[j];
+ const cs=h.time.map((t,k)=>[t,h.weather_code[k]]).filter(([t,c])=>t.startsWith(day)&&+t.slice(11,13)>=9&&+t.slice(11,13)<=18&&c!=null).map(x=>x[1]);
+ if(!cs.length)return d.daily.weather_code[j];const wet=cs.filter(c=>c>=51);if(wet.length>=2)return Math.max(...wet);
+ const dry=cs.filter(c=>c<51),n={};dry.forEach(c=>{const k=c<=1?1:c;n[k]=(n[k]||0)+1});let best=1,bn=-1;Object.entries(n).forEach(([k,v])=>{if(+k>=45&&v<dry.length/2)return;if(v>bn||(v==bn&&+k<best)){best=+k;bn=v}});return best}catch(e){return d.daily.weather_code[j]}}
+function wxDay(dy,j,label,cur,c,d){const T=x=>Math.round(x)+'°',code=cur?c.weather_code:wxDayCode(d,j),p=dy.precipitation_probability_max?.[j];
  return`<span class="wxday">${label}</span><span>${wxSvg(code,cur?!!c.is_day:true)}${cur?`<b class="now">${T(c.temperature_2m)}</b>`:''}${esc(wxKind(code)[1])}</span><span>H ${T(dy.temperature_2m_max[j])} <small>/</small> L ${T(dy.temperature_2m_min[j])}</span>${p>=20?`<span class="rain">${p}% rain</span>`:''}`}
 function wxShow(){const el=$('#wx');if(!el)return;const w=wxGet();if(!w||!w.d||Date.now()-w.t>36*3600e3){el.innerHTML='';wxN=0;return}
  try{const d=w.d,dy=d.daily,[y,m,dd]=ymdBB(Date.now()),key=`${y}-${String(m).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,i=dy.time.indexOf(key);if(i<0){el.innerHTML='';wxN=0;return}
   const c=now().t,[,S]=sunRS(y,m,dd),late=c>=minBB(S)+60,cur=!late&&d.current&&Date.now()-w.t<3*3600e3,stale=Date.now()-w.t>3*3600e3;
   const wd=j=>new Date(dy.time[j]+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
   const sl=[];
-  if(!late)sl.push(wxDay(dy,i,'Today',cur,d.current));
-  if(dy.time[i+1])sl.push(wxDay(dy,i+1,'Tomorrow',false));
-  if(late&&dy.time[i+2])sl.push(wxDay(dy,i+2,wd(i+2),false));
+  if(!late)sl.push(wxDay(dy,i,'Today',cur,d.current,d));
+  if(dy.time[i+1])sl.push(wxDay(dy,i+1,'Tomorrow',false,null,d));
+  if(late&&dy.time[i+2])sl.push(wxDay(dy,i+2,wd(i+2),false,null,d));
   if(!sl.length){el.innerHTML='';wxN=0;return}
   const asof=stale?`<small>as of ${new Date(w.t).toLocaleTimeString('en-US',{timeZone:'America/Bahia_Banderas',hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase()}</small>`:'';
   wxN=sl.length;if(wxI>=wxN)wxI=0;
