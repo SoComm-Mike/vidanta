@@ -1,0 +1,16 @@
+{
+ "name": "Vidanta Menus",
+ "short_name": "Vidanta",
+ "description": "Every menu at Vidanta Nuevo Vallarta, with prices, hours and a resort map.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b5f68",
+ "theme_color": "#0b5f68",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

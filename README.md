@@ -8,13 +8,15 @@ Live site: https://socomm-mike.github.io/vidanta/
 
 - `docs/` is the published site (GitHub Pages serves this folder).
 - `vidanta/` holds the source: `template.html`, one JSON file per venue, logos and the map image.
-- `build.py` combines them into a single page.
+- `vidanta/web/` holds the app icon, manifest and offline service worker.
+- `build.py` combines the source into a single page; `publish.sh` builds it and copies everything into `docs/`.
 
 ## Updating
 
 ```
-python3 build.py vidanta
-cp vidanta/index.html vidanta/map.jpg docs/
+./publish.sh
 ```
+
+When `map.jpg` or the icons change, bump the cache name in `vidanta/web/sw.js` (`vidanta-v1` to `vidanta-v2`) so phones pick up the new files.
 
 Then commit and push. Pages updates within a minute or two.
