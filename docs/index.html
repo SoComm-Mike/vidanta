@@ -89,6 +89,12 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .share .sys{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
 .sdot{width:10px;height:10px;border-radius:50%;flex:none;background:#9aa}.sdot.ok{background:#22a06b}.sdot.wait{background:#e8a317}.sdot.off{background:#c0392b}
 .share .meta{margin-bottom:12px}
+.jrow{display:flex;gap:8px;margin-top:8px}
+.jrow input{flex:1;min-width:0;font:600 16px Inter,sans-serif;letter-spacing:.04em;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.jrow button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.jlbl{display:block;font-weight:600;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
+.jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
+.jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .gsub{margin:-4px 0 8px;color:var(--mute);font-style:italic}
 .golf .sec h3{margin-bottom:8px}
 .calls{display:grid;gap:8px}
@@ -651,15 +657,22 @@ function syStart(){if(!SH())return;syView();try{syES&&syES.close()}catch(e){}
 function syUpload(){const u={};TAB.items.forEach(t=>{for(let i=0;i<t.q;i++)u['tab/items/'+nk()]={id:t.id,o:t.o||'',p:t.p,n:t.n,v:t.v}});LOG.forEach(e=>{const c=Object.assign({},e);delete c.key;u['log/'+nk()]=c});return u}
 function syBegin(code){const u=syUpload();if(!syJoin)u['tab/meta']={tipOn:TAB.tipOn!==false,ppl:TAB.ppl||1};SY={code};store.set('sync',SY);SV={};store.set('syncsv',SV);OUT=[];if(Object.keys(u).length)OUT.push({k:nk(),u});store.set('syncout',OUT);syJoin=null;syStart();syView();syRefresh()}
 function syStop(){syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;TAB.items=TAB.items.map(t=>({id:t.id,o:t.o,p:t.p,n:t.n,v:t.v,q:t.q}));store.set('tab',{items:TAB.items,tip:15,ppl:TAB.ppl,tipOn:TAB.tipOn,tipv2:1});LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
+function syNorm(v){const c=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length==12?c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8):''}
+function syStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+let syErr='',syChecking=false,syTyped='';
+async function syJoinCode(){const inp=$('#sycode');syTyped=inp?inp.value:'';const code=syNorm(syTyped);if(!code){syErr='Trip codes have 12 letters and numbers, like kq7m-2xfp-9wta.';render();return}
+ syChecking=true;syErr='';render();try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();syChecking=false;if(!j){syErr="No shared tab has that code. Check it and try again.";render();return}syJoin=code;syTyped='';syBegin(code);toast('Joined the shared tab');render()}
+ catch(e){syChecking=false;syErr="Couldn't check the code. Make sure you're online and try again.";render()}}
+function syJoinBox(){return`<label class="jlbl" for="sycode">Have a trip code?</label><div class="jrow"><input id="sycode" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7m-2xfp-9wta" maxlength="20" value="${esc(syTyped)}" aria-describedby="syerr"><button id="syjoincode"${syChecking?' disabled':''}>${syChecking?'Checking…':'Join'}</button></div>${syErr?`<p class="jerr" id="syerr" role="alert">${esc(syErr)}</p>`:''}`}
 function syHTML(){if(!DBURL)return'';
- if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to their Vidanta tab. Joining means you'll both see the same tab and trip spending. Anything already on your tab gets added to it. Favorites stay on each phone.</p><div class="tabact"><button class="close" id="syjoin">Join shared tab</button><button class="clr" id="synot">Not now</button></div></section>`;
- if(!SH())return`<section class="sec share"><h3>Share with another phone</h3><p class="meta">Both phones see the same tab and trip spending, and changes show up on the other phone in a second or two. Favorites stay on each phone. No sign-in needed.</p><div class="tabact"><button class="close" id="systart">Start sharing</button></div></section>`;
+ if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to their Vidanta tab. Joining means you'll both see the same tab and trip spending. Anything already on your tab gets added to it. Favorites stay on each phone.</p><div class="tabact"><button class="close" id="syjoin">Join ${syStandalone()?'shared tab':'here in the browser'}</button><button class="clr" id="synot">Not now</button></div>${syStandalone()?'':`<div class="jtip"><p class="meta" style="margin:0 0 10px">Added the guide to your home screen? Join there instead, since links open in the browser, not the app. Open the Vidanta app, go to your tab, and enter trip code <b>${esc(syJoin)}</b>.</p><button class="clr" id="sycopy">Copy code</button></div>`}</section>`;
+ if(!SH())return`<section class="sec share"><h3>Share with another phone</h3><p class="meta">Both phones see the same tab and trip spending, and changes show up on the other phone in a second or two. Favorites stay on each phone. No sign-in needed.</p><div class="tabact"><button class="close" id="systart">Start sharing</button></div>${syJoinBox()}</section>`;
  const n=OUT.length,stx=n?(navigator.onLine===false||!syLive?`Offline. ${n} change${n==1?'':'s'} will sync when you're back online.`:`Saving ${n} change${n==1?'':'s'}…`):syLive?'Shared tab, up to date':'Shared tab. Offline, showing the last saved version.';
  return`<section class="sec share"><div class="sys"><span class="sdot ${n?'wait':syLive?'ok':'off'}" aria-hidden="true"></span><span>${stx}</span></div><div class="tabact"><button class="close" id="syinv">Invite another phone</button><button class="clr" id="systop">${syLeave?'Tap again to stop':'Stop sharing here'}</button></div><p class="note">Trip code ${esc(SY.code)}. Anyone with the invite link can see and change this tab, so only send it to people on the trip.</p></section>`}
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='62cf0fb69f9a';let updShown=false,updLast=0;
+const BUILD='4d62d4e5869a';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -820,9 +833,11 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.id=='updx'){$('#upd').hidden=true;return}
   if(b.id=='tabclose'){closeTab();render();return}
   if(b.id=='systart'){syBegin(mkCode());toast('Sharing is on');render();return}
-  if(b.id=='syinv'){share('Our Vidanta tab','Join our shared Vidanta tab:','j='+SY.code);return}
+  if(b.id=='syinv'){share('Our Vidanta tab',`Join our shared Vidanta tab. In the Vidanta guide, open the tab and enter trip code ${SY.code}. Don't have the guide yet? Use this link:`,'j='+SY.code);return}
+  if(b.id=='syjoincode'){syJoinCode();return}
+  if(b.id=='sycopy'){navigator.clipboard.writeText(syJoin).then(()=>toast('Code copied'),()=>toast(syJoin));return}
   if(b.id=='syjoin'){syBegin(syJoin);toast('Joined the shared tab');render();return}
-  if(b.id=='synot'){syJoin=null;render();return}
+  if(b.id=='synot'){syJoin=null;syErr='';render();return}
   if(b.id=='systop'){if(syLeave){syLeave=false;syStop();toast('Stopped sharing. A copy stays on this phone.')}else{syLeave=true;setTimeout(()=>{if(syLeave){syLeave=false;if(st.tabv)render()}},3000)}render();return}
   if(b.dataset.ldel!=null){const ix=+b.dataset.ldel;if(st.ldel===ix){if(SH()){const k=LOG[ix]&&LOG[ix].key;if(k)syOp({['log/'+k]:null})}else{LOG.splice(ix,1);logSave()}st.ldel=null}else{st.ldel=ix;setTimeout(()=>{if(st.ldel===ix){st.ldel=null;if(st.tabv)render()}},3000)}render();return}
   if(b.dataset.heat){const L=['','A little kick','Spicy','Very spicy'];let p=$('#glpop');if(!p){p=document.createElement('div');p.id='glpop';p.setAttribute('role','dialog');document.body.appendChild(p)}p.innerHTML=`<button class="x" id="glx" aria-label="Close">×</button><b>${'🌶️'.repeat(+b.dataset.heat)} ${L[+b.dataset.heat]}</b><p>Heat guide: 🌶️ a little kick, 🌶️🌶️ spicy, 🌶️🌶️🌶️ very spicy. Based on the chilies in the dish. Ask your server to tone it down if needed.</p>`;p.hidden=false;return}
@@ -859,7 +874,7 @@ document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.targe
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
 if(SH())syStart();render();sunLine();wxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
-addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}});
 if(!st.tower&&!store.get('towerAsked',false)&&!location.hash)setTimeout(()=>openTowers(true),600);
 }
 </script>
