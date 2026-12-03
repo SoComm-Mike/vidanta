@@ -17,6 +17,8 @@ Live site: https://socomm-mike.github.io/vidanta/
 ./publish.sh
 ```
 
+Each publish stamps a build id into the page and `docs/version.json`; open copies compare the two and offer a Refresh bar when a newer build is live.
+
 When `map.jpg` or the icons change, bump the cache name in `vidanta/web/sw.js` (for example `vidanta-v2` to `vidanta-v3`) so phones pick up the new files.
 
 Then commit and push. Pages updates within a minute or two.
