@@ -93,6 +93,17 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .jrow input{flex:1;min-width:0;font:600 16px Inter,sans-serif;letter-spacing:.04em;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
 .jrow button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 .jlbl{display:block;font-weight:600;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}#syrename{border:0;background:none;padding:6px 2px;margin:0;color:var(--sea);font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.guidel{text-align:center;margin:8px 0 24px}.guidel button{border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px;cursor:pointer}
+.win .wstep{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.win h3{font:600 17px Inter,sans-serif;margin:16px 0 0}
+.win .wbtns{display:flex;gap:10px;margin-top:16px;align-items:center}
+.win .wbtns .close{flex:1;min-height:50px;padding:0 18px;border-radius:12px;border:0;background:var(--sea);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.win .wopt{display:grid;gap:10px;margin:16px 0 6px}
+.win .wopt button{display:block;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;font:600 16px Inter,sans-serif}
+.win .wopt button small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:3px}
+.win .wcode{font:700 40px Inter,sans-serif;letter-spacing:.06em;text-align:center;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.win ul{margin:12px 0 0;padding-left:20px}.win li{margin:6px 0}
+.win .jrow{margin-top:10px}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -326,6 +337,8 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 <button id="favbtn" class="favbtn" aria-pressed="false" aria-label="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><span id="favn"></span></button><div class="cur" role="group" aria-label="Currency"><button id="mxn" aria-pressed="true">MXN</button><button id="usd" aria-pressed="false">USD</button></div></div>
 </div></div>
 <main id="main"></main>
+<p class="guidel"><button id="wgopen">Setup guide</button></p>
+<div id="wsheet" class="tsheet" role="dialog" aria-modal="true" aria-labelledby="wh" hidden><div class="tsin win" id="win"></div></div>
 <script>
 const DATA = /*DATA*/[];
 {
@@ -649,6 +662,7 @@ let syErr='',syChecking=false,syTyped='',syNameT=null;
 function syName(){const v=(syNameT!=null?syNameT:(SY&&SY.name)||store.get('myname','')).trim().slice(0,20);return v}
 function syNeedName(){if(syName())return false;syErr='Add your name first, so trip spending shows whose meal it was.';render();setTimeout(()=>{const n=$('#syname');n&&n.focus()},50);return true}
 function syNameBox(btn){return`<label class="jlbl first" for="syname">Your name on this phone</label><div class="jrow"><input id="syname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike" value="${esc(syNameT!=null?syNameT:(SY&&SY.name)||store.get('myname',''))}">${btn?`<button id="synamesave">Save</button>`:''}</div>`}
+async function syCheckJoin(code,name){try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j)return'No shared trip has that code. Check it and try again.';syJoin=code;store.set('myname',name);syBegin(code,name);return''}catch(e){return"Couldn't check the code. Make sure you're online and try again."}}
 async function syJoinCode(){const inp=$('#sycode');syTyped=inp?inp.value:'';if(syNeedName())return;const code=syNorm(syTyped);if(!code){syErr='Trip codes look like kq7-2xf: letters and numbers, dashes optional.';render();return}
  syChecking=true;syErr='';render();try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();syChecking=false;if(!j){syErr="No shared tab has that code. Check it and try again.";render();return}syJoin=code;syTyped='';store.set('myname',syName());syBegin(code,syName());toast('Joined shared trip spending');syNameT=null;render()}
  catch(e){syChecking=false;syErr="Couldn't check the code. Make sure you're online and try again.";render()}}
@@ -667,6 +681,40 @@ function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(locati
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
 async function updGo(){const b=$('#updgo');if(b)b.textContent='Loading…';try{await fetch('./',{cache:'reload'});await fetch('index.html',{cache:'reload'})}catch(e){}try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}
 setTimeout(updCheck,3000);setInterval(()=>{if(!document.hidden){updLast=0;updCheck()}},10*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+
+// ===== First-run setup guide: where you're staying, your name, sharing =====
+const W={s:1,err:'',busy:false},HASH0=location.hash;
+function wOpen(){W.s=1;W.err='';W.busy=false;$('#wsheet').hidden=false;wRender()}
+function wClose(){$('#wsheet').hidden=true;store.set('welcomed',true);store.set('towerAsked',true);render()}
+function wName(){return(store.get('myname','')||(SY&&SY.name)||'').trim()}
+function wRender(){const el=$('#win');if(!el)return;let h='';const sa=syStandalone(),err=W.err?`<p class="jerr" role="alert">${esc(W.err)}</p>`:'';
+ if(W.s==1)h=`<p class="wstep">Step 1 of 3</p><h2 id="wh">Welcome to the Vidanta Resort Guide</h2><p class="meta">Every restaurant, bar, spa and golf course at Vidanta Nuevo Vallarta, with menus, prices and what's open now. Three quick questions and you're set.</p><h3>Where are you staying?</h3><p class="meta">So the guide can show how far each spot is. You can change it anytime.</p><div class="tlist">${TOWERS.map(([c,l])=>`<button data-wt="${c}" aria-pressed="${c==st.tower}"><span>${esc(l)}</span>${c==st.tower?'<span>✓</span>':''}</button>`).join('')}</div><button class="tskip" id="wnext">${st.tower?'Next':'Skip'}</button>`;
+ else if(W.s==2)h=`<p class="wstep">Step 2 of 3</p><h2 id="wh">What's your name?</h2><p class="meta">If you share trip spending with others, your meals are labeled with it. Otherwise it just stays on this phone.</p><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike" value="${esc(wName())}" aria-label="Your name"></div><div class="wbtns"><button class="close" id="wsavename">Next</button></div><button class="tskip" id="wskipname">Skip</button>`;
+ else if(W.s==3){if(SH())h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">You're already sharing</h2><p class="meta">This phone shares trip spending with trip code <b>${esc(SY.code)}</b>. Invite more people anytime from the bottom of your tab.</p><div class="wbtns"><button class="close" id="wfinish">Next</button></div>`;
+  else h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Traveling with others?</h2><p class="meta">Share trip spending so everyone sees what's been spent. Each person keeps their own running tab, and when someone closes theirs out, it shows up for everyone with their name on it.</p>${wName()?'':`<label class="jlbl first" for="wname">Your name (needed to share)</label><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike"></div>`}<div class="wopt"><button id="wstart">Start a shared trip<small>You get a short code to send to the others.</small></button><button id="wjoinmode">I have a trip code<small>Someone already started one and sent you a code.</small></button><button id="wsolo">Just me for now<small>You can start sharing later from your tab.</small></button></div>${err}`}
+ else if(W.s==31)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Enter your trip code</h2><p class="meta">It looks like kq7-2xf. Dashes and capitals don't matter.</p>${wName()?'':`<div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your name" aria-label="Your name"></div>`}<div class="jrow"><input id="wcode" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20" aria-label="Trip code"><button id="wjoin"${W.busy?' disabled':''}>${W.busy?'Checking…':'Join'}</button></div>${err}<button class="tskip" id="wback">Back</button>`;
+ else if(W.s==32)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Your trip code</h2><p class="wcode">${esc(SY.code)}</p><p class="meta">Send this to everyone on the trip. In their Vidanta guide they enter it in the setup guide, or at the bottom of their tab under <b>Have a trip code?</b></p><div class="wbtns"><button class="close" id="winvite">Send invite</button></div><button class="tskip" id="wfinish">Next</button>`;
+ else h=`<h2 id="wh">You're all set</h2><ul class="meta"><li>Tap <b>+</b> next to any dish or drink to add it to your tab.</li><li>Your total shows in the bar at the bottom. Tap it to see your tab and close it out.</li><li><b>Now</b> shows what's open right now, and the map shows where everything is.</li></ul>${sa?'':`<h3>Add it to your home screen</h3><p class="meta">It opens full screen and works offline.<br><b>iPhone:</b> tap Share, then Add to Home Screen.<br><b>Android:</b> tap the ⋮ menu, then Install app.${SH()?' Shared trips work best from the home-screen app.':''}</p>`}<div class="wbtns"><button class="close" id="wdone">Start exploring</button></div>`;
+ el.innerHTML=h;el.scrollTop=0;requestAnimationFrame(()=>{const f=el.querySelector('input:not([value]),input[value=""]')||$('#wh');f&&f.focus&&f.focus({preventScroll:true})})}
+function wTakeName(){const n=$('#wname');if(n){const v=n.value.trim().slice(0,20);if(v)store.set('myname',v)}return wName()}
+async function wDoJoin(){const name=wTakeName();if(!name){W.err='Add your name first, so your meals are labeled.';wRender();return}
+ const code=syNorm($('#wcode')&&$('#wcode').value);if(!code){W.err='Trip codes look like kq7-2xf.';wRender();return}
+ W.busy=true;W.err='';wRender();const e=await syCheckJoin(code,name);W.busy=false;if(e){W.err=e;wRender();const c=$('#wcode');if(c)c.value=code;return}toast('Joined shared trip spending');W.s=4;wRender()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id=='wgopen'){wOpen();return}
+ if(!b.closest('#wsheet'))return;
+ if(b.dataset.wt){st.tower=b.dataset.wt;store.set('tower',st.tower);W.s=2;wRender();return}
+ if(b.id=='wnext'){W.s=2;wRender();return}
+ if(b.id=='wsavename'){wTakeName();W.s=3;W.err='';wRender();return}
+ if(b.id=='wskipname'){W.s=3;W.err='';wRender();return}
+ if(b.id=='wstart'){const name=wTakeName();if(!name){W.err='Add your name first, so your meals are labeled.';wRender();return}syJoin=null;syBegin(mkCode(),name);W.s=32;wRender();return}
+ if(b.id=='wjoinmode'){wTakeName();W.s=31;W.err='';wRender();return}
+ if(b.id=='wjoin'){wDoJoin();return}
+ if(b.id=='wback'){W.s=3;W.err='';wRender();return}
+ if(b.id=='winvite'){share('Vidanta trip spending',`Share trip spending with me in the Vidanta guide: open the setup guide or your tab and enter trip code ${SY.code}. Don't have the guide yet? Use this link:`,'j='+SY.code);return}
+ if(b.id=='wsolo'||b.id=='wfinish'){W.s=4;W.err='';wRender();return}
+ if(b.id=='wdone'){wClose();return}});
+document.addEventListener('keydown',e=>{if($('#wsheet').hidden)return;if(e.key=='Escape')wClose();if(e.key=='Enter'&&e.target.id=='wcode'){e.preventDefault();wDoJoin()}if(e.key=='Enter'&&e.target.id=='wname'&&W.s==2){e.preventDefault();$('#wsavename').click()}});
 
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf'].includes(cat(x.r)));
@@ -864,7 +912,7 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\
 if(SH())syStart();render();sunLine();wxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}if(e.key=='Enter'&&e.target.id=='syname'&&SH()){e.preventDefault();$('#synamesave')&&$('#synamesave').click()}});
-if(!st.tower&&!store.get('towerAsked',false)&&!location.hash)setTimeout(()=>openTowers(true),600);
+if(!store.get('welcomed',false)&&!store.get('towerAsked',false)&&!location.hash&&!HASH0)setTimeout(wOpen,500);
 }
 </script>
 <script>try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
