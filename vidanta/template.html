@@ -85,7 +85,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .maphint .lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}
 .maphint .lg:first-child{margin-left:0}
 .lg.open{background:#22c55e}.lg.soon{background:#f59e0b}.lg.closed{background:#ef4444}
-.seg{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.seg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.seg button{border-right:1px solid var(--line)!important}.seg button:nth-child(4n){border-right:0!important}.seg button:nth-child(-n+4){border-bottom:1px solid var(--line)}
+.seg button{font-size:15px!important;min-height:44px}
 .share .sys{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
 .sdot{width:10px;height:10px;border-radius:50%;flex:none;background:#9aa}.sdot.ok{background:#22a06b}.sdot.wait{background:#e8a317}.sdot.off{background:#c0392b}
 .share .meta{margin-bottom:12px}
@@ -115,6 +117,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.book{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;min-height:48px;padding:0 22px;border-radius:12px;background:var(--sea);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none}
+.exps{display:grid;gap:8px}.exp{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--chip)}
+.exp small{display:block;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.4}.exp .ep{flex:none;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}.exp .ep b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.exp .ep small{font-size:12px}
+.call b{font-size:16px}
 .gsub{margin:-4px 0 8px;color:var(--mute);font-style:italic}
 .golf .sec h3{margin-bottom:8px}
 .calls{display:grid;gap:8px}
@@ -411,7 +417,7 @@ function distCls(d){return d<150?'d1':d<350?'d2':d<650?'d3':'d4'}
 function nextOpenToday(r,n){const os=(r.hours||[]).filter(p=>p[0].includes(n.d)&&p[1]>n.t).map(p=>p[1]);return os.length?Math.min(...os):null}
 function hhNow(r,n){return r.hh&&r.hh.length&&inP(r.hours,n)?inP(r.hh,n):0}
 function dur(m){const h=Math.floor(m/60),mm=m%60;return h?`${h}h${mm?' '+mm+'m':''}`:`${mm} min`}
-function renderNow(){const n=now();const rows=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>!['spa','golf'].includes(cat(x.r)));
+function renderNow(){const n=now();const rows=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>!['spa','golf','show'].includes(cat(x.r)));
  const tsel=st.tower?'':`<button class="nohint" data-stay="1">📍 Set your tower to sort by distance</button>`;
  const hasD=!!st.tower;const sortBy=hasD?st.sort:'close';
  const sorter=(a,b)=>sortBy=='near'?((a.d??1e9)-(b.d??1e9)):0;
@@ -759,7 +765,7 @@ function fxNote(){if(fxMine())return`your own rate.${FX&&FX.r&&FX.r!==st.rate?` 
  return FX&&FX.d?`the latest market rate (${dayLbl(FX.d)}).`:'a typical rate. It switches to the latest market rate when you\'re online.'}
 
 // ===== Surprise me =====
-function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf'].includes(cat(x.r)));
+function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf','show'].includes(cat(x.r)));
  if(!pool.length)return null;const w=pool.map(x=>(FAV.s.includes(x.r.key)?3:1)*(x.d==null?1:x.d<150?3:x.d<350?2.2:x.d<650?1.3:.6));
  let t=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){t-=w[i];if(t<=0)return pool[i]}return pool[pool.length-1]}
 
@@ -841,7 +847,7 @@ function wxLoad(){wxShow();const w=wxGet();if(wxBusy||(w&&Date.now()-w.t<30*60e3
  fetch(WXU).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d.daily)throw 0;try{localStorage.setItem('vid.wx',JSON.stringify({t:Date.now(),d}))}catch(e){}wxShow()}).catch(()=>{}).finally(()=>{wxBusy=0})}
 function tick(){sunLine();wxLoad();fxLoad();if(st.now&&document.activeElement?.id!='tower'){renderNow();return}const r=DATA[st.v];const el=$('.status');if(!st.map&&el&&r&&!st.q)el.outerHTML=statHTML(r);if(st.map)document.querySelectorAll('[data-pin]').forEach(b=>{const sel=b.classList.contains('sel'),hl=b.classList.contains('hl');b.className=pinCls(+b.dataset.pin)+(sel?' sel':'')+(hl?' hl':'')});document.querySelectorAll('#spot option').forEach(o=>{const r=DATA[+o.value],s=stat(r);o.textContent=dotTxt(r)+r.name})}
 setInterval(()=>{if(!document.hidden)tick()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-const G=[['now','Now'],['casual','Casual'],['fine','Fine dining'],['bar','Bars'],['spa','Spa'],['golf','Golf'],['map','Map']];const cat=r=>r.category||'casual';
+const G=[['now','Now'],['casual','Casual'],['fine','Fine dining'],['bar','Bars'],['spa','Spa'],['golf','Golf'],['show','Shows'],['map','Map']];const cat=r=>r.category||'casual';
 function renderFavs(){
  const sp=DATA.map((r,k)=>[r,k]).filter(([r])=>FAV.s.includes(r.key));
  const its=FL.filter(x=>FAV.i.includes(x.id));const by={};its.forEach(x=>(by[x.k]=by[x.k]||[]).push(x));
@@ -878,6 +884,7 @@ function render(){
   if(st.map){renderMap();return}
   const r=DATA[st.v];if(!r){$('#main').innerHTML='<p class="empty">No restaurants yet.</p>';return}
   if(cat(r)=='golf'){renderGolf(r);return}
+  if(cat(r)=='show'){renderShow(r);return}
   if(!r.menus.length){$('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div><p class="empty">${cat(r)=='spa'?'No price list posted for this spa.':'No menu posted for this bar.'}</p>`;return}
   if(!r.menus[st.m])st.m=0;const m=r.menus[st.m];
   $('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div>
@@ -898,6 +905,14 @@ function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.f
  h+=`<section class="sec"><h3>Good to know</h3><ul class="gnote">${notes.map(([k,v])=>`<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul>`;
  h+=`<p class="note">${pb>=0?`<button class="golink" data-v="${pb}">Par Break menu (food by the range) ›</button> `:''}${course&&ptz>=0?`<button class="golink" data-v="${ptz}">Par Tee Zone ›</button>`:''}</p></section></div>`;
  $('#main').innerHTML=h}
+function renderShow(r){const T=r.links&&r.links[0];
+ let h=`<div class="venue golf">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${r.sub?`<p class="gsub">${esc(r.sub)}</p>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}${T?`<a class="book" href="${esc(T[1])}" target="_blank" rel="noopener">${esc(T[0])} <span aria-hidden="true">↗</span></a>`:''}</div><div class="golf">`;
+ if(r.facts)h+=`<section class="sec"><h3>At a glance</h3><dl class="facts">${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
+ if(r.experiences)h+=`<section class="sec"><h3>Ways to see it</h3><div class="exps">${r.experiences.map(([n,inc,p])=>`<div class="exp"><div><b>${esc(n)}</b><small>${esc(inc)}</small></div><div class="ep">from <b>${one(p)}</b><small>${other(p)}</small></div></div>`).join('')}</div>${r.pnote?`<p class="note">${esc(r.pnote)}</p>`:''}</section>`;
+ if(r.access)h+=`<section class="sec"><h3>When to walk in</h3><p class="meta">Theater doors open at different times depending on your ticket.</p><table class="tees"><thead><tr><th>Show</th><th>VIP</th><th>Dinner</th><th>Canapés, show only</th></tr></thead><tbody>${r.access.map(a=>`<tr>${a.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+ if(r.notes)h+=`<section class="sec"><h3>Good to know</h3><ul class="gnote">${r.notes.map(([k,v])=>`<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul></section>`;
+ if(r.links&&r.links.length)h+=`<section class="sec"><h3>Tickets</h3><p class="meta">Tickets are sold by Cirque du Soleil. Prices and times change, so check the ticket page for your dates.</p><div class="calls">${r.links.map(([l,u])=>`<a class="call" href="${esc(u)}" target="_blank" rel="noopener"><span><b>${esc(l)}</b><small>${esc(new URL(u).hostname.replace(/^www\./,''))}</small></span><span class="go">Open</span></a>`).join('')}</div></section>`;
+ $('#main').innerHTML=h+'</div>'}
 function favInit(){DATA.forEach((r,k)=>r.menus.forEach(m=>m.sections.forEach(s=>s.items.forEach(i=>{FW.set(i,FL.length);FL.push({k,m,s,i,id:[r.key,m.meal,s.name,i.name,i.size||''].join('|')})}))))}
 const FAV=store.get('fav',{i:[],s:[]});favInit();
 function favCount(){const ids=new Set(FL.map(x=>x.id));return FAV.i.filter(x=>ids.has(x)).length+FAV.s.filter(k=>DATA.some(r=>r.key==k)).length}

@@ -168,6 +168,7 @@ V = {
  "the-nayar-course": dict(grad=["#14321c", "#2a5a2e", "#5a7a34"], icons=["golf", "leaf", "sun", "palm"], colors=["#fff6d6", "#e8ffc8"]),
  "the-lakes-course": dict(grad=["#071a33", "#0e2e52", "#1a4a5e"], icons=["golf", "sparkle", "wave", "leaf"], colors=["#fff3b0", "#ffffff", "#c9f0ff"], sunset="#ffd86a"),
  "par-tee-zone": dict(grad=["#0a1f2e", "#123a4a", "#1f6a5a"], icons=["golf", "sparkle", "beer", "sun"], colors=["#b8ffe0", "#ffffff", "#ffe08a"]),
+ "cirque-du-soleil-ludo": dict(grad=["#06142e", "#0b2f5a", "#0f5a7a"], icons=["wave", "sparkle", "wave", "sparkle", "sun"], colors=["#9fe7ff", "#ffffff", "#ffd36a"]),
 }
 
 def all_bgs():

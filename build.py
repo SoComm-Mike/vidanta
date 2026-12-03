@@ -1,6 +1,6 @@
 import json,sys,glob,os,base64
 d=sys.argv[1]
-order=["grill-at-the-estates","pool-bar","balance","balche","cafe-del-lago","chiringuito","la-cantina","ola-mulata","samba","sweet-paris","sky-garden","tacos-break","the-green-table","par-break","salum","bistro-bleu","gong","puerto-manjar","quinto","the-burger","tramonto","brezza","tres-aromas","pool-bars","grand-vista-bar","library-bar","blue-nautique-bar","luxxe-bar","grand-lobby-bar","santuario","brio","spatium","spa-at-the-estates","vidanta-vallarta-course","the-nayar-course","the-lakes-course","par-tee-zone"]
+order=["grill-at-the-estates","pool-bar","balance","balche","cafe-del-lago","chiringuito","la-cantina","ola-mulata","samba","sweet-paris","sky-garden","tacos-break","the-green-table","par-break","salum","bistro-bleu","gong","puerto-manjar","quinto","the-burger","tramonto","brezza","tres-aromas","pool-bars","grand-vista-bar","library-bar","blue-nautique-bar","luxxe-bar","grand-lobby-bar","santuario","brio","spatium","spa-at-the-estates","vidanta-vallarta-course","the-nayar-course","the-lakes-course","par-tee-zone","cirque-du-soleil-ludo"]
 key=lambda f:os.path.basename(f)[:-5]
 files=sorted(glob.glob(os.path.join(d,"*.json")),key=lambda f:(order.index(key(f)) if key(f) in order else 99,f))
 import re
@@ -33,7 +33,7 @@ for f in files:
     r['hours'],r['hh']=hours(r.get('info',''))
     if not r['hours']: print('NO HOURS',key(f))
     data.append(r)
-data.sort(key=lambda r:{"fine":1,"bar":2,"spa":3,"golf":4}.get(r.get("category"),0))
+data.sort(key=lambda r:{"fine":1,"bar":2,"spa":3,"golf":4,"show":5}.get(r.get("category"),0))
 PB=[r for r in data if r["key"]=="pool-bars"]
 for r in data:
     if PB and "Happy Hour menus served here" in r.get("info","") and not r.get("hh"): r["hh"]=PB[0]["hh"]
