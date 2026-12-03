@@ -111,6 +111,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .newb{flex:none;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:#ffd36a;color:#122a2c;white-space:nowrap}
 .lrow.new{background:color-mix(in srgb,#ffd36a 22%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px;transition:background 2s}
 .lrow.new .lv b::after{content:"New";margin-left:8px;font:600 11px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:#ffd36a;color:#122a2c;vertical-align:2px}
+.fxn{margin-top:6px}.fxr{border:0;background:none;padding:4px 0;color:var(--sea);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -653,7 +654,7 @@ function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabT
  <div class="tl big"><span>Total</span><span>${both(tot)}</span></div>
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
  ${TAB.ppl>1?`<div class="tl big"><span>Each person</span><span>${both(tot/TAB.ppl)}</span></div>`:''}
- <p class="note">Dollar amounts use ${st.rate} pesos per dollar.</p>
+ <p class="note">Dollar amounts use ${st.rate} pesos per dollar, ${fxNote()}</p>
  <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+logHTML()+syHTML();
  $('#main').innerHTML=h;check67([tot,Math.round(tot/st.rate),tot/TAB.ppl,Math.round(tot/TAB.ppl/st.rate),sub,Math.round(sub/st.rate),LOG.reduce((a,e)=>a+e.tot,0)])}
 
@@ -711,7 +712,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='f73dcade0e3a';let updShown=false,updLast=0;
+const BUILD='8cea327914d8';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -764,6 +765,19 @@ function syNewCheck(){if(!SH())return;if(!seenReady){LOG.forEach(e=>e.key&&SEEN.
  const who=[...new Set(fresh.map(e=>e.who||'Someone'))],tot=fresh.reduce((a,e)=>a+(+e.tot||0),0);
  toast(fresh.length==1?`${fresh[0].who||'Someone'} added ${one(fresh[0].tot)} at ${fresh[0].v}`:`${who.join(' and ')} added ${fresh.length} meals (${one(tot)})`,4500)}
 function sySeenAll(){const u=syUnseen();if(!u.length)return;u.forEach(e=>{HL.add(e.key);SEEN.add(e.key)});seenSave()}
+
+// ===== Daily exchange rate: Frankfurter (backup: open.er-api.com). A rate the person types always wins. =====
+let FX=store.get('fx',null),fxTried=0;
+if(store.get('ratemine',null)==null)store.set('ratemine',store.get('rate',19)!=19);
+if(!store.get('ratemine',false)&&FX&&FX.r)st.rate=FX.r;
+const fxMine=()=>store.get('ratemine',false);
+function fxApply(r,d,src){r=Math.round(r*100)/100;if(!(r>5&&r<60))return;FX={r,t:Date.now(),d,src};store.set('fx',FX);
+ if(!fxMine()&&r!==st.rate){st.rate=r;save();if(document.activeElement?.id!=='rate')render()}}
+async function fxLoad(force){if(fxMine()&&!force)return;if(!force&&FX&&Date.now()-FX.t<6*3600e3)return;if(Date.now()-fxTried<10*60e3&&!force)return;fxTried=Date.now();
+ try{const r=await fetch('https://api.frankfurter.dev/v2/rate/usd/mxn',{cache:'no-store'});const j=await r.json();if(j&&j.rate)return fxApply(+j.rate,j.date||'','Frankfurter')}catch(e){}
+ try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();if(j&&j.rates&&j.rates.MXN)return fxApply(+j.rates.MXN,(j.time_last_update_utc?new Date(j.time_last_update_utc).toISOString().slice(0,10):''),'ExchangeRate-API')}catch(e){}}
+function fxNote(){if(fxMine())return`your own rate.${FX&&FX.r&&FX.r!==st.rate?` <button class="golink fxr" id="fxreset">Use the market rate (${FX.r})</button>`:''}`;
+ return FX&&FX.d?`the latest market rate (${dayLbl(FX.d)}).`:'a typical rate. It switches to the latest market rate when you\'re online.'}
 
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf'].includes(cat(x.r)));
@@ -846,7 +860,7 @@ function wxAuto(){clearInterval(wxTimer);if(!wxRM())wxTimer=setInterval(()=>{if(
 let wxBusy=0;
 function wxLoad(){wxShow();const w=wxGet();if(wxBusy||(w&&Date.now()-w.t<30*60e3))return;if(!/^https?:/.test(location.protocol))return;wxBusy=1;
  fetch(WXU).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!d.daily)throw 0;try{localStorage.setItem('vid.wx',JSON.stringify({t:Date.now(),d}))}catch(e){}wxShow()}).catch(()=>{}).finally(()=>{wxBusy=0})}
-function tick(){sunLine();wxLoad();if(st.now&&document.activeElement?.id!='tower'){renderNow();return}const r=DATA[st.v];const el=$('.status');if(!st.map&&el&&r&&!st.q)el.outerHTML=statHTML(r);if(st.map)document.querySelectorAll('[data-pin]').forEach(b=>{const sel=b.classList.contains('sel'),hl=b.classList.contains('hl');b.className=pinCls(+b.dataset.pin)+(sel?' sel':'')+(hl?' hl':'')});document.querySelectorAll('#spot option').forEach(o=>{const r=DATA[+o.value],s=stat(r);o.textContent=dotTxt(r)+r.name})}
+function tick(){sunLine();wxLoad();fxLoad();if(st.now&&document.activeElement?.id!='tower'){renderNow();return}const r=DATA[st.v];const el=$('.status');if(!st.map&&el&&r&&!st.q)el.outerHTML=statHTML(r);if(st.map)document.querySelectorAll('[data-pin]').forEach(b=>{const sel=b.classList.contains('sel'),hl=b.classList.contains('hl');b.className=pinCls(+b.dataset.pin)+(sel?' sel':'')+(hl?' hl':'')});document.querySelectorAll('#spot option').forEach(o=>{const r=DATA[+o.value],s=stat(r);o.textContent=dotTxt(r)+r.name})}
 setInterval(()=>{if(!document.hidden)tick()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 const G=[['now','Now'],['casual','Casual'],['fine','Fine dining'],['bar','Bars'],['spa','Spa'],['golf','Golf'],['map','Map']];const cat=r=>r.category||'casual';
 function renderFavs(){
@@ -891,7 +905,7 @@ function render(){
   ${r.menus.length>1?`<div class="tabs" role="tablist">${r.menus.map((x,k)=>`<button data-m="${k}" aria-pressed="${k==st.m}">${esc(x.meal)}</button>`).join('')}</div>`:''}
   ${m.hours?`<p class="hh"><b>${esc(m.meal)}:</b> ${esc(m.hours)}${m.deal?' · '+esc(m.deal):''}</p>`:''}
   <div class="menubg mb-${cat(r)=='spa'?'spa':mkind(m.meal)}">${m.sections.map(s=>`<section class="sec"><h3>${esc(s.name)}</h3>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="items">${s.items.map(i=>item(i)).join('')}</div></section>`).join('')}</div>
-  <div class="foot"><span>Dollar prices use</span><input id="rate" type="number" step="0.1" min="1" value="${st.rate}" aria-label="Pesos per dollar"><span>pesos per dollar. Change it to your actual rate.</span></div>`;
+  <div class="foot"><span>Dollar prices use</span><input id="rate" type="number" step="0.01" min="1" value="${st.rate}" aria-label="Pesos per dollar"><span>pesos per dollar.</span></div><p class="note fxn">That's ${fxNote()}${fxMine()?'':` Type your own to override it.${FX&&FX.src?' Rates: '+FX.src+'.':''}`}</p>`;
 }
 const TEEC={Black:'#111',Blue:'#2563eb',White:'#fff',Gold:'#e0a400',Red:'#dc2626'};
 function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.findIndex(x=>x.key=='par-tee-zone'),course=r.key!='par-tee-zone';
@@ -916,6 +930,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.id=='glx'){$('#glpop').hidden=true;return}
   if(b.dataset.shs){const r=DATA.find(x=>x.key==b.dataset.shs);share(r.name,`${r.name} at Vidanta Vallarta`,'s='+r.key);return}
   if(b.dataset.shd!=null){const x=FL[+b.dataset.shd];share(x.i.name,`${x.i.name} at ${DATA[x.k].name} (${fmt(x.i.price)} MXN)`,'d='+encodeURIComponent(x.id));return}
+  if(b.id=='fxreset'){store.set('ratemine',false);if(FX&&FX.r){st.rate=FX.r;save()}render();fxLoad(true);toast('Using the market rate');return}
   if(b.id=='updgo'){updGo();return}
   if(b.id=='updx'){$('#upd').hidden=true;return}
   if(b.id=='tabclose'){closeTab();render();return}
@@ -956,10 +971,10 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   else if(b.dataset.v!=null){st.map=false;st.v=+b.dataset.v;st.m=b.dataset.hm!=null?+b.dataset.hm:0;st.q='';$('#q').value='';scrollTo({top:$('.bar').offsetTop})}
   else if(b.dataset.m!=null)st.m=+b.dataset.m;else if(b.id=='mxn')st.usd=false;else if(b.id=='usd')st.usd=true;else return;
   save();render()});
-document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=v;save();render()}}});
+document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
 document.addEventListener('input',e=>{if(e.target.id=='syname'){syNameT=e.target.value;syErr=''}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
-if(SH())syStart();render();sunLine();wxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
+if(SH())syStart();render();sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}if(e.key=='Enter'&&e.target.id=='syname'&&SH()){e.preventDefault();$('#synamesave')&&$('#synamesave').click()}});
 if(!store.get('welcomed',false)&&!store.get('towerAsked',false)&&!location.hash&&!HASH0)setTimeout(wOpen,500);
