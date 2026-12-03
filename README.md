@@ -1,4 +1,4 @@
-# Vidanta Nuevo Vallarta guide
+# Vidanta Resort Guide
 
 A phone-first guide to the restaurants, bars, spas and golf at Vidanta Nuevo Vallarta: every menu with prices in pesos or dollars, what's open now, a resort map, favorites and a running tab.
 
@@ -17,6 +17,6 @@ Live site: https://socomm-mike.github.io/vidanta/
 ./publish.sh
 ```
 
-When `map.jpg` or the icons change, bump the cache name in `vidanta/web/sw.js` (`vidanta-v1` to `vidanta-v2`) so phones pick up the new files.
+When `map.jpg` or the icons change, bump the cache name in `vidanta/web/sw.js` (for example `vidanta-v2` to `vidanta-v3`) so phones pick up the new files.
 
 Then commit and push. Pages updates within a minute or two.

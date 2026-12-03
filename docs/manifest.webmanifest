@@ -1,7 +1,7 @@
 {
- "name": "Vidanta Menus",
+ "name": "Vidanta Resort Guide",
  "short_name": "Vidanta",
- "description": "Every menu at Vidanta Nuevo Vallarta, with prices, hours and a resort map.",
+ "description": "Restaurants, bars, spas and golf at Vidanta Nuevo Vallarta, with menus, prices, hours and a resort map.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
