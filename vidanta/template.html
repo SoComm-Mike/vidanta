@@ -114,6 +114,21 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .lrow.new{background:color-mix(in srgb,#ffd36a 22%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px;transition:background 2s}
 .lrow.new .lv b::after{content:"New";margin-left:8px;font:600 11px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:#ffd36a;color:#122a2c;vertical-align:2px}
 .fxn{margin-top:6px}.fxr{border:0;background:none;padding:4px 0;color:var(--sea);font-weight:600;font-size:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:400px){.row{gap:6px}.row .favbtn{width:42px;padding:9px}.cur button{padding:0 9px}#q{padding:0 10px}}
+#plnn{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e5533d;color:#fff;font:700 11px/18px Inter,sans-serif}#plnn:empty{display:none}
+#planbtn[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.pln{flex:none;border:0;background:none;color:var(--mute);cursor:pointer;padding:5px;width:32px;height:32px;grid-column:4;grid-row:2;align-self:start;justify-self:center}
+.pln svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pln.big{width:44px;height:44px;padding:10px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips2 button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}.chips2 button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.pdays{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity}.pdays button{flex:none;scroll-snap-align:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.pdays button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.pdays button.today:not([aria-pressed=true]){border-color:var(--sea)}.pdays i{font-style:normal;margin-left:6px;font-size:12px;opacity:.8}
+.plist{display:grid;gap:10px}.pi{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}.pi.res{border-color:#22a06b;box-shadow:inset 3px 0 0 #22a06b}
+.pi.new{background:color-mix(in srgb,#ffd36a 22%,var(--chip))}.ptime{flex:none;font:700 15px Inter,sans-serif;min-width:52px;font-variant-numeric:tabular-nums}.pmain{flex:1;min-width:0}
+.pv{border:0;background:none;padding:0;color:var(--ink);font:700 16px Inter,sans-serif;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.pdish{display:block;font-weight:600;margin-top:2px}
+.pmain small{display:block;color:var(--mute);font-size:13px;margin-top:3px;line-height:1.4}.pnote{font-style:italic}.pwarn{color:#c0392b!important;font-weight:600}
+.gtag{display:inline-block;font:700 11px Inter,sans-serif;padding:1px 7px;border-radius:999px;background:#6d4bd8;color:#fff;margin-right:4px;vertical-align:1px}.psun{font:500 13px Inter,sans-serif;color:var(--mute)}
+.pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pact button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}.pact button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.pact .pdl{color:#c0392b}
+#pkin h3{margin-top:14px}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -351,7 +366,7 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 <div class="bar"><div class="in">
 <div class="pick"><div class="seg" id="seg" role="group" aria-label="Type"></div><div class="spotrow"><select id="spot" aria-label="Choose a spot"></select><div class="sortby" id="spotsort" role="group" aria-label="Sort spots" hidden><button data-lsort="az">A-Z</button><button data-lsort="near">Near</button></div></div></div>
 <div class="row"><input type="search" id="q" placeholder="Search every menu: shrimp, margarita, kids…" aria-label="Search all menus">
-<button id="favbtn" class="favbtn" aria-pressed="false" aria-label="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><span id="favn"></span></button><div class="cur" role="group" aria-label="Currency"><button id="mxn" aria-pressed="true">MXN</button><button id="usd" aria-pressed="false">USD</button></div></div>
+<button id="favbtn" class="favbtn" aria-pressed="false" aria-label="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><span id="favn"></span></button><button id="planbtn" class="favbtn" aria-pressed="false" aria-label="Trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4"/></svg><span id="plnn"></span></button><div class="cur" role="group" aria-label="Currency"><button id="mxn" aria-pressed="true">MXN</button><button id="usd" aria-pressed="false">USD</button></div></div>
 </div></div>
 <main id="main"></main>
 <p class="guidel"><button id="wgopen">Setup guide</button></p>
@@ -368,7 +383,7 @@ let st={ldel:null,tabv:false,pick:null,clr:false,now:false,tower:store.get('towe
 if(!DATA[st.v])st.v=0;
 const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
 const price=n=>{if(n==null)return'';const mx=fmt(n);const us='$'+(n/st.rate).toFixed(n/st.rate<10?2:0);return st.usd?`${us}<small>${mx} MXN</small>`:`${mx}<small>≈ ${us} USD</small>`};
-const item=(i,where)=>{const fi=FW.get(i),on=FAV.i.includes(FL[fi].id);return`<div class="it"><div class="n">${gl(i.name)}${i.heat?`<button type="button" class="heat" data-heat="${i.heat}" aria-label="Spice level ${i.heat} of 3">${'🌶️'.repeat(i.heat)}</button>`:''}${i.size?`<small>${esc(conv(i.size))}</small>`:''}</div><div class="p">${price(i.price)}</div>${i.desc?`<div class="d">${gl(conv(i.desc))}</div>`:''}${i.options?`<div class="opts">${i.options.map((o,oi)=>`<button class="opt" data-ta="${fi}" data-oi="${oi}" aria-label="Add ${esc(i.name)}, ${esc(conv(o.name))}, to tab">${esc(conv(o.name))} · ${st.usd?'$'+(o.price/st.rate).toFixed(0):fmt(o.price)} <b>+</b></button>`).join('')}</div>`:''}${where?`<div class="where">${esc(where)}</div>`:''}${i.price?`<button class="add" data-ta="${fi}" aria-label="Add ${esc(i.name)} to tab">+</button>`:''}<button class="shr" data-shd="${fi}" aria-label="Share ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="fav" data-fi="${fi}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} favorites: ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>`};
+const item=(i,where)=>{const fi=FW.get(i),on=FAV.i.includes(FL[fi].id);return`<div class="it"><div class="n">${gl(i.name)}${i.heat?`<button type="button" class="heat" data-heat="${i.heat}" aria-label="Spice level ${i.heat} of 3">${'🌶️'.repeat(i.heat)}</button>`:''}${i.size?`<small>${esc(conv(i.size))}</small>`:''}</div><div class="p">${price(i.price)}</div>${i.desc?`<div class="d">${gl(conv(i.desc))}</div>`:''}${i.options?`<div class="opts">${i.options.map((o,oi)=>`<button class="opt" data-ta="${fi}" data-oi="${oi}" aria-label="Add ${esc(i.name)}, ${esc(conv(o.name))}, to tab">${esc(conv(o.name))} · ${st.usd?'$'+(o.price/st.rate).toFixed(0):fmt(o.price)} <b>+</b></button>`).join('')}</div>`:''}${where?`<div class="where">${esc(where)}</div>`:''}${i.price?`<button class="add" data-ta="${fi}" aria-label="Add ${esc(i.name)} to tab">+</button>`:''}<button class="pln" data-pld="${fi}" aria-label="Add ${esc(i.name)} to the trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg></button><button class="shr" data-shd="${fi}" aria-label="Share ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="fav" data-fi="${fi}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} favorites: ${esc(i.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button></div>`};
 
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function now(){try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Bahia_Banderas',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:DN.indexOf(p.weekday),t:(+p.hour%24)*60+ +p.minute}}catch(e){const u=new Date(Date.now()-6*3600e3);return{d:u.getUTCDay(),t:u.getUTCHours()*60+u.getUTCMinutes()}}}
@@ -662,25 +677,25 @@ function syView(){const v=JSON.parse(JSON.stringify(SV||{}));OUT.forEach(op=>Obj
 function syClaim(){const it=SV&&SV.tab&&SV.tab.items;if(!it||!Object.keys(it).length)return;let n=0;
  Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const ex=TAB.items.find(t=>t.id==r.id&&(t.o||'')==(r.o||''));if(ex)ex.q++;else TAB.items.push({id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:1});n++});
  tabSave();syOp({'tab':null});if(n)toast(`Moved ${n} item${n==1?'':'s'} to your tab`)}
-let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();const ae=document.activeElement;if(st.tabv&&!(ae&&ae.closest&&ae.closest('.share')&&ae.tagName=='INPUT'))render()})}
+let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();const ae=document.activeElement;planBadge();if((st.tabv||st.plan)&&!(ae&&ae.closest&&ae.closest('.share,#main')&&ae.tagName=='INPUT'))render()})}
 function syOp(u){OUT.push({k:nk(),u});store.set('syncout',OUT);syView();syRefresh();syFlush()}
 async function syFlush(){if(!SH()||syBusy||!OUT.length)return;syBusy=true;
  try{while(OUT.length&&SH()){const op=OUT[0];const r=await fetch(`${DBURL}/trips/${SY.code}.json`,{method:'PATCH',body:JSON.stringify(op.u)});if(!r.ok)throw new Error(r.status);Object.entries(op.u).forEach(([p,x])=>setPath(SV,p,x));OUT.shift();store.set('syncout',OUT);store.set('syncsv',SV)}}
  catch(e){clearTimeout(syRetry);syRetry=setTimeout(syFlush,15000)}finally{syBusy=false;syView();syRefresh()}}
-function syGot(path,data,patch){if(patch&&data&&typeof data=='object')Object.entries(data).forEach(([k,x])=>setPath(SV,path+'/'+k,x));else SV=path=='/'?(data&&typeof data=='object'?data:{}):setPath(SV,path,data);store.set('syncsv',SV);syClaim();syView();syNewCheck();syRefresh()}
+function syGot(path,data,patch){if(patch&&data&&typeof data=='object')Object.entries(data).forEach(([k,x])=>setPath(SV,path+'/'+k,x));else SV=path=='/'?(data&&typeof data=='object'?data:{}):setPath(SV,path,data);store.set('syncsv',SV);syClaim();syView();syNewCheck();planNewCheck('p');syRefresh()}
 function syStart(){if(!SH())return;syView();try{syES&&syES.close()}catch(e){}
  try{syES=new EventSource(`${DBURL}/trips/${SY.code}.json`);syES.onopen=()=>{syLive=true;syRefresh();syFlush()};syES.onerror=()=>{syLive=false;syRefresh()};
   syES.addEventListener('put',e=>{try{const d=JSON.parse(e.data);syLive=true;syGot(d.path,d.data,false)}catch(x){}});
   syES.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);syGot(d.path,d.data,true)}catch(x){}})}catch(e){}
  syFlush()}
-function syUpload(){const u={};LOG.forEach(e=>{const c=Object.assign({},e);delete c.key;u['log/'+nk()]=c});return u}
+function syUpload(){const u={};Object.entries(store.get('planl',{})||{}).forEach(([k,x])=>{if(x&&x.v)u['plan/'+k]=x});LOG.forEach(e=>{const c=Object.assign({},e);delete c.key;u['log/'+nk()]=c});return u}
 function syBegin(code,name){SEEN=new Set();seenReady=false;HL.clear();const u=syUpload();if(!syJoin)u['info/started']=Date.now();SY={code,name:name||''};store.set('sync',SY);SV={};store.set('syncsv',SV);OUT=[];if(Object.keys(u).length)OUT.push({k:nk(),u});store.set('syncout',OUT);syJoin=null;syStart();syView();syRefresh()}
-function syStop(){syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
+function syStop(){store.set('planl',overlay(SV,OUT).plan||{});syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
 function syNorm(v){const c=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length>=6&&c.length<=16?syGroup(c):''}
 function isIOS(){return/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)}
 function isPhone(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
 function homeSteps(){const i='<b>iPhone (Safari or Chrome):</b> tap <b>Share</b> (the square with an arrow). In newer Safari, it is inside the <b>⋯</b> button. Then scroll down and tap <b>Add to Home Screen</b>.',a='<b>Android (Chrome):</b> tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.';return isIOS()?i:/Android/.test(navigator.userAgent)?a:i+'<br>'+a}
-function syInvite(){share('Vidanta trip spending',`Join my Vidanta trip spending. Open this link, add the guide to your home screen (iPhone: Share, which is under ⋯ in newer Safari, then Add to Home Screen. Android: ⋮ menu, then Install app), then open it from your home screen and enter trip code ${SY.code} in the setup guide.`,'j='+SY.code)}
+function syInvite(){shareText('Vidanta trip spending',`Join my Vidanta trip spending. Get the guide at ${baseURL()} and add it to your home screen. Then open it from your home screen and enter trip code ${SY.code} in the setup guide.`)}
 function syStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 let syErr='',syChecking=false,syTyped='',syNameT=null;
 function syName(){const v=(syNameT!=null?syNameT:(SY&&SY.name)||store.get('myname','')).trim().slice(0,20);return v}
@@ -720,7 +735,7 @@ function wRender(){const el=$('#win');if(!el)return;let h='';const sa=syStandalo
   else h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Traveling with others?</h2><p class="meta">Share trip spending so everyone sees what's been spent. Each person keeps their own running tab, and when someone taps <b>Done, add to trip</b>, the meal shows up for everyone with their name on it.</p>${wName()?'':`<label class="jlbl first" for="wname">Your name (needed to share)</label><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike"></div>`}<div class="wopt"><button id="wstart">Start a shared trip<small>You get a short code to send to the others.</small></button><button id="wjoinmode">I have a trip code<small>Someone already started one and sent you a code.</small></button><button id="wsolo">Just me for now<small>You can start sharing later from your tab.</small></button></div>${err}`}
  else if(W.s==31)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Enter your trip code</h2><p class="meta">It looks like kq7-2xf. Dashes and capitals don't matter.</p>${wName()?'':`<div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your name" aria-label="Your name"></div>`}<div class="jrow"><input id="wcode" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20" aria-label="Trip code"><button id="wjoin"${W.busy?' disabled':''}>${W.busy?'Checking…':'Join'}</button></div>${err}<button class="tskip" id="wback">Back</button>`;
  else if(W.s==32)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Your trip code</h2><p class="wcode">${esc(SY.code)}</p><p class="meta">Send this to everyone on the trip. In their Vidanta guide they enter it in the setup guide, or at the bottom of their tab under <b>Have a trip code?</b></p><div class="wbtns"><button class="close" id="winvite">Send invite</button></div><button class="tskip" id="wfinish">Next</button>`;
- else h=`<h2 id="wh">You're all set</h2><ul class="meta"><li>Tap <b>+</b> next to any dish or drink to add it to your tab.</li><li>Your total shows in the bar at the bottom. Tap it to see your tab, then <b>Done, add to trip</b> when you've paid.</li><li><b>Now</b> shows what's open right now, and the map shows where everything is.</li></ul>${sa?'':`<h3>Add it to your home screen</h3><p class="meta">It opens full screen and works offline.<br>${homeSteps()}${SH()?' Shared trips work best from the home-screen app.':''}</p>`}<div class="wbtns"><button class="close" id="wdone">Start exploring</button></div>`;
+ else h=`<h2 id="wh">You're all set</h2><ul class="meta"><li>Tap <b>+</b> next to any dish or drink to add it to your tab.</li><li>Your total shows in the bar at the bottom. Tap it to see your tab, then <b>Done, add to trip</b> when you've paid.</li><li><b>Now</b> shows what's open right now, and the map shows where everything is.</li><li>Tap <b>📅</b> to plan meals day by day, and share a schedule with your group.</li></ul>${sa?'':`<h3>Add it to your home screen</h3><p class="meta">It opens full screen and works offline.<br>${homeSteps()}${SH()?' Shared trips work best from the home-screen app.':''}</p>`}<div class="wbtns"><button class="close" id="wdone">Start exploring</button></div>`;
  el.innerHTML=h;el.scrollTop=0;requestAnimationFrame(()=>{const f=el.querySelector('input:not([value]),input[value=""]')||$('#wh');f&&f.focus&&f.focus({preventScroll:true})})}
 function wTakeName(){const n=$('#wname');if(n){const v=n.value.trim().slice(0,20);if(v)store.set('myname',v)}return wName()}
 async function wDoJoin(){const name=wTakeName();if(!name){W.err='Add your name first, so your meals are labeled.';wRender();return}
@@ -766,6 +781,130 @@ async function fxLoad(force){if(fxMine()&&!force)return;if(!force&&FX&&Date.now(
 function fxNote(){if(fxMine())return`your own rate.${FX&&FX.r&&FX.r!==st.rate?` <button class="golink fxr" id="fxreset">Use the market rate (${FX.r})</button>`:''}`;
  return FX&&FX.d?`the latest market rate (${dayLbl(FX.d)}).`:'a typical rate. It switches to the latest market rate when you\'re online.'}
 
+// ===== Trip plan: day-by-day meals, shared "Just us" (party code) or "Whole group" (group code) =====
+const TRIP=['2026-12-06','2026-12-13'];
+const SLOTS=[['b','Breakfast',540],['l','Lunch',780],['d','Dinner',1170],['x','Drinks',1260],['o','Other',null]];
+const DID=store.get('did',null)||(()=>{const d=nk();store.set('did',d);return d})();
+function tripDays(){const out=[];const p=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};for(let t=p(TRIP[0]);t<=p(TRIP[1]);t+=864e5)out.push(new Date(t).toISOString().slice(0,10));return out}
+function dayShort(d){if(!d)return'Not sure when';const[w,md]=dayLbl(d).split(', ');return w+' '+md.split(' ')[1]}
+function wdOf(d){return new Date(d+'T12:00:00Z').getUTCDay()}
+function tmin(s){if(!s)return null;const[h,m]=s.split(':').map(Number);return h*60+m}
+function hoursOn(r,wd){if(!r||!r.hours||!r.hours.length)return'';const a=r.hours.filter(([ds])=>ds.includes(wd)).map(([,o,c])=>fm(o)+' to '+fm(c));return a.length?a.join(', '):'Closed'}
+function openAt(r,d,t){if(!r||!r.hours||!r.hours.length||!d||t==null)return null;return inP(r.hours,{d:wdOf(d),t})>0}
+function myName(){return(store.get('myname','')||(SY&&SY.name)||'').trim()}
+const KIDX=()=>Object.fromEntries(DATA.map((r,k)=>[r.key,k]));
+function overlay(sv,out){const v=JSON.parse(JSON.stringify(sv||{}));(out||[]).forEach(op=>Object.entries(op.u).forEach(([p,x])=>setPath(v,p,x)));return v}
+
+// --- group channel (same pattern as trip spending, separate code) ---
+let GR=store.get('group',null),GSV=store.get('grsv',{}),GOUT=store.get('grout',[]),grES=null,grLive=false,grBusy=false,grRetry=0,grErr='',grChecking=false,grLeave=false;
+function GH(){return!!(DBURL&&GR&&GR.code)}
+function grOp(u){GOUT.push({k:nk(),u});store.set('grout',GOUT);planRefresh();grFlush()}
+async function grFlush(){if(!GH()||grBusy||!GOUT.length)return;grBusy=true;
+ try{while(GOUT.length&&GH()){const op=GOUT[0];const r=await fetch(`${DBURL}/trips/${GR.code}.json`,{method:'PATCH',body:JSON.stringify(op.u)});if(!r.ok)throw new Error(r.status);Object.entries(op.u).forEach(([p,x])=>setPath(GSV,p,x));GOUT.shift();store.set('grout',GOUT);store.set('grsv',GSV)}}
+ catch(e){clearTimeout(grRetry);grRetry=setTimeout(grFlush,15000)}finally{grBusy=false;planRefresh()}}
+function grGot(path,data,patch){if(patch&&data&&typeof data=='object')Object.entries(data).forEach(([k,x])=>setPath(GSV,path+'/'+k,x));else GSV=path=='/'?(data&&typeof data=='object'?data:{}):setPath(GSV,path,data);store.set('grsv',GSV);planNewCheck('g');planRefresh()}
+function grStart(){if(!GH())return;try{grES&&grES.close()}catch(e){}
+ try{grES=new EventSource(`${DBURL}/trips/${GR.code}.json`);grES.onopen=()=>{grLive=true;planRefresh();grFlush()};grES.onerror=()=>{grLive=false;planRefresh()};
+  grES.addEventListener('put',e=>{try{const d=JSON.parse(e.data);grLive=true;grGot(d.path,d.data,false)}catch(x){}});
+  grES.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);grGot(d.path,d.data,true)}catch(x){}})}catch(e){}
+ grFlush()}
+function grBegin(code,isNew){GR={code};store.set('group',GR);GSV={};store.set('grsv',GSV);GOUT=[];if(isNew)GOUT.push({k:nk(),u:{'info/started':Date.now(),'info/kind':'group'}});store.set('grout',GOUT);const pi=store.get('pinit',{});delete pi.g;store.set('pinit',pi);grStart();planRefresh()}
+function grStop(){try{grES&&grES.close()}catch(e){}grES=null;grLive=false;GR=null;store.set('group',null);GSV={};store.set('grsv',GSV);GOUT=[];store.set('grout',GOUT);planRefresh()}
+async function grJoin(code){try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j)return'No group has that code. Check it and try again.';grBegin(code,false);return''}catch(e){return"Couldn't check the code. Make sure you're online and try again."}}
+addEventListener('online',()=>{grFlush();if(GH()&&!grLive)grStart()});
+
+// --- plan items from both places ---
+function planItems(){const a=[];const pp=SH()?(overlay(SV,OUT).plan||{}):(store.get('planl',{})||{});
+ Object.entries(pp).forEach(([k,x])=>{if(x&&x.v)a.push(Object.assign({},x,{k,sc:'p'}))});
+ if(GH()){const gp=overlay(GSV,GOUT).plan||{};Object.entries(gp).forEach(([k,x])=>{if(x&&x.v)a.push(Object.assign({},x,{k,sc:'g'}))})}return a}
+function planOp(sc,u){if(sc=='g'){if(GH())grOp(u);return}if(SH()){syOp(u);return}
+ const o={plan:store.get('planl',{})||{}};Object.entries(u).forEach(([p,x])=>setPath(o,p,x));store.set('planl',o.plan);planRefresh()}
+let plRaf=0;function planRefresh(){planBadge();if(plRaf)return;plRaf=requestAnimationFrame(()=>{plRaf=0;planBadge();const ae=document.activeElement;if(st.plan&&!(ae&&ae.tagName=='INPUT'&&ae.closest('#main')))render()})}
+
+// --- new items from others: pop-up and badge on the calendar button ---
+let PSEEN=new Set(store.get('pseen',[])||[]);const PTOLD=new Set(),PHL=new Set();
+function pseenSave(){store.set('pseen',[...PSEEN].slice(-800))}
+function planUnseen(){return planItems().filter(x=>x.did!==DID&&!PSEEN.has(x.k))}
+function planNewCheck(sc){const code=sc=='g'?GR&&GR.code:SY&&SY.code;if(!code)return;const init=store.get('pinit',{});const items=planItems().filter(x=>x.sc==sc);
+ if(init[sc]!==code){items.forEach(x=>PSEEN.add(x.k));init[sc]=code;store.set('pinit',init);pseenSave();return}
+ const fresh=items.filter(x=>x.did!==DID&&!PSEEN.has(x.k)&&!PTOLD.has(x.k));if(!fresh.length)return;fresh.forEach(x=>PTOLD.add(x.k));
+ const K=KIDX(),x=fresh[0],nm=x=>(DATA[K[x.v]]||{}).name||'a spot',when=x=>!x.day?'sometime':x.time?`${dayShort(x.day)} at ${fm(tmin(x.time))}`:x.slot&&x.slot!='o'?`${dayShort(x.day)} ${SLOTS.find(s=>s[0]==x.slot)[1].toLowerCase()}`:dayShort(x.day);
+ toast(fresh.length==1?`${x.who||'Someone'} added ${nm(x)} for ${when(x)}${sc=='g'?' (group)':''}`:`${fresh.length} new plan ideas${sc=='g'?' in the group':''}`,4500)}
+function planBadge(){const b=$('#plnn');if(!b)return;const n=planUnseen().length;b.textContent=n||'';const pb=$('#planbtn');if(pb){pb.setAttribute('aria-pressed',!!st.plan);pb.setAttribute('aria-label',`Trip plan${n?', '+n+' new':''}`)}}
+
+// --- picker ---
+let PK=null;
+function guessSlot(r){if(!r)return'd';const c=cat(r);if(c=='bar')return'x';if(['spa','golf','show'].includes(c))return'o';const mn=((r.menus[st.m]||{}).meal||'').toLowerCase();return/breakfast/.test(mn)?'b':/lunch/.test(mn)?'l':/drink|cocktail|bar|wine|spirit/.test(mn)?'x':'d'}
+function defDay(){const td=resortDate(),ds=tripDays();return ds.includes(td)?td:ds[0]}
+function pkOpen(o){PK=Object.assign({sc:'p',day:st.pday||defDay(),slot:'d',time:'',note:'',n:'',fid:''},o);let s=$('#psheet');
+ if(!s){s=document.createElement('div');s.id='psheet';s.className='tsheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','pkh');s.innerHTML='<div class="tsin win" id="pkin"></div>';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target.id=='psheet')pkClose()})}
+ s.hidden=false;pkRender()}
+function pkClose(){const s=$('#psheet');if(s)s.hidden=true;PK=null}
+function pkRender(){const el=$('#pkin');if(!el||!PK)return;const K=KIDX(),r=DATA[K[PK.v]];const t=PK.time?tmin(PK.time):(SLOTS.find(s=>s[0]==PK.slot)||[])[2];const op=PK.day?openAt(r,PK.day,t):null;
+ const warn=op===false?`<p class="jerr">Heads up: ${esc(r.name)} isn't open then. Hours on ${esc(dayShort(PK.day))}: ${esc(hoursOn(r,wdOf(PK.day)))}.</p>`:'';
+ el.innerHTML=`<h2 id="pkh">${PK.k?'Move or edit':'Add to plan'}</h2><p class="meta"><b>${esc(r?r.name:'')}</b>${PK.n?' · '+esc(PK.n):''}</p>
+ ${GH()?`<h3>Who sees it</h3><div class="chips2"><button data-pksc="p" aria-pressed="${PK.sc=='p'}">${SH()?'Just us':'Just me'}</button><button data-pksc="g" aria-pressed="${PK.sc=='g'}">Whole group</button></div>`:''}
+ <h3>Day</h3><div class="chips2">${tripDays().map(d=>`<button data-pkday="${d}" aria-pressed="${PK.day==d}">${esc(dayShort(d))}</button>`).join('')}<button data-pkday="" aria-pressed="${!PK.day}">Not sure when</button></div>
+ ${PK.day?`<h3>When</h3><div class="chips2">${SLOTS.map(([c,l])=>`<button data-pkslot="${c}" aria-pressed="${PK.slot==c}">${l}</button>`).join('')}</div><label class="jlbl first" for="pktime" style="margin-top:12px">Time (optional)</label><div class="jrow"><input id="pktime" type="time" value="${esc(PK.time)}"></div>`:''}
+ ${warn}<label class="jlbl first" for="pknote" style="margin-top:12px">Note (optional)</label><div class="jrow"><input id="pknote" maxlength="80" placeholder="Ask for a window table" value="${esc(PK.note)}"></div>
+ ${PK.sc=='g'&&!myName()?`<label class="jlbl first" for="pkname" style="margin-top:12px">Your name</label><div class="jrow"><input id="pkname" maxlength="20" placeholder="Mike"></div>`:''}
+ <div class="wbtns"><button class="close" id="pksave">${PK.k?'Save':'Add to plan'}</button></div><button class="tskip" id="pkcancel">Cancel</button>`}
+function pkSave(){const nmI=$('#pkname');if(nmI&&nmI.value.trim())store.set('myname',nmI.value.trim().slice(0,20));
+ PK.note=($('#pknote')||{}).value||'';PK.time=($('#pktime')||{}).value||'';
+ const base={v:PK.v,fid:PK.fid||'',n:PK.n||'',day:PK.day||'',slot:PK.day?PK.slot:'',time:PK.day?PK.time:'',note:PK.note.trim().slice(0,80)};
+ if(PK.k&&PK.osc==PK.sc){const u={};Object.entries(base).forEach(([f,x])=>u[`plan/${PK.k}/${f}`]=x);planOp(PK.sc,u)}
+ else{const k=nk(),old=PK.k?planItems().find(x=>x.k==PK.k&&x.sc==PK.osc):null;const item=Object.assign({who:myName(),did:DID,res:old?!!old.res:false,ts:Date.now()},old?{votes:old.votes||null,who:old.who,did:old.did}:{},base);
+  Object.keys(item).forEach(f=>item[f]==null&&delete item[f]);PSEEN.add(k);pseenSave();if(PK.k)planOp(PK.osc,{[`plan/${PK.k}`]:null});planOp(PK.sc,{[`plan/${k}`]:item})}
+ const d=PK.day;toast(PK.k?'Plan updated':`Added for ${dayShort(d)}${d?' '+SLOTS.find(s=>s[0]==PK.slot)[1].toLowerCase():''}`);pkClose();if(st.plan){st.pday=d||'';render()}}
+
+// --- plan screen ---
+function renderPlan(){const K=KIDX(),days=tripDays();if(st.pday==null)st.pday=defDay();const d=st.pday,all=planItems();
+ planUnseen().forEach(x=>{PHL.add(x.k);PSEEN.add(x.k)});pseenSave();planBadge();
+ const cnt=dd=>all.filter(x=>(x.day||'')==dd).length;
+ let h=`<div class="venue"><h2>Trip plan</h2><p class="meta">${GH()?'Your plans and the group schedule, together.':SH()?'Shared with your trip.':'Saved on this phone.'} Add places with the <b>calendar +</b> on any restaurant or dish.</p></div>
+ <div class="pdays" role="tablist">${days.map(x=>`<button data-pday="${x}" aria-pressed="${d==x}"${x==resortDate()?' class="today"':''}>${esc(dayShort(x))}${cnt(x)?`<i>${cnt(x)}</i>`:''}</button>`).join('')}<button data-pday="" aria-pressed="${d===''}">Not sure when${cnt('')?`<i>${cnt('')}</i>`:''}</button></div>`;
+ const items=all.filter(x=>(x.day||'')==d).sort((a,b)=>(tmin(a.time)??9999)-(tmin(b.time)??9999)||String(a.ts).localeCompare(String(b.ts)));
+ const card=x=>{const r=DATA[K[x.v]];if(!r)return'';const vn=Object.keys(x.votes||{}).length,mine=!!(x.votes&&x.votes[DID]),wd=x.day?wdOf(x.day):null,t=x.time?tmin(x.time):(SLOTS.find(s=>s[0]==x.slot)||[])[2],op=x.day?openAt(r,x.day,t):null;
+  const meta=[x.sc=='g'?'<span class="gtag">Group</span>':'',x.who?'Added by '+esc(x.who):''].filter(Boolean).join(' ');
+  const info=[x.day&&r.hours&&r.hours.length?'Open '+esc(hoursOn(r,wd)):'',r.dress?esc(r.dress):'',r.reserve?esc(r.reserve):''].filter(Boolean).join(' · ');
+  return`<div class="pi${PHL.has(x.k)?' new':''}${x.res?' res':''}">${x.time?`<div class="ptime">${fm(tmin(x.time))}</div>`:''}<div class="pmain"><button class="pv" data-v="${K[x.v]}">${esc(r.name)}</button>${x.n?`<span class="pdish">${esc(x.n)}</span>`:''}
+   ${meta?`<small>${meta}</small>`:''}${x.note?`<small class="pnote">“${esc(x.note)}”</small>`:''}${info?`<small>${info}</small>`:''}${op===false?`<small class="pwarn">Not open at this time</small>`:''}
+   <div class="pact"><button data-pvote="${x.sc}|${x.k}" aria-pressed="${mine}">👍${vn?' '+vn:''}</button><button data-pres="${x.sc}|${x.k}" aria-pressed="${!!x.res}">${x.res?'Reserved ✓':'Mark reserved'}</button><button data-pmove="${x.sc}|${x.k}">Move</button><button data-pdel="${x.sc}|${x.k}" class="pdl">${st.pdel==x.k?'Tap again':'Remove'}</button></div></div></div>`};
+ if(d===''){h+=`<section class="sec"><h3>Not sure when</h3>${items.length?`<div class="plist">${items.map(card).join('')}</div>`:`<p class="empty">Ideas without a day go here. Tap <b>Move</b> on any of them to pick a day.</p>`}</section>`}
+ else{const[y,m,dd]=d.split('-').map(Number);let ss='';try{const[,S]=sunRS(y,m,dd);ss=fm(minBB(S))}catch(e){}
+  if(!items.length)h+=`<p class="empty">Nothing planned for ${esc(dayLbl(d))} yet. Tap the <b>calendar +</b> on any restaurant or dish to add it.</p>`;
+  SLOTS.forEach(([c,l])=>{const its=items.filter(x=>(x.slot||'o')==c);if(!its.length)return;h+=`<section class="sec"><h3>${l}${c=='d'&&ss?` <small class="psun">sunset ${ss}</small>`:''}</h3><div class="plist">${its.map(card).join('')}</div></section>`})}
+ h+=grHTML();
+ $('#main').innerHTML=h;requestAnimationFrame(()=>{const a=document.querySelector('.pdays [aria-pressed=true]');a&&a.scrollIntoView({block:'nearest',inline:'center'})})}
+function grHTML(){if(!DBURL)return'';const nm=myName();
+ if(!GH())return`<section class="sec share"><h3>Group schedule</h3><p class="meta">Traveling with a bigger group? Share a schedule with everyone: group dinners, tee times, the show. Each couple or family still keeps their own trip spending. When you add something, choose <b>Whole group</b> or <b>${SH()?'Just us':'Just me'}</b>.</p>${nm?'':`<label class="jlbl first" for="gname">Your name</label><div class="jrow"><input id="gname" maxlength="20" placeholder="Mike" autocapitalize="words"></div>`}<div class="tabact" style="margin-top:12px"><button class="close" id="grstart">Start a group</button></div><label class="jlbl" for="grcode">Have a group code?</label><div class="jrow"><input id="grcode" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20"><button id="grjoin"${grChecking?' disabled':''}>${grChecking?'Checking…':'Join'}</button></div>${grErr?`<p class="jerr" role="alert">${esc(grErr)}</p>`:''}</section>`;
+ const n=GOUT.length,stx=n?(grLive?`Saving ${n} change${n==1?'':'s'}…`:`Offline. ${n} change${n==1?'':'s'} will sync when you're back online.`):grLive?'Group schedule is up to date':'Group schedule. Offline, showing the last saved version.';
+ return`<section class="sec share"><h3>Group schedule</h3><div class="sys"><span class="sdot ${n?'wait':grLive?'ok':'off'}" aria-hidden="true"></span><span>${stx}</span></div><div class="tabact"><button class="close" id="grinv">Invite to the group</button><button class="clr" id="grstop">${grLeave?'Tap again to leave':'Leave group'}</button></div><p class="note">Group code <b>${esc(GR.code)}</b>. Everyone with it sees and can change the group schedule. Trip spending stays separate.</p></section>`}
+function shareText(title,text){try{if(navigator.share){navigator.share({title,text}).catch(()=>{});return}}catch(e){}navigator.clipboard.writeText(text).then(()=>toast('Invite copied. Paste it in a text.'),()=>toast(text,6000))}
+function grInvite(){shareText('Vidanta group schedule',`Join our group schedule in the Vidanta guide. Get the guide at ${baseURL()} and add it to your home screen. Then open it from your home screen, tap the 📅 calendar, and enter group code ${GR.code}.`)}
+async function grJoinCode(){const inp=$('#grcode'),g=$('#gname');if(g&&g.value.trim())store.set('myname',g.value.trim().slice(0,20));if(!myName()){grErr='Add your name first, so the group knows who added what.';render();return}
+ const code=syNorm(inp&&inp.value);if(!code){grErr='Group codes look like kq7-2xf.';render();return}grChecking=true;grErr='';render();const e=await grJoin(code);grChecking=false;grErr=e;if(!e)toast('Joined the group schedule');render()}
+function planClick(b){
+ if(b.id=='planbtn'){const on=!st.plan;st.plan=on;st.now=st.map=st.favs=st.tabv=false;st.q='';$('#q').value='';if(on)st.pday=null;render();scrollTo({top:$('.bar').offsetTop});return true}
+ if(b.dataset.pld!=null){const x=FL[+b.dataset.pld];const r=DATA[x.k];pkOpen({v:r.key,fid:x.id,n:x.i.name,slot:guessSlot(r)});return true}
+ if(b.dataset.plv){const r=DATA.find(r=>r.key==b.dataset.plv);pkOpen({v:r.key,slot:guessSlot(r)});return true}
+ if(b.dataset.pksc){PK.sc=b.dataset.pksc;PK.note=($('#pknote')||{}).value||PK.note;pkRender();return true}
+ if(b.dataset.pkday!=null){PK.day=b.dataset.pkday;PK.note=($('#pknote')||{}).value||PK.note;PK.time=($('#pktime')||{}).value||PK.time;pkRender();return true}
+ if(b.dataset.pkslot){PK.slot=b.dataset.pkslot;PK.note=($('#pknote')||{}).value||PK.note;PK.time=($('#pktime')||{}).value||PK.time;pkRender();return true}
+ if(b.id=='pksave'){pkSave();return true}
+ if(b.id=='pkcancel'){pkClose();return true}
+ if(b.dataset.pday!=null){st.pday=b.dataset.pday;st.pdel=null;render();return true}
+ const ref=s=>{const[sc,k]=s.split('|');return[sc,k,planItems().find(x=>x.k==k&&x.sc==sc)]};
+ if(b.dataset.pvote){const[sc,k,x]=ref(b.dataset.pvote);if(x)planOp(sc,{[`plan/${k}/votes/${DID}`]:x.votes&&x.votes[DID]?null:(myName()||'Someone')});return true}
+ if(b.dataset.pres){const[sc,k,x]=ref(b.dataset.pres);if(x)planOp(sc,{[`plan/${k}/res`]:!x.res});return true}
+ if(b.dataset.pmove){const[sc,k,x]=ref(b.dataset.pmove);if(x)pkOpen({k,sc,osc:sc,v:x.v,fid:x.fid,n:x.n,day:x.day||'',slot:x.slot||'d',time:x.time||'',note:x.note||''});return true}
+ if(b.dataset.pdel){const[sc,k]=b.dataset.pdel.split('|');if(st.pdel==k){planOp(sc,{[`plan/${k}`]:null});st.pdel=null}else{st.pdel=k;setTimeout(()=>{if(st.pdel==k){st.pdel=null;if(st.plan)render()}},3000)}render();return true}
+ if(b.id=='grstart'){const g=$('#gname');if(g&&g.value.trim())store.set('myname',g.value.trim().slice(0,20));if(!myName()){grErr='Add your name first, so the group knows who added what.';render();return true}grErr='';grBegin(mkCode(),true);toast('Group started');render();setTimeout(grInvite,300);return true}
+ if(b.id=='grjoin'){grJoinCode();return true}
+ if(b.id=='grinv'){grInvite();return true}
+ if(b.id=='grstop'){if(grLeave){grLeave=false;grStop();toast('Left the group schedule')}else{grLeave=true;setTimeout(()=>{if(grLeave){grLeave=false;if(st.plan)render()}},3000)}render();return true}
+ return false}
+
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf','show'].includes(cat(x.r)));
  if(!pool.length)return null;const w=pool.map(x=>(FAV.s.includes(x.r.key)?3:1)*(x.d==null?1:x.d<150?3:x.d<350?2.2:x.d<650?1.3:.6));
@@ -794,8 +933,8 @@ async function share(title,text,hash){const url=baseURL()+'#'+hash;try{if(naviga
  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[k,v]=[h.slice(0,2),h.slice(2)];
  if(k=='j='&&/^[a-z0-9-]{7,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;st.tabv=true;st.now=st.map=st.favs=false;history.replaceState(null,'',location.pathname+location.search);render();return}
- if(k=='s='){const ix=DATA.findIndex(r=>r.key==v);if(ix>=0){st.v=ix;st.m=0;st.now=st.map=st.favs=st.tabv=false;render()}}
- if(k=='d='){const x=FL.find(f=>f.id==v);if(x){st.v=x.k;st.m=DATA[x.k].menus.indexOf(x.m);st.now=st.map=st.favs=st.tabv=false;render();requestAnimationFrame(()=>{const el=document.querySelector(`[data-fi="${FW.get(x.i)}"]`);if(el){const it=el.closest('.it');it.classList.add('flash');it.scrollIntoView({block:'center'})}})}}}
+ if(k=='s='){const ix=DATA.findIndex(r=>r.key==v);if(ix>=0){st.v=ix;st.m=0;st.now=st.map=st.favs=st.tabv=st.plan=false;render()}}
+ if(k=='d='){const x=FL.find(f=>f.id==v);if(x){st.v=x.k;st.m=DATA[x.k].menus.indexOf(x.m);st.now=st.map=st.favs=st.tabv=st.plan=false;render();requestAnimationFrame(()=>{const el=document.querySelector(`[data-fi="${FW.get(x.i)}"]`);if(el){const it=el.closest('.it');it.classList.add('flash');it.scrollIntoView({block:'center'})}})}}}
 function mkind(n){n=n.toLowerCase();return /spirit/.test(n)?'spirits':/kid/.test(n)?'kids':/sushi/.test(n)?'sushi':/dessert|crêpe|crepe|waffle|sweet|shake/.test(n)?'dessert':/coffee|santo gusto/.test(n)?'coffee':/taco/.test(n)?'tacos':/breakfast/.test(n)?'breakfast':/drink|cocktail|mixology|happy|beer|michelada|cantarito|coco|smoothie|wine/.test(n)?'drinks':/dinner|tasting/.test(n)?'dinner':'lunch'}
 const SUNLL=[20.695,-105.295];
 function ymdBB(ms){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia_Banderas'}).format(new Date(ms)).split('-').map(Number)}catch(e){const u=new Date(ms-6*3600e3);return[u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate()]}}
@@ -860,7 +999,7 @@ function renderFavs(){
  $('#main').innerHTML=h}
 function fitSeg(){const s=$('#seg');if(!s)return;s.classList.remove('tight');if([...s.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+1))s.classList.add('tight')}
 addEventListener('resize',()=>fitSeg());document.fonts&&document.fonts.ready.then(()=>fitSeg());
-function chips(){favBadge();const g=cat(DATA[st.v]);$('#seg').innerHTML=G.map(([k,l])=>`<button data-g="${k}" aria-pressed="${st.now?k=='now':st.map?k=='map':(k==g&&!st.favs)}">${k=='now'?'<span class="nowdot"></span>Now':k=='map'?'<i class="pe">📍 </i>Map':(k=='fine'?'Fine<i class="w"> dining</i>':l)+' <span>'+DATA.filter(r=>cat(r)==k).length+'</span>'}</button>`).join('');
+function chips(){favBadge();const g=cat(DATA[st.v]);$('#seg').innerHTML=G.map(([k,l])=>`<button data-g="${k}" aria-pressed="${!st.plan&&(st.now?k=='now':st.map?k=='map':(k==g&&!st.favs))}">${k=='now'?'<span class="nowdot"></span>Now':k=='map'?'<i class="pe">📍 </i>Map':(k=='fine'?'Fine<i class="w"> dining</i>':l)+' <span>'+DATA.filter(r=>cat(r)==k).length+'</span>'}</button>`).join('');
 $('#spot').hidden=st.map||st.now;{const L=spotList(g),opt=({r,k})=>`<option value="${k}"${k==st.v?' selected':''}>${dotTxt(r)}${esc(r.name)}</option>`;
  if(st.tower&&st.lsort=='near'){let h='',cur=null;L.forEach(x=>{const l=x.d!=null?distLbl(x.d):'Not on map';if(l!=cur){h+=(cur!=null?'</optgroup>':'')+`<optgroup label="${l}">`;cur=l}h+=opt(x)});$('#spot').innerHTML=h+(cur!=null?'</optgroup>':'')}
  else $('#spot').innerHTML=L.map(opt).join('')}
@@ -882,14 +1021,15 @@ function render(){
   tabBar();
   if(st.tabv){renderTab();return}
   if(st.now){renderNow();return}
+  if(st.plan){renderPlan();return}
   if(st.favs){renderFavs();return}
   if(st.map){renderMap();return}
   const r=DATA[st.v];if(!r){$('#main').innerHTML='<p class="empty">No restaurants yet.</p>';return}
   if(cat(r)=='golf'){renderGolf(r);return}
   if(cat(r)=='show'){renderShow(r);return}
-  if(!r.menus.length){$('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div><p class="empty">${cat(r)=='spa'?'No price list posted for this spa.':'No menu posted for this bar.'}</p>`;return}
+  if(!r.menus.length){$('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="pln big" data-plv="${r.key}" aria-label="Add ${esc(r.name)} to the trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg></button><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div><p class="empty">${cat(r)=='spa'?'No price list posted for this spa.':'No menu posted for this bar.'}</p>`;return}
   if(!r.menus[st.m])st.m=0;const m=r.menus[st.m];
-  $('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div>
+  $('#main').innerHTML=`<div class="venue">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="pln big" data-plv="${r.key}" aria-label="Add ${esc(r.name)} to the trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg></button><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${statHTML(r)}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}</div>
   ${r.menus.length>1?`<div class="tabs" role="tablist">${r.menus.map((x,k)=>`<button data-m="${k}" aria-pressed="${k==st.m}">${esc(x.meal)}</button>`).join('')}</div>`:''}
   ${m.hours?`<p class="hh"><b>${esc(m.meal)}:</b> ${esc(m.hours)}${m.deal?' · '+esc(m.deal):''}</p>`:''}
   <div class="menubg mb-${cat(r)=='spa'?'spa':mkind(m.meal)}">${m.sections.map(s=>`<section class="sec"><h3>${esc(s.name)}</h3>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="items">${s.items.map(i=>item(i)).join('')}</div></section>`).join('')}</div>
@@ -898,7 +1038,7 @@ function render(){
 const TEEC={Black:'#111',Blue:'#2563eb',White:'#fff',Gold:'#e0a400',Red:'#dc2626'};
 function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.findIndex(x=>x.key=='par-tee-zone'),course=r.key!='par-tee-zone';
  const s=statHTML(r);const st2=r.slabel&&s?s.replace(/(<\/span>)/,'$1'+esc(r.slabel)+': '):s;
- let h=`<div class="venue golf">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${r.sub?`<p class="gsub">${esc(r.sub)}</p>`:''}${st2}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}${r.hnote?`<p class="note">${esc(r.hnote)}</p>`:''}</div><div class="golf">`;
+ let h=`<div class="venue golf">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="pln big" data-plv="${r.key}" aria-label="Add ${esc(r.name)} to the trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg></button><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${r.sub?`<p class="gsub">${esc(r.sub)}</p>`:''}${st2}${tagHTML(r)}${venPins(st.v).length?`<button class="showmap" data-showmap="${st.v}">📍 Show on map</button>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}${r.hnote?`<p class="note">${esc(r.hnote)}</p>`:''}</div><div class="golf">`;
  h+=`<section class="sec"><h3>${course?'Book a tee time':'Ask or book'}</h3><div class="calls">${(r.contact||[]).map(c=>c.tel?`<a class="call" href="tel:${c.tel}"><span><small>${esc(c.label)}</small><b>${esc(c.show)}</b></span><span class="go">Call</span></a>`:`<a class="call" href="mailto:${esc(c.email)}"><span><small>${esc(c.label)}</small><b>${esc(c.email)}</b></span><span class="go">Email</span></a>`).join('')}</div><p class="note">${course?'Or book in person at the Pro Shop or any Concierge Desk. Singles and twosomes can be paired with other players.':'Or just ask at the Pro Shop.'} Call links may not open from inside the guide, so the numbers are written out too.</p></section>`;
  if(r.facts)h+=`<section class="sec"><h3>${course?'The course':'At a glance'}</h3><dl class="facts">${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
  if(r.tees)h+=`<section class="sec"><h3>Tees</h3><table class="tees"><thead><tr><th>Tee</th><th>Yards</th><th>Rating / slope</th></tr></thead><tbody>${r.tees.map(([t,y,rs])=>`<tr><td><span class="tdot" style="background:${TEEC[t]||'#888'}"></span>${esc(t)}</td><td>${esc(y.replace(' yd',''))}</td><td>${rs.split('|').map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></section>`;
@@ -908,7 +1048,7 @@ function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.f
  h+=`<p class="note">${pb>=0?`<button class="golink" data-v="${pb}">Par Break menu (food by the range) ›</button> `:''}${course&&ptz>=0?`<button class="golink" data-v="${ptz}">Par Tee Zone ›</button>`:''}</p></section></div>`;
  $('#main').innerHTML=h}
 function renderShow(r){const T=r.links&&r.links[0];
- let h=`<div class="venue golf">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${r.sub?`<p class="gsub">${esc(r.sub)}</p>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}${T?`<a class="book" href="${esc(T[1])}" target="_blank" rel="noopener">${esc(T[0])} <span aria-hidden="true">↗</span></a>`:''}</div><div class="golf">`;
+ let h=`<div class="venue golf">${banner(r)}<div class="vh"><h2>${esc(r.name)}</h2><button class="pln big" data-plv="${r.key}" aria-label="Add ${esc(r.name)} to the trip plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4M12 12.5v5M9.5 15h5"/></svg></button><button class="shr big" data-shs="${r.key}" aria-label="Share ${esc(r.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>${favSpotBtn(r)}</div>${r.sub?`<p class="gsub">${esc(r.sub)}</p>`:''}${r.info?`<p class="meta">${esc(r.info).replace(/\n/g,'<br>')}</p>`:''}${T?`<a class="book" href="${esc(T[1])}" target="_blank" rel="noopener">${esc(T[0])} <span aria-hidden="true">↗</span></a>`:''}</div><div class="golf">`;
  if(r.facts)h+=`<section class="sec"><h3>At a glance</h3><dl class="facts">${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
  if(r.experiences)h+=`<section class="sec"><h3>Ways to see it</h3><div class="exps">${r.experiences.map(([n,inc,p])=>`<div class="exp"><div><b>${esc(n)}</b><small>${esc(inc)}</small></div><div class="ep">from <b>${one(p)}</b><small>${other(p)}</small></div></div>`).join('')}</div>${r.pnote?`<p class="note">${esc(r.pnote)}</p>`:''}</section>`;
  if(r.access)h+=`<section class="sec"><h3>When to walk in</h3><p class="meta">Theater doors open at different times depending on your ticket.</p><table class="tees"><thead><tr><th>Show</th><th>VIP</th><th>Dinner</th><th>Canapés, show only</th></tr></thead><tbody>${r.access.map(a=>`<tr>${a.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
@@ -921,7 +1061,7 @@ function favCount(){const ids=new Set(FL.map(x=>x.id));return FAV.i.filter(x=>id
 function favBadge(){const n=favCount();$('#favn').textContent=n||'';$('#favbtn').setAttribute('aria-pressed',st.favs);$('#favbtn').setAttribute('aria-label',`Favorites${n?', '+n+' saved':''}`)}
 function save(){store.set('fav',FAV);store.set('v',st.v);store.set('m',st.m);store.set('usd',st.usd);store.set('rate',st.rate)}
 document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e.target.closest('#glpop')&&!e.target.closest('.gl')&&!e.target.closest('.heat')){gp.hidden=true}
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(b&&planClick(b))return;if(!b)return;
   if(b.classList.contains('gl')){e.preventDefault();showGl(b.dataset.gl,b);return}
   if(b.id=='glx'){$('#glpop').hidden=true;return}
   if(b.dataset.shs){const r=DATA.find(x=>x.key==b.dataset.shs);share(r.name,`${r.name} at Vidanta Vallarta`,'s='+r.key);return}
@@ -942,7 +1082,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.dataset.ldel!=null){const ix=+b.dataset.ldel;if(st.ldel===ix){if(SH()){const k=LOG[ix]&&LOG[ix].key;if(k)syOp({['log/'+k]:null})}else{LOG.splice(ix,1);logSave()}st.ldel=null}else{st.ldel=ix;setTimeout(()=>{if(st.ldel===ix){st.ldel=null;if(st.tabv)render()}},3000)}render();return}
   if(b.dataset.heat){const L=['','A little kick','Spicy','Very spicy'];let p=$('#glpop');if(!p){p=document.createElement('div');p.id='glpop';p.setAttribute('role','dialog');document.body.appendChild(p)}p.innerHTML=`<button class="x" id="glx" aria-label="Close">×</button><b>${'🌶️'.repeat(+b.dataset.heat)} ${L[+b.dataset.heat]}</b><p>Heat guide: 🌶️ a little kick, 🌶️🌶️ spicy, 🌶️🌶️🌶️ very spicy. Based on the chilies in the dish. Ask your server to tone it down if needed.</p>`;p.hidden=false;return}
   if(b.dataset.ta!=null){tabAdd(+b.dataset.ta,b.dataset.oi!=null?+b.dataset.oi:null);return}
-  if(b.dataset.tabv){st.tabv=true;st.now=false;st.map=false;st.favs=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
+  if(b.dataset.tabv){st.plan=false;st.tabv=true;st.now=false;st.map=false;st.favs=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
   if(b.dataset.tq!=null){const t=TAB.items[+b.dataset.tq];t.q+=+b.dataset.d;if(t.q<=0)TAB.items.splice(+b.dataset.tq,1);tabSave();render();return}
   if(b.id=='tiptgl'){TAB.tipOn=!TAB.tipOn;tabSave();render();return}
   if(b.dataset.ppl!=null){TAB.ppl=Math.max(1,TAB.ppl+ +b.dataset.ppl);tabSave();render();return}
@@ -955,7 +1095,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.id=='tskip'){if(b.dataset.mode=='clear')setTower('');else closeTowers();return}
   if(b.dataset.lsort){st.lsort=b.dataset.lsort;store.set('lsort',st.lsort);render();return}
   if(b.dataset.sort){st.sort=b.dataset.sort;store.set('sort',st.sort);render();return}
-  if(b.id=='favbtn'||b.dataset.g||b.dataset.v!=null||b.dataset.showmap!=null){st.now=false;st.tabv=false}
+  if(b.id=='favbtn'||b.dataset.g||b.dataset.v!=null||b.dataset.showmap!=null){st.now=false;st.tabv=false;st.plan=false}
   if(b.dataset.g=='now'){st.now=true;st.map=false;st.favs=false;st.q='';$('#q').value='';render();return}
   st.favs=false;
   if(b.dataset.g=='map'){st.map=true;st.focus=null;st.q='';$('#q').value=''}
@@ -967,10 +1107,10 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   else if(b.dataset.v!=null){st.map=false;st.v=+b.dataset.v;st.m=b.dataset.hm!=null?+b.dataset.hm:0;st.q='';$('#q').value='';scrollTo({top:$('.bar').offsetTop})}
   else if(b.dataset.m!=null)st.m=+b.dataset.m;else if(b.id=='mxn')st.usd=false;else if(b.id=='usd')st.usd=true;else return;
   save();render()});
-document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
+document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.plan=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
 document.addEventListener('input',e=>{if(e.target.id=='syname'){syNameT=e.target.value;syErr=''}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
-if(SH())syStart();render();sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
+if(SH())syStart();if(GH())grStart();render();planBadge();sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}if(e.key=='Enter'&&e.target.id=='syname'&&SH()){e.preventDefault();$('#synamesave')&&$('#synamesave').click()}});
 if(!store.get('welcomed',false)&&!store.get('towerAsked',false)&&!location.hash&&!HASH0)setTimeout(wOpen,500);
