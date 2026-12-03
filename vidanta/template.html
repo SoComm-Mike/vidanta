@@ -106,6 +106,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .win .jrow{margin-top:10px}
 .newb .nw{white-space:nowrap}@media(max-width:440px){.newb .nw{display:none}}
 #tabbar .tv{white-space:nowrap}
+#tabbar small{white-space:nowrap}@media(max-width:380px){#tabbar small{display:none}}
+.ccy{font:700 11px Inter,sans-serif;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.2);vertical-align:2px;white-space:nowrap}
 .newb{flex:none;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:#ffd36a;color:#122a2c;white-space:nowrap}
 .lrow.new{background:color-mix(in srgb,#ffd36a 22%,transparent);border-radius:10px;padding-inline:8px;margin-inline:-8px;transition:background 2s}
 .lrow.new .lv b::after{content:"New";margin-left:8px;font:600 11px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:#ffd36a;color:#122a2c;vertical-align:2px}
@@ -617,7 +619,7 @@ const one=n=>st.usd?usd(n):fmt(n);                       // the selected currenc
 const other=n=>st.usd?`${fmt(n)} MXN`:`≈ ${usd(n)} USD`;  // the other currency, for the line underneath
 function both(n){return st.usd?`${usd(n)} USD <small>${fmt(n)} MXN</small>`:`${fmt(n)} MXN <small>≈ ${usd(n)} USD</small>`}
 function tabBar(){let b=$('#tabbar');const c=tabCount(),un=SH()?syUnseen():[],nb=un.length?`<span class="newb">${un.length} new${new Set(un.map(e=>e.who)).size==1&&un[0].who?'<span class="nw"> from '+esc(un[0].who)+'</span>':''}</span>`:'';if(!b){b=document.createElement('button');b.id='tabbar';b.dataset.tabv='1';document.body.appendChild(b)}
- const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c&&lg)b.innerHTML=`<span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${one(LOG.reduce((a,e)=>a+e.tot,0))}</b></span>${nb}<span class="tv">View ›</span>`;if(c)b.innerHTML=`<span class="tc">${c}</span><span>Tab <b>${one(tabSub())}</b> <small>${other(tabSub())}</small></span>${nb}<span class="tv">View ›</span>`}
+ const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c&&lg)b.innerHTML=`<span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${one(LOG.reduce((a,e)=>a+e.tot,0))}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span></span>${nb}<span class="tv">View ›</span>`;if(c)b.innerHTML=`<span class="tc">${c}</span><span>Tab <b>${one(tabSub())}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span> <small>${other(tabSub())}</small></span>${nb}<span class="tv">View ›</span>`}
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',ms||1600)}
 function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabTip(),tot=sub+tip;
  let h=`<div class="venue"><h2>My tab</h2><p class="meta">${SH()?'Your own running tab. Trip spending below is shared.':'Saved on this phone.'} Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
