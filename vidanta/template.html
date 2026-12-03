@@ -86,6 +86,9 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .maphint .lg:first-child{margin-left:0}
 .lg.open{background:#22c55e}.lg.soon{background:#f59e0b}.lg.closed{background:#ef4444}
 .seg{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.share .sys{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
+.sdot{width:10px;height:10px;border-radius:50%;flex:none;background:#9aa}.sdot.ok{background:#22a06b}.sdot.wait{background:#e8a317}.sdot.off{background:#c0392b}
+.share .meta{margin-bottom:12px}
 .gsub{margin:-4px 0 8px;color:var(--mute);font-style:italic}
 .golf .sec h3{margin-bottom:8px}
 .calls{display:grid;gap:8px}
@@ -574,7 +577,7 @@ function tabTip(){return TAB.tipOn?Math.round(spaSub()*.15):0}
 const FID=new Map();
 function tabSave(){store.set('tab',TAB)}
 function tabFind(id,opt){return TAB.items.find(t=>t.id==id&&(t.o||'')==(opt||''))}
-function tabAdd(fi,oi){const x=FL[fi];const o=oi!=null?x.i.options[oi]:null;const ex=tabFind(x.id,o&&o.name);if(ex)ex.q++;else TAB.items.push({id:x.id,o:o?o.name:'',p:o?o.price:x.i.price,n:x.i.name,v:DATA[x.k].name,q:1});tabSave();tabBar();toast(`Added ${x.i.name}${o?' ('+o.name+')':''}`)}
+function tabAdd(fi,oi){const x=FL[fi];const o=oi!=null?x.i.options[oi]:null;if(SH()){syOp({['tab/items/'+nk()]:{id:x.id,o:o?o.name:'',p:o?o.price:x.i.price,n:x.i.name,v:DATA[x.k].name}});toast(`Added ${x.i.name}${o?' ('+o.name+')':''}`);return}const ex=tabFind(x.id,o&&o.name);if(ex)ex.q++;else TAB.items.push({id:x.id,o:o?o.name:'',p:o?o.price:x.i.price,n:x.i.name,v:DATA[x.k].name,q:1});tabSave();tabBar();toast(`Added ${x.i.name}${o?' ('+o.name+')':''}`)}
 function tabSub(){return TAB.items.reduce((a,t)=>a+t.p*t.q,0)}
 function tabCount(){return TAB.items.reduce((a,t)=>a+t.q,0)}
 function both(n){return `${fmt(n)} MXN <small>≈ $${(n/st.rate).toFixed(n/st.rate<100?2:0)} USD</small>`}
@@ -582,8 +585,8 @@ function tabBar(){let b=$('#tabbar');const c=tabCount();if(!b){b=document.create
  const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c&&lg)b.innerHTML=`<span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${fmt(LOG.reduce((a,e)=>a+e.tot,0))}</b></span><span class="tv">View ›</span>`;if(c)b.innerHTML=`<span class="tc">${c}</span><span>Tab <b>${fmt(tabSub())}</b> <small>≈ $${(tabSub()/st.rate).toFixed(0)} USD</small></span><span class="tv">View ›</span>`}
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',1600)}
 function renderTab(){const sub=tabSub(),ss=spaSub(),tip=tabTip(),tot=sub+tip;
- let h=`<div class="venue"><h2>My tab</h2><p class="meta">Saved on this phone. Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
- if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p>`+logHTML();return}
+ let h=`<div class="venue"><h2>${SH()?'Our tab':'My tab'}</h2><p class="meta">${SH()?'Shared between phones.':'Saved on this phone.'} Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
+ if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p>`+logHTML()+syHTML();return}
  const vs=[...new Set(TAB.items.map(t=>t.v))];
  h+=vs.map(v=>`<section class="sec"><h3>${esc(v)}</h3><div class="tabl">${TAB.items.map((t,ix)=>t.v!=v?'':`<div class="trow"><div class="tn">${esc(t.n)}${t.o?`<small>${esc(conv(t.o))}</small>`:''}<small>${fmt(t.p)} each (≈ $${(t.p/st.rate).toFixed(t.p/st.rate<100?2:0)} USD)</small></div><div class="qty"><button data-tq="${ix}" data-d="-1" aria-label="One less ${esc(t.n)}">−</button><span>${t.q}</span><button data-tq="${ix}" data-d="1" aria-label="One more ${esc(t.n)}">+</button></div><div class="tp">${fmt(t.p*t.q)}<small>≈ $${(t.p*t.q/st.rate).toFixed(t.p*t.q/st.rate<100?2:0)} USD</small></div></div>`).join('')}</div></section>`).join('');
  h+=`<section class="sec totals"><div class="tl"><span>Subtotal (tax included)</span><span>${both(sub)}</span></div>
@@ -593,8 +596,40 @@ function renderTab(){const sub=tabSub(),ss=spaSub(),tip=tabTip(),tot=sub+tip;
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
  ${TAB.ppl>1?`<div class="tl big"><span>Each person</span><span>${both(tot/TAB.ppl)}</span></div>`:''}
  <p class="note">Dollar amounts use ${st.rate} pesos per dollar.</p>
- <div class="tabact"><button class="close" id="tabclose">Close out tab</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Close out saves this tab to your trip spending and starts a fresh one.</p></section>`+logHTML();
+ <div class="tabact"><button class="close" id="tabclose">Close out tab</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Close out saves this tab to your trip spending and starts a fresh one.</p></section>`+logHTML()+syHTML();
  $('#main').innerHTML=h;check67([tot,Math.round(tot/st.rate),tot/TAB.ppl,Math.round(tot/TAB.ppl/st.rate),sub,Math.round(sub/st.rate),LOG.reduce((a,e)=>a+e.tot,0)])}
+
+// ===== Shared tab: Firebase Realtime Database over REST, joined with a trip code (no sign-in) =====
+const DBURL='https://vidanta-guide-default-rtdb.firebaseio.com';
+let SY=store.get('sync',null),SV=store.get('syncsv',{}),OUT=store.get('syncout',[]),syLive=false,syES=null,syBusy=false,syRetry=0,syJoin=null,syLeave=false;
+function SH(){return!!(DBURL&&SY&&SY.code)}
+function nk(){const a=crypto.getRandomValues(new Uint8Array(5));return Date.now().toString(36).padStart(9,'0')+[...a].map(x=>(x%36).toString(36)).join('')}
+function mkCode(){const A='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(12));let c='';a.forEach((x,i)=>{c+=A[x%A.length];if(i==3||i==7)c+='-'});return c}
+function setPath(o,path,val){const ps=path.split('/').filter(Boolean);if(!ps.length)return val&&typeof val=='object'?val:{};let c=o;for(let i=0;i<ps.length-1;i++){if(!c[ps[i]]||typeof c[ps[i]]!='object')c[ps[i]]={};c=c[ps[i]]}if(val==null)delete c[ps[ps.length-1]];else c[ps[ps.length-1]]=val;return o}
+function syView(){const v=JSON.parse(JSON.stringify(SV||{}));OUT.forEach(op=>Object.entries(op.u).forEach(([p,x])=>setPath(v,p,x)));
+ const it=(v.tab&&v.tab.items)||{},g=new Map();Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const id=r.id+'|'+(r.o||'');let e=g.get(id);if(!e){e={id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:0,keys:[]};g.set(id,e)}e.q++;e.keys.push(k)});
+ TAB.items=[...g.values()];const m=(v.tab&&v.tab.meta)||{};TAB.tipOn=m.tipOn!==false;TAB.ppl=m.ppl||1;
+ const lg=v.log||{};LOG.splice(0,LOG.length,...Object.keys(lg).sort().filter(k=>lg[k]&&lg[k].d).map(k=>Object.assign({},lg[k],{it:lg[k].it?Object.values(lg[k].it):[],key:k})))}
+let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();if(st.tabv)render()})}
+function syOp(u){OUT.push({k:nk(),u});store.set('syncout',OUT);syView();syRefresh();syFlush()}
+async function syFlush(){if(!SH()||syBusy||!OUT.length)return;syBusy=true;
+ try{while(OUT.length&&SH()){const op=OUT[0];const r=await fetch(`${DBURL}/trips/${SY.code}.json`,{method:'PATCH',body:JSON.stringify(op.u)});if(!r.ok)throw new Error(r.status);Object.entries(op.u).forEach(([p,x])=>setPath(SV,p,x));OUT.shift();store.set('syncout',OUT);store.set('syncsv',SV)}}
+ catch(e){clearTimeout(syRetry);syRetry=setTimeout(syFlush,15000)}finally{syBusy=false;syView();syRefresh()}}
+function syGot(path,data,patch){if(patch&&data&&typeof data=='object')Object.entries(data).forEach(([k,x])=>setPath(SV,path+'/'+k,x));else SV=path=='/'?(data&&typeof data=='object'?data:{}):setPath(SV,path,data);store.set('syncsv',SV);syView();syRefresh()}
+function syStart(){if(!SH())return;syView();try{syES&&syES.close()}catch(e){}
+ try{syES=new EventSource(`${DBURL}/trips/${SY.code}.json`);syES.onopen=()=>{syLive=true;syRefresh();syFlush()};syES.onerror=()=>{syLive=false;syRefresh()};
+  syES.addEventListener('put',e=>{try{const d=JSON.parse(e.data);syLive=true;syGot(d.path,d.data,false)}catch(x){}});
+  syES.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);syGot(d.path,d.data,true)}catch(x){}})}catch(e){}
+ syFlush()}
+function syUpload(){const u={};TAB.items.forEach(t=>{for(let i=0;i<t.q;i++)u['tab/items/'+nk()]={id:t.id,o:t.o||'',p:t.p,n:t.n,v:t.v}});LOG.forEach(e=>{const c=Object.assign({},e);delete c.key;u['log/'+nk()]=c});return u}
+function syBegin(code){const u=syUpload();if(!syJoin)u['tab/meta']={tipOn:TAB.tipOn!==false,ppl:TAB.ppl||1};SY={code};store.set('sync',SY);SV={};store.set('syncsv',SV);OUT=[];if(Object.keys(u).length)OUT.push({k:nk(),u});store.set('syncout',OUT);syJoin=null;syStart();syView();syRefresh()}
+function syStop(){syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;TAB.items=TAB.items.map(t=>({id:t.id,o:t.o,p:t.p,n:t.n,v:t.v,q:t.q}));store.set('tab',{items:TAB.items,tip:15,ppl:TAB.ppl,tipOn:TAB.tipOn,tipv2:1});LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
+function syHTML(){if(!DBURL)return'';
+ if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to their Vidanta tab. Joining means you'll both see the same tab and trip spending. Anything already on your tab gets added to it. Favorites stay on each phone.</p><div class="tabact"><button class="close" id="syjoin">Join shared tab</button><button class="clr" id="synot">Not now</button></div></section>`;
+ if(!SH())return`<section class="sec share"><h3>Share with another phone</h3><p class="meta">Both phones see the same tab and trip spending, and changes show up on the other phone in a second or two. Favorites stay on each phone. No sign-in needed.</p><div class="tabact"><button class="close" id="systart">Start sharing</button></div></section>`;
+ const n=OUT.length,stx=n?(navigator.onLine===false||!syLive?`Offline. ${n} change${n==1?'':'s'} will sync when you're back online.`:`Saving ${n} change${n==1?'':'s'}…`):syLive?'Shared tab, up to date':'Shared tab. Offline, showing the last saved version.';
+ return`<section class="sec share"><div class="sys"><span class="sdot ${n?'wait':syLive?'ok':'off'}" aria-hidden="true"></span><span>${stx}</span></div><div class="tabact"><button class="close" id="syinv">Invite another phone</button><button class="clr" id="systop">${syLeave?'Tap again to stop':'Stop sharing here'}</button></div><p class="note">Trip code ${esc(SY.code)}. Anyone with the invite link can see and change this tab, so only send it to people on the trip.</p></section>`}
+addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf'].includes(cat(x.r)));
@@ -607,7 +642,7 @@ const LOG=store.get('log',[]);
 function logSave(){store.set('log',LOG)}
 function resortDate(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia_Banderas'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function dayLbl(d){const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
-function closeTab(){const sub=tabSub(),tip=tabTip();LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending')}
+function closeTab(){const sub=tabSub(),tip=tabTip();if(SH()){if(!TAB.items.length)return;syOp({'tab/items':null,'tab/meta/ppl':1,['log/'+nk()]:{d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o||'',q:x.q,p:x.p,v:x.v}))}});toast('Saved to trip spending');return}LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending')}
 function logHTML(){if(!LOG.length)return'';const days={};LOG.forEach((e,ix)=>(days[e.d]=days[e.d]||[]).push([e,ix]));const all=LOG.reduce((a,e)=>a+e.tot,0);
  return`<section class="sec"><h3>Trip spending</h3><div class="tl big tripall"><span>Trip total</span><span>${both(all)}</span></div>${Object.keys(days).sort().reverse().map(d=>{const es=days[d];const dt=es.reduce((a,[e])=>a+e.tot,0);return`<div class="day"><div class="tl dayh"><span>${dayLbl(d)}</span><span>${both(dt)}</span></div>${es.map(([e,ix])=>`<div class="lrow"><span class="lv"><b>${esc(e.v)}</b>${(()=>{const meta=`${e.t} · ${e.n} item${e.n==1?'':'s'}${e.tip?' · incl. spa tip '+fmt(e.tip):''}`;if(!e.it||!e.it.length)return`<small>${meta}</small>`;const multi=new Set(e.it.map(x=>x.v)).size>1;return`<details class="lit"><summary><small>${meta}</small></summary><ul>${e.it.map(x=>`<li><span>${x.q>1?x.q+' × ':''}${esc(x.n)}${x.o?' <i>('+esc(x.o)+')</i>':''}${multi?`<em>${esc(x.v)}</em>`:''}</span><span>${fmt(x.p*x.q)}</span></li>`).join('')}${e.tip?`<li class="tipl"><span>Spa tip (15%)</span><span>${fmt(e.tip)}</span></li>`:''}</ul></details>`})()}</span><span class="lt">${fmt(e.tot)}<small>≈ $${(e.tot/st.rate).toFixed(0)} USD</small></span><button class="ldel${st.ldel==ix?' conf':''}" data-ldel="${ix}" aria-label="Remove ${esc(e.v)} from trip spending">${st.ldel==ix?'Remove':'×'}</button></div>`).join('')}</div>`}).join('')}</section>`}
 
@@ -623,6 +658,7 @@ function baseURL(){const r=document.referrer||'';if(/claude\.ai\/(public\/)?arti
 async function share(title,text,hash){const url=baseURL()+'#'+hash;try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[k,v]=[h.slice(0,2),h.slice(2)];
+ if(k=='j='&&/^[a-z0-9-]{12,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;st.tabv=true;st.now=st.map=st.favs=false;history.replaceState(null,'',location.pathname+location.search);render();return}
  if(k=='s='){const ix=DATA.findIndex(r=>r.key==v);if(ix>=0){st.v=ix;st.m=0;st.now=st.map=st.favs=st.tabv=false;render()}}
  if(k=='d='){const x=FL.find(f=>f.id==v);if(x){st.v=x.k;st.m=DATA[x.k].menus.indexOf(x.m);st.now=st.map=st.favs=st.tabv=false;render();requestAnimationFrame(()=>{const el=document.querySelector(`[data-fi="${FW.get(x.i)}"]`);if(el){const it=el.closest('.it');it.classList.add('flash');it.scrollIntoView({block:'center'})}})}}}
 function mkind(n){n=n.toLowerCase();return /spirit/.test(n)?'spirits':/kid/.test(n)?'kids':/sushi/.test(n)?'sushi':/dessert|crêpe|crepe|waffle|sweet|shake/.test(n)?'dessert':/coffee|santo gusto/.test(n)?'coffee':/taco/.test(n)?'tacos':/breakfast/.test(n)?'breakfast':/drink|cocktail|mixology|happy|beer|michelada|cantarito|coco|smoothie|wine/.test(n)?'drinks':/dinner|tasting/.test(n)?'dinner':'lunch'}
@@ -740,14 +776,22 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.dataset.shs){const r=DATA.find(x=>x.key==b.dataset.shs);share(r.name,`${r.name} at Vidanta Vallarta`,'s='+r.key);return}
   if(b.dataset.shd!=null){const x=FL[+b.dataset.shd];share(x.i.name,`${x.i.name} at ${DATA[x.k].name} (${fmt(x.i.price)} MXN)`,'d='+encodeURIComponent(x.id));return}
   if(b.id=='tabclose'){closeTab();render();return}
-  if(b.dataset.ldel!=null){const ix=+b.dataset.ldel;if(st.ldel===ix){LOG.splice(ix,1);logSave();st.ldel=null}else{st.ldel=ix;setTimeout(()=>{if(st.ldel===ix){st.ldel=null;if(st.tabv)render()}},3000)}render();return}
+  if(b.id=='systart'){syBegin(mkCode());toast('Sharing is on');render();return}
+  if(b.id=='syinv'){share('Our Vidanta tab','Join our shared Vidanta tab:','j='+SY.code);return}
+  if(b.id=='syjoin'){syBegin(syJoin);toast('Joined the shared tab');render();return}
+  if(b.id=='synot'){syJoin=null;render();return}
+  if(b.id=='systop'){if(syLeave){syLeave=false;syStop();toast('Stopped sharing. A copy stays on this phone.')}else{syLeave=true;setTimeout(()=>{if(syLeave){syLeave=false;if(st.tabv)render()}},3000)}render();return}
+  if(b.dataset.ldel!=null){const ix=+b.dataset.ldel;if(st.ldel===ix){if(SH()){const k=LOG[ix]&&LOG[ix].key;if(k)syOp({['log/'+k]:null})}else{LOG.splice(ix,1);logSave()}st.ldel=null}else{st.ldel=ix;setTimeout(()=>{if(st.ldel===ix){st.ldel=null;if(st.tabv)render()}},3000)}render();return}
   if(b.dataset.heat){const L=['','A little kick','Spicy','Very spicy'];let p=$('#glpop');if(!p){p=document.createElement('div');p.id='glpop';p.setAttribute('role','dialog');document.body.appendChild(p)}p.innerHTML=`<button class="x" id="glx" aria-label="Close">×</button><b>${'🌶️'.repeat(+b.dataset.heat)} ${L[+b.dataset.heat]}</b><p>Heat guide: 🌶️ a little kick, 🌶️🌶️ spicy, 🌶️🌶️🌶️ very spicy. Based on the chilies in the dish. Ask your server to tone it down if needed.</p>`;p.hidden=false;return}
   if(b.dataset.ta!=null){tabAdd(+b.dataset.ta,b.dataset.oi!=null?+b.dataset.oi:null);return}
   if(b.dataset.tabv){st.tabv=true;st.now=false;st.map=false;st.favs=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
+  if(b.dataset.tq!=null&&SH()){const t=TAB.items[+b.dataset.tq];if(t){if(+b.dataset.d>0)syOp({['tab/items/'+nk()]:{id:t.id,o:t.o||'',p:t.p,n:t.n,v:t.v}});else syOp({['tab/items/'+t.keys[t.keys.length-1]]:null})}return}
   if(b.dataset.tq!=null){const t=TAB.items[+b.dataset.tq];t.q+=+b.dataset.d;if(t.q<=0)TAB.items.splice(+b.dataset.tq,1);tabSave();render();return}
+  if(b.id=='tiptgl'&&SH()){syOp({'tab/meta/tipOn':!TAB.tipOn});return}
   if(b.id=='tiptgl'){TAB.tipOn=!TAB.tipOn;tabSave();render();return}
+  if(b.dataset.ppl!=null&&SH()){syOp({'tab/meta/ppl':Math.max(1,TAB.ppl+ +b.dataset.ppl)});return}
   if(b.dataset.ppl!=null){TAB.ppl=Math.max(1,TAB.ppl+ +b.dataset.ppl);tabSave();render();return}
-  if(b.id=='tabclr'){if(st.clr){TAB.items=[];TAB.ppl=1;st.clr=false;tabSave()}else{st.clr=true;setTimeout(()=>{if(st.clr){st.clr=false;if(st.tabv)render()}},3000)}render();return}
+  if(b.id=='tabclr'){if(st.clr){if(SH())syOp({'tab/items':null,'tab/meta/ppl':1});else{TAB.items=[];TAB.ppl=1;tabSave()}st.clr=false}else{st.clr=true;setTimeout(()=>{if(st.clr){st.clr=false;if(st.tabv)render()}},3000)}render();return}
   if(b.id=='surp'){st.pick=surprise();st.pick=st.pick?st.pick.k:-1;render();return}
   if(b.dataset.fi!=null||b.dataset.fs!=null){const isI=b.dataset.fi!=null,id=isI?FL[+b.dataset.fi].id:b.dataset.fs,arr=isI?FAV.i:FAV.s,ix=arr.indexOf(id);ix>=0?arr.splice(ix,1):arr.push(id);save();if(st.favs){render();return}document.querySelectorAll(isI?`[data-fi="${b.dataset.fi}"]`:`[data-fs="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',ix<0));favBadge();return}
   if(b.id=='favbtn'){st.now=false;st.favs=!st.favs;st.map=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
@@ -770,7 +814,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   save();render()});
 document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=v;save();render()}}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
-render();sunLine();wxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
+if(SH())syStart();render();sunLine();wxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers()});
 if(!st.tower&&!store.get('towerAsked',false)&&!location.hash)setTimeout(()=>openTowers(true),600);
