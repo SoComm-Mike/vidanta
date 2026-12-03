@@ -1,0 +1,918 @@
+{
+ "name": "Salum",
+ "short": "Salum",
+ "info": "Beachland\nDaily 3pm to 10:45pm\nBeachside eateries and market: tacos, craft beer, micheladas, coconuts, churros, elotes and more",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Waves n' Tacos",
+   "sections": [
+    {
+     "name": "Tacos",
+     "items": [
+      {
+       "name": "Al Pastor",
+       "price": 50,
+       "size": "60 g"
+      },
+      {
+       "name": "Grilled Beef",
+       "price": 55,
+       "size": "60 g"
+      },
+      {
+       "name": "Chorizo",
+       "price": 50,
+       "size": "60 g"
+      },
+      {
+       "name": "Poblano Chili Strips",
+       "price": 45
+      },
+      {
+       "name": "Mushrooms",
+       "price": 50
+      },
+      {
+       "name": "Rib Eye",
+       "price": 85,
+       "size": "60 g",
+       "desc": "Grilled rib eye, roasted onion, avocado."
+      },
+      {
+       "name": "Campechano",
+       "price": 75,
+       "size": "60 g",
+       "desc": "Grilled beef, pastor, chorizo, pork cracklings."
+      },
+      {
+       "name": "Costra de Asada",
+       "price": 90,
+       "size": "60 g",
+       "desc": "Grilled beef in a crispy cheese crust, guacamole."
+      },
+      {
+       "name": "Braised Chicken",
+       "price": 60,
+       "size": "60 g",
+       "desc": "Roasted marinated chicken, beans."
+      },
+      {
+       "name": "Olvidado de Camarón",
+       "price": 80,
+       "size": "60 g",
+       "desc": "Chili-marinated shrimp, pickled onion, beans, herbs, avocado, jicama.",
+       "options": [
+        {
+         "name": "Add cheese",
+         "price": 105
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pitas and Quesadillas",
+     "items": [
+      {
+       "name": "Plain Quesadilla",
+       "price": 50
+      },
+      {
+       "name": "Grilled Rib Eye Quesadilla",
+       "price": 105,
+       "size": "80 g",
+       "desc": "Rib eye, avocado, onion.",
+       "options": [
+        {
+         "name": "With cheese",
+         "price": 130
+        }
+       ]
+      },
+      {
+       "name": "Pastor Pita",
+       "price": 115,
+       "size": "80 g",
+       "desc": "Pastor, jocoque cheese, pineapple, onion, cilantro.",
+       "options": [
+        {
+         "name": "With beef",
+         "price": 130
+        }
+       ]
+      },
+      {
+       "name": "Vegan Pita",
+       "price": 110,
+       "desc": "Chipotle hummus, arugula, marinated vegetables, sprouts."
+      },
+      {
+       "name": "Gringa",
+       "price": 130,
+       "size": "90 g",
+       "desc": "Flour tortilla, cheese, al pastor, grilled pineapple."
+      },
+      {
+       "name": "Guacamole",
+       "price": 95,
+       "desc": "With corn tortilla chips."
+      },
+      {
+       "name": "Grilled Spring Onions",
+       "price": 60
+      },
+      {
+       "name": "Pico de Gallo",
+       "price": 65
+      },
+      {
+       "name": "Cheese Cracklings",
+       "price": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Santo Gusto",
+   "sections": [
+    {
+     "name": "Sweet Pastries",
+     "items": [
+      {
+       "name": "Chocolatín",
+       "price": 50,
+       "desc": "Chocolate puff pastry."
+      },
+      {
+       "name": "Vanilla Concha",
+       "price": 50,
+       "desc": "Mexican shell sweet bread."
+      },
+      {
+       "name": "Chocolate Concha",
+       "price": 50,
+       "desc": "Mexican shell sweet bread."
+      },
+      {
+       "name": "Banana Muffin",
+       "price": 50
+      },
+      {
+       "name": "Chocolate Muffin",
+       "price": 50
+      },
+      {
+       "name": "Piloncillo Raisin Roll",
+       "price": 50,
+       "desc": "Raw sugar cinnamon roll."
+      },
+      {
+       "name": "Whole Wheat Cookies",
+       "price": 40
+      },
+      {
+       "name": "Brownie",
+       "price": 50
+      }
+     ]
+    },
+    {
+     "name": "Salads",
+     "items": [
+      {
+       "name": "Spinach Salad",
+       "price": 220,
+       "desc": "Mushrooms, avocado, red onion, hearts of palm, panela cheese, tomato, bacon."
+      },
+      {
+       "name": "Quinoa Salad",
+       "price": 205,
+       "desc": "Greens, peppers, olives, red onion, avocado, tomato, cucumber, peanuts, yogurt-mint dressing."
+      }
+     ]
+    },
+    {
+     "name": "Turnovers and Quiche",
+     "items": [
+      {
+       "name": "Ham and Cheese Turnover",
+       "price": 95
+      },
+      {
+       "name": "Cheese and Corn Turnover",
+       "price": 95
+      },
+      {
+       "name": "Quiche of the Day",
+       "price": 65
+      }
+     ]
+    },
+    {
+     "name": "Panini",
+     "items": [
+      {
+       "name": "Vegan Panini",
+       "price": 150,
+       "desc": "Gluten-free bread, spirulina veggie burger, arugula."
+      },
+      {
+       "name": "Charcuterie Panini",
+       "price": 150,
+       "desc": "Baguette, garlic mayo, three house charcuterie meats, sun-dried tomato."
+      },
+      {
+       "name": "Classic Panini",
+       "price": 150,
+       "desc": "Baguette, house ham, Gruyère, butter."
+      },
+      {
+       "name": "Mexican Panini",
+       "price": 150,
+       "desc": "Ciabatta, chicken milanese, Oaxaca cheese, avocado."
+      },
+      {
+       "name": "Spanish Panini",
+       "price": 150,
+       "desc": "Baguette, Manchego, chorizo, sun-dried tomato."
+      },
+      {
+       "name": "Croissant",
+       "price": 150,
+       "desc": "Ham and Gouda."
+      },
+      {
+       "name": "Caprese Panini",
+       "price": 180,
+       "desc": "Ciabatta, fresh mozzarella, farm tomato, pesto."
+      }
+     ]
+    },
+    {
+     "name": "Coffee and More",
+     "items": [
+      {
+       "name": "Nutella Hot Chocolate",
+       "price": 80,
+       "options": [
+        {
+         "name": "Small",
+         "price": 80
+        },
+        {
+         "name": "Large",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Mayan Hot Chocolate",
+       "price": 80,
+       "options": [
+        {
+         "name": "Small",
+         "price": 80
+        },
+        {
+         "name": "Large",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Cappuccino",
+       "price": 85,
+       "options": [
+        {
+         "name": "Small",
+         "price": 85
+        },
+        {
+         "name": "Large",
+         "price": 110
+        }
+       ]
+      },
+      {
+       "name": "American Coffee",
+       "price": 65,
+       "options": [
+        {
+         "name": "Small",
+         "price": 65
+        },
+        {
+         "name": "Large",
+         "price": 85
+        }
+       ]
+      },
+      {
+       "name": "Decaf",
+       "price": 65,
+       "options": [
+        {
+         "name": "Small",
+         "price": 65
+        },
+        {
+         "name": "Large",
+         "price": 85
+        }
+       ]
+      },
+      {
+       "name": "Caramel, Vanilla, or Cookies & Cream Macchiato",
+       "price": 90,
+       "options": [
+        {
+         "name": "Small",
+         "price": 90
+        },
+        {
+         "name": "Large",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Espresso",
+       "price": 75
+      },
+      {
+       "name": "Espresso Cortado",
+       "price": 80
+      },
+      {
+       "name": "Double Espresso",
+       "price": 95
+      },
+      {
+       "name": "Extra Shot",
+       "price": 40
+      },
+      {
+       "name": "Flavor Shot",
+       "price": 40
+      },
+      {
+       "name": "Glass of Milk",
+       "price": 30
+      },
+      {
+       "name": "Orange Juice",
+       "price": 55
+      },
+      {
+       "name": "Soft Drinks",
+       "price": 55
+      },
+      {
+       "name": "Milkshakes",
+       "price": 120,
+       "desc": "Strawberry, chocolate, or vanilla."
+      }
+     ]
+    },
+    {
+     "name": "Water",
+     "items": [
+      {
+       "name": "Bonafont",
+       "price": 35,
+       "size": "330 ml"
+      },
+      {
+       "name": "Evian",
+       "price": 70,
+       "size": "330 ml"
+      },
+      {
+       "name": "Perrier",
+       "price": 70,
+       "size": "330 ml"
+      },
+      {
+       "name": "Evian",
+       "price": 100,
+       "size": "750 ml"
+      },
+      {
+       "name": "Alameda",
+       "price": 140,
+       "size": "750 ml",
+       "desc": "Still or sparkling."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Huama Beer",
+   "sections": [
+    {
+     "name": "On Tap",
+     "items": [
+      {
+       "name": "Mexican Draft Craft Beer",
+       "price": 145
+      },
+      {
+       "name": "Beer Flight",
+       "price": 175,
+       "desc": "Any 4 of the 6 craft brews on tap."
+      }
+     ]
+    },
+    {
+     "name": "Craft Bottles",
+     "items": [
+      {
+       "name": "Colima Páramo IPA",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Colima."
+      },
+      {
+       "name": "American Pale Ale",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "San Luis Potosí."
+      },
+      {
+       "name": "Ippolita IPA",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Guadalajara."
+      },
+      {
+       "name": "Mexican Blonde Ale",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "San Luis Potosí."
+      },
+      {
+       "name": "Colimita Lager",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Colima."
+      },
+      {
+       "name": "Fortuna Lager",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Guadalajara."
+      },
+      {
+       "name": "Afortunada Wheat",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Guadalajara."
+      },
+      {
+       "name": "India Brown Ale",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "San Luis Potosí."
+      },
+      {
+       "name": "Colima Ticús Porter",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "Colima."
+      },
+      {
+       "name": "Robust Porter",
+       "price": 145,
+       "size": "355 ml",
+       "desc": "San Luis Potosí."
+      }
+     ]
+    },
+    {
+     "name": "Traditional Beers",
+     "items": [
+      {
+       "name": "Domestic Beer",
+       "price": 85,
+       "size": "355 ml"
+      },
+      {
+       "name": "Imported Beer",
+       "price": 91,
+       "size": "355 ml"
+      },
+      {
+       "name": "Non-Alcoholic Beer",
+       "price": 79,
+       "size": "355 ml"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Cantaritos & Micheladas",
+   "sections": [
+    {
+     "name": "Cantaritos",
+     "items": [
+      {
+       "name": "Amatitlán",
+       "price": 220,
+       "desc": "Espolón Blanco, orange, grapefruit, salt, lime.",
+       "options": [
+        {
+         "name": "Medium",
+         "price": 220
+        },
+        {
+         "name": "Large",
+         "price": 465
+        }
+       ]
+      },
+      {
+       "name": "Tropical",
+       "price": 275,
+       "desc": "Espolón Blanco, passion fruit, orange, grapefruit, salt, lime.",
+       "options": [
+        {
+         "name": "Medium",
+         "price": 275
+        },
+        {
+         "name": "Large",
+         "price": 535
+        }
+       ]
+      },
+      {
+       "name": "Nektar",
+       "price": 250,
+       "desc": "Mil Heridas mezcal, passion fruit, basil, lime, hibiscus, ginger.",
+       "options": [
+        {
+         "name": "Medium",
+         "price": 250
+        },
+        {
+         "name": "Large",
+         "price": 525
+        }
+       ]
+      },
+      {
+       "name": "La Cantina",
+       "price": 240,
+       "desc": "Espolón Blanco, melon liqueur, soursop, cucumber, lime.",
+       "options": [
+        {
+         "name": "Medium",
+         "price": 240
+        },
+        {
+         "name": "Large",
+         "price": 505
+        }
+       ]
+      },
+      {
+       "name": "Cora Jr.",
+       "price": 92,
+       "desc": "Grapefruit soda, lime, salt (no alcohol)."
+      }
+     ]
+    },
+    {
+     "name": "Micheladas",
+     "items": [
+      {
+       "name": "Classic",
+       "price": 150,
+       "size": "700 ml",
+       "desc": "Lager, black sauces, Tabasco, lime, seasonal fruit."
+      },
+      {
+       "name": "Marinera",
+       "price": 190,
+       "size": "700 ml",
+       "desc": "Lager, clamato, Bloody Mary mix, lime, seasonal fruit."
+      },
+      {
+       "name": "Chamoy",
+       "price": 170,
+       "size": "700 ml",
+       "desc": "Lager, tamarind, chamoy, fruit sticks, lime."
+      },
+      {
+       "name": "Mango",
+       "price": 170,
+       "size": "700 ml",
+       "desc": "Lager, mango, chamoy, fruit sticks, lime."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Coco & Champagne",
+   "sections": [
+    {
+     "name": "Coconuts",
+     "items": [
+      {
+       "name": "Coco Natural",
+       "price": 110,
+       "desc": "Fresh coconut water and pulp with chili, salt, lime."
+      },
+      {
+       "name": "Crazy Coconut",
+       "price": 180,
+       "desc": "Gin, rum, vodka, tequila, coconut water, lime."
+      },
+      {
+       "name": "Caribbean Coconut",
+       "price": 180,
+       "desc": "Vodka, rum, tequila, coconut cream, lime."
+      },
+      {
+       "name": "Coco & Gin",
+       "price": 180,
+       "desc": "Gin, coconut water, lime."
+      }
+     ]
+    },
+    {
+     "name": "Champagne",
+     "items": [
+      {
+       "name": "Moët & Chandon Ice (glass)",
+       "price": 465,
+       "size": "150 ml"
+      },
+      {
+       "name": "Moët & Chandon Ice (bottle)",
+       "price": 17965,
+       "size": "750 ml"
+      },
+      {
+       "name": "Moët & Chandon Brut (half bottle)",
+       "price": 995,
+       "size": "375 ml"
+      },
+      {
+       "name": "Mimosa",
+       "price": 230,
+       "desc": "Prosecco and orange juice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Smoothies & Cocktails",
+   "sections": [
+    {
+     "name": "Smoothies",
+     "items": [
+      {
+       "name": "Green Paradise",
+       "price": 130,
+       "desc": "Orange, pineapple, banana, kiwi, spinach."
+      },
+      {
+       "name": "Jungala",
+       "price": 130,
+       "desc": "Orange, banana, blueberry, mango, yogurt, soy milk, chia."
+      },
+      {
+       "name": "ABC Juice",
+       "price": 130,
+       "desc": "Orange, carrot, spinach, ginger."
+      },
+      {
+       "name": "Vitality",
+       "price": 130,
+       "size": "600 ml",
+       "desc": "Milk, honey, amaranth, almonds, turmeric, peach, banana."
+      },
+      {
+       "name": "Tropical Sun",
+       "price": 130,
+       "desc": "Orange, passion fruit, pineapple, melon, turmeric."
+      },
+      {
+       "name": "Cool Magic",
+       "price": 130,
+       "desc": "Orange, lime, ginger, cucumber, green apple, beet."
+      },
+      {
+       "name": "Alma Verde",
+       "price": 130,
+       "desc": "Orange, spinach, pineapple, lime, broccoli, cucumber."
+      }
+     ]
+    },
+    {
+     "name": "Classics",
+     "items": [
+      {
+       "name": "Mojito",
+       "price": 165,
+       "desc": "Classic, strawberry, mango, kiwi, soursop, guava, blackberry, or hibiscus."
+      },
+      {
+       "name": "Margarita",
+       "price": 165,
+       "desc": "Classic, strawberry, mango, kiwi, soursop, guava, blackberry, or hibiscus."
+      },
+      {
+       "name": "Daiquiri",
+       "price": 165,
+       "desc": "Classic, strawberry, mango, kiwi, soursop, guava, blackberry, or hibiscus."
+      },
+      {
+       "name": "Miami Vice",
+       "price": 165,
+       "desc": "White rum, strawberries, piña colada mix."
+      },
+      {
+       "name": "Mud Slide",
+       "price": 168,
+       "desc": "Vodka, Irish cream, Kahlúa, evaporated milk."
+      }
+     ]
+    },
+    {
+     "name": "Signature Cocktails",
+     "items": [
+      {
+       "name": "East Side",
+       "price": 223,
+       "desc": "Mil Heridas mezcal, pineapple, grapefruit, agave, lime, vanilla, aquafaba."
+      },
+      {
+       "name": "Don Tino",
+       "price": 235,
+       "desc": "El Divisadero raicilla, Hpnotiq, blue Curaçao, passion fruit, pineapple, lime."
+      },
+      {
+       "name": "The Icon",
+       "price": 270,
+       "desc": "7 Leguas Blanco, St-Germain, grapefruit, lime, aquafaba."
+      },
+      {
+       "name": "Paradise on the Rum",
+       "price": 255,
+       "desc": "Zacapa rum, Aperol, pineapple, brown sugar, lime."
+      },
+      {
+       "name": "Keep It Classy",
+       "price": 270,
+       "desc": "The Botanist gin, Pama liqueur, cinnamon rum, strawberry, cranberry."
+      }
+     ]
+    },
+    {
+     "name": "Flecha Azul Tequila Cocktails",
+     "items": [
+      {
+       "name": "Alt + 24",
+       "price": 360,
+       "desc": "Flecha Azul Reposado, Aperol, lime, syrup, ginger beer."
+      },
+      {
+       "name": "Bumblebee",
+       "price": 360,
+       "desc": "Flecha Azul Reposado, lime, ginger beer."
+      },
+      {
+       "name": "Flecharita",
+       "price": 330,
+       "desc": "Flecha Azul Blanco, Grand Marnier, lime, simple syrup."
+      },
+      {
+       "name": "Paloma Flecha",
+       "price": 290,
+       "desc": "Flecha Azul Blanco, lime, grapefruit, club soda."
+      },
+      {
+       "name": "Flecha Tonic",
+       "price": 290,
+       "desc": "Flecha Azul Blanco, tonic."
+      },
+      {
+       "name": "Flechajito",
+       "price": 290,
+       "desc": "Flecha Azul Reposado, lime, spearmint, sparkling water, bitters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Sweets & Street Snacks",
+   "sections": [
+    {
+     "name": "Hot Dogs",
+     "items": [
+      {
+       "name": "Hot Dog Salum",
+       "price": 150,
+       "desc": "Kosher beef sausage, ketchup, mustard, mayo, pickles, onion, tomato, cheese."
+      },
+      {
+       "name": "Extra Bacon",
+       "price": 35
+      }
+     ]
+    },
+    {
+     "name": "Elotes & Esquites",
+     "items": [
+      {
+       "name": "Corn on the Cob",
+       "price": 60,
+       "size": "1 pc",
+       "desc": "Add lime, sour cream, cheeses, flavored mayos, or chili powder."
+      },
+      {
+       "name": "Esquites",
+       "price": 60,
+       "desc": "Jalisco corn kernels scented with epazote."
+      },
+      {
+       "name": "House Esquites",
+       "price": 65,
+       "desc": "Sour cream, panela cheese, piquín chili, mayo, lime, cilantro."
+      },
+      {
+       "name": "Northern Esquites",
+       "price": 85,
+       "desc": "Dried beef, morita chili sauce, panela cheese, lime.",
+       "heat": 1
+      },
+      {
+       "name": "Tosti Elote",
+       "price": 90,
+       "desc": "Corn over crunchy chips with cheese, sour cream, salsa, jalapeños.",
+       "heat": 1
+      }
+     ]
+    },
+    {
+     "name": "Churros",
+     "items": [
+      {
+       "name": "Filled Churro",
+       "price": 70,
+       "size": "1 pc",
+       "desc": "Condensed milk, caramel, Mexican chocolate, Nutella, or berry jam."
+      },
+      {
+       "name": "Churro Ice Cream Sandwich",
+       "price": 125,
+       "size": "2 pcs"
+      },
+      {
+       "name": "Cinnamon Sugar Churros",
+       "price": 60,
+       "size": "3 pcs"
+      }
+     ]
+    },
+    {
+     "name": "Ice Cream",
+     "items": [
+      {
+       "name": "Ice Cream or Sorbet",
+       "price": 60,
+       "size": "1 scoop",
+       "options": [
+        {
+         "name": "1 scoop",
+         "price": 60
+        },
+        {
+         "name": "2 scoops",
+         "price": 110
+        }
+       ]
+      },
+      {
+       "name": "Popsicles",
+       "price": 75
+      },
+      {
+       "name": "Dipped Popsicles",
+       "price": 75
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "name": "Par Tee Zone",
+ "short": "Par Tee Zone",
+ "category": "golf",
+ "sub": "High-tech driving range and golf games",
+ "slabel": "",
+ "info": "At Par Break, next to the driving range\nDaily 7am to 10pm\nInRange radar tracks every shot, with stats on an iPad or the InRange app\nThree indoor bays plus the outdoor range\nGames like Twenty-One, Shrinking Target and Bullseye, plus virtual rounds on famous courses\nNo experience needed, all ages welcome. Snacks and drinks served",
+ "facts": [
+  [
+   "Indoor bays",
+   "3"
+  ],
+  [
+   "Ages",
+   "All"
+  ],
+  [
+   "Experience",
+   "None needed"
+  ]
+ ],
+ "price": "No prices posted anywhere (checked). Ask at the Pro Shop or call golf.",
+ "hnote": "Hours are from Vidanta's 2023 announcement. Call to confirm.",
+ "contact": [
+  {
+   "label": "Vidanta Golf (toll free from US and Canada)",
+   "tel": "+18662314423",
+   "show": "1-866-231-4423"
+  },
+  {
+   "label": "Resort main line",
+   "tel": "+523222264000",
+   "show": "+52 322 226 4000"
+  },
+  {
+   "label": "Golf email",
+   "email": "golfnv@vidantagolf.com"
+  }
+ ],
+ "menus": []
+}

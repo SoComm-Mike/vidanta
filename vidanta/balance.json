@@ -1,0 +1,525 @@
+{
+ "name": "Balance",
+ "short": "Balance",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Lunch",
+   "sections": [
+    {
+     "name": "Salads",
+     "items": [
+      {
+       "name": "Spinach Salad",
+       "size": "325 g",
+       "price": 255,
+       "desc": "Mushrooms, avocado, red onion, hearts of palm, panela cheese, tomatoes, crispy bacon."
+      },
+      {
+       "name": "Quinoa Salad",
+       "size": "430 g",
+       "price": 240,
+       "desc": "Mixed lettuce, quinoa, peppers, black olives, red onion, avocado, cherry tomatoes, cucumber, peanuts, mint yogurt dressing."
+      },
+      {
+       "name": "Brio Salad",
+       "size": "480 g",
+       "price": 260,
+       "desc": "Chicken breast (80 g), artichoke hearts, baby corn, asparagus, mixed lettuce, hearts of palm, tomatoes, almonds."
+      },
+      {
+       "name": "Balance Salad",
+       "size": "360 g",
+       "price": 245,
+       "desc": "Baby spinach, arugula, orange, grilled chicken (80 g), Parmesan, green apple, cashews, cranberries, honey-mustard vinaigrette."
+      },
+      {
+       "name": "Tuna Salad",
+       "size": "240 g",
+       "price": 265,
+       "desc": "Tuna (80 g), mixed lettuce, celery, onion, mayo."
+      },
+      {
+       "name": "Fruit Salad",
+       "size": "580 g",
+       "price": 210
+      }
+     ]
+    },
+    {
+     "name": "Sandwiches",
+     "note": "Choice of bread: rye, wholewheat, multigrain, or focaccia.",
+     "items": [
+      {
+       "name": "Greek Chicken",
+       "size": "320 g",
+       "price": 270,
+       "desc": "Grilled chicken (100 g), oregano, tzatziki, roasted peppers, black olives, red onion, tomato, spinach."
+      },
+      {
+       "name": "Balance Club Croissant",
+       "size": "255 g",
+       "price": 285,
+       "desc": "Pork and turkey ham, Gouda, bacon, tomato, lettuce, mayo."
+      },
+      {
+       "name": "Veggie Sandwich",
+       "size": "310 g",
+       "price": 240,
+       "desc": "Spinach, baby corn, alfalfa sprouts, mayo, hearts of palm, cucumber, panela cheese, carrot."
+      },
+      {
+       "name": "Turkey and Cranberry",
+       "size": "320 g",
+       "price": 295,
+       "desc": "Turkey ham (80 g), tomato, mayo, avocado, cranberry jam, lettuce."
+      },
+      {
+       "name": "Roast Beef",
+       "size": "350 g",
+       "price": 295,
+       "desc": "Roast beef (150 g), tomato, mayo, lettuce, Gouda."
+      },
+      {
+       "name": "Chicken Sandwich",
+       "size": "280 g",
+       "price": 275,
+       "desc": "Spinach, tomato, chicken breast (100 g), peppers, Mozzarella, pesto."
+      }
+     ]
+    },
+    {
+     "name": "Wraps",
+     "items": [
+      {
+       "name": "Veggie Wrap",
+       "size": "330 g",
+       "price": 240,
+       "desc": "Spinach, baby corn, alfalfa sprouts, mayo, hearts of palm, cucumber, panela cheese, carrot."
+      },
+      {
+       "name": "BLT Wrap",
+       "size": "200 g",
+       "price": 250,
+       "desc": "Bacon (60 g), lettuce, tomato."
+      },
+      {
+       "name": "Ham and Cheese Wrap",
+       "size": "270 g",
+       "price": 250,
+       "desc": "Turkey ham (100 g) and Gouda."
+      },
+      {
+       "name": "Chicken Wrap",
+       "size": "250 g",
+       "price": 250,
+       "desc": "Spinach, tomato, chicken breast (100 g), lettuce, Gouda."
+      },
+      {
+       "name": "Eggs and Bacon Wrap",
+       "size": "290 g",
+       "price": 285,
+       "desc": "Scrambled eggs (120 g) with bacon (60 g)."
+      }
+     ]
+    },
+    {
+     "name": "Sweet Crêpes",
+     "items": [
+      {
+       "name": "Nutella Crêpe",
+       "size": "440 g",
+       "price": 265,
+       "desc": "Nutella, banana, grated coconut."
+      },
+      {
+       "name": "Choco-Strawberry Crêpe",
+       "size": "300 g",
+       "price": 260,
+       "desc": "Chocolate ganache, strawberries, whipped cream, sponge cake bits."
+      },
+      {
+       "name": "Apple Strudel Crêpe",
+       "size": "450 g",
+       "price": 260,
+       "desc": "Vanilla cream, caramelized apples, raisins, candied walnuts, whipped cream."
+      }
+     ]
+    },
+    {
+     "name": "Savory Crêpes",
+     "items": [
+      {
+       "name": "Florentine Crêpe",
+       "size": "330 g",
+       "price": 275,
+       "desc": "Spinach and cream."
+      },
+      {
+       "name": "Caprese Crêpe",
+       "size": "430 g",
+       "price": 275,
+       "desc": "Mozzarella, tomato, pesto."
+      },
+      {
+       "name": "Ham and Cheese Crêpe",
+       "size": "430 g",
+       "price": 270,
+       "desc": "Gouda and ham (100 g)."
+      }
+     ]
+    },
+    {
+     "name": "Bowls",
+     "items": [
+      {
+       "name": "Açaí Bowl",
+       "size": "350 g",
+       "price": 250,
+       "desc": "Açaí, raspberries, blackberries, strawberries, blueberries, agave. Toppings: blueberries, banana, strawberries, granola, coconut, or cacao nibs."
+      },
+      {
+       "name": "Coco & Chía Bowl",
+       "size": "450 g",
+       "price": 250,
+       "desc": "Coconut milk, chia, ginger, cinnamon, agave. Toppings: pineapple, papaya, strawberries, granola, coconut, banana, cacao nibs, cranberries, or almonds."
+      },
+      {
+       "name": "Tropical Sunshine Bowl",
+       "size": "410 g",
+       "price": 250,
+       "desc": "Mango, passion fruit, pineapple, agave. Toppings: strawberries, banana, pineapple, granola, coconut, amaranth, or almonds."
+      }
+     ]
+    },
+    {
+     "name": "Others",
+     "items": [
+      {
+       "name": "Yogurt",
+       "size": "125 g",
+       "price": 55
+      },
+      {
+       "name": "Greek Yogurt",
+       "size": "125 g",
+       "price": 90
+      },
+      {
+       "name": "Sabritas (chips)",
+       "size": "42 to 58 g",
+       "price": 55,
+       "desc": "Ask your host for available options."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Desserts",
+   "sections": [
+    {
+     "name": "Desserts & Bakery",
+     "items": [
+      {
+       "name": "Ice Cream",
+       "size": "1 scoop",
+       "price": 70,
+       "options": [
+        {
+         "name": "2 scoops",
+         "price": 140
+        }
+       ]
+      },
+      {
+       "name": "Muffin",
+       "price": 60
+      },
+      {
+       "name": "Brownie",
+       "price": 75
+      },
+      {
+       "name": "Donuts",
+       "price": 55
+      },
+      {
+       "name": "Sweet Roll",
+       "size": "1 pc",
+       "price": 45
+      },
+      {
+       "name": "Wholewheat Cookies",
+       "price": 65
+      },
+      {
+       "name": "Bagel",
+       "price": 150,
+       "desc": "With cream cheese and jam."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Drinks",
+   "sections": [
+    {
+     "name": "Shakes",
+     "note": "600 ml. Choice of soy, low-fat, whole, or almond milk, with honey or agave.",
+     "items": [
+      {
+       "name": "Forte",
+       "price": 150,
+       "desc": "Milk, banana, papaya, oatmeal, almonds, honey."
+      },
+      {
+       "name": "Brio",
+       "price": 165,
+       "desc": "Milk, amaranth, honey, walnuts, almonds, banana."
+      },
+      {
+       "name": "Cocoa Power",
+       "price": 150,
+       "desc": "Milk, banana, cocoa, almonds, honey."
+      },
+      {
+       "name": "Cool Wave",
+       "price": 150,
+       "desc": "Banana, milk, orange and carrot juice, yogurt, mango, chia."
+      },
+      {
+       "name": "Milkshake",
+       "price": 190
+      }
+     ]
+    },
+    {
+     "name": "Smoothies",
+     "note": "All 600 ml",
+     "items": [
+      {
+       "name": "Relax",
+       "price": 140,
+       "desc": "Orange, pineapple, papaya."
+      },
+      {
+       "name": "Energy",
+       "price": 140,
+       "desc": "Orange, strawberry, almond."
+      },
+      {
+       "name": "Tropical",
+       "price": 140,
+       "desc": "Orange, guava, grated coconut, pineapple."
+      },
+      {
+       "name": "Purific",
+       "price": 140,
+       "desc": "Orange, alfalfa, pineapple, celery, cactus paddle."
+      },
+      {
+       "name": "Citrus Fresh",
+       "price": 140,
+       "desc": "Orange, cucumber, green apple, lime."
+      },
+      {
+       "name": "Good Karma",
+       "price": 140,
+       "desc": "Pineapple, strawberry, orange sorbet, banana, Greek yogurt."
+      },
+      {
+       "name": "Mango Zen",
+       "price": 140,
+       "desc": "Mango, passion fruit sorbet, pineapple, orange."
+      }
+     ]
+    },
+    {
+     "name": "Hot Beverages",
+     "items": [
+      {
+       "name": "Americano",
+       "size": "350 ml",
+       "price": 70,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 90
+        }
+       ]
+      },
+      {
+       "name": "Decaf",
+       "size": "350 ml",
+       "price": 70,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 90
+        }
+       ]
+      },
+      {
+       "name": "Mochaccino",
+       "size": "350 ml",
+       "price": 95,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 115
+        }
+       ]
+      },
+      {
+       "name": "Cappuccino",
+       "size": "350 ml",
+       "price": 90,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 115
+        }
+       ],
+       "desc": "Heads up: $75 at Sweet Paris."
+      },
+      {
+       "name": "Caramel Macchiato",
+       "size": "350 ml",
+       "price": 95,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 115
+        }
+       ],
+       "desc": "Heads up: $75 at Sweet Paris."
+      },
+      {
+       "name": "Assorted Tea",
+       "size": "350 ml",
+       "price": 70,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 90
+        }
+       ]
+      },
+      {
+       "name": "Espresso",
+       "size": "50 ml",
+       "price": 80,
+       "options": [
+        {
+         "name": "100 ml",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Flavored Shot",
+       "size": "55 ml",
+       "price": 45
+      }
+     ]
+    },
+    {
+     "name": "Cold Beverages",
+     "items": [
+      {
+       "name": "Frappuccino",
+       "size": "350 ml",
+       "price": 90,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 100
+        }
+       ]
+      },
+      {
+       "name": "Mocha Frappé",
+       "size": "350 ml",
+       "price": 95,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 110
+        }
+       ]
+      },
+      {
+       "name": "Caramel Frappé",
+       "size": "350 ml",
+       "price": 100,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 105
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Bottled Water",
+     "items": [
+      {
+       "name": "Bonafont",
+       "size": "350 ml",
+       "price": 45
+      },
+      {
+       "name": "Perrier",
+       "size": "330 ml",
+       "price": 120
+      },
+      {
+       "name": "Canada Dry Sparkling",
+       "size": "355 ml",
+       "price": 70
+      },
+      {
+       "name": "San Pellegrino",
+       "size": "500 ml",
+       "price": 140
+      },
+      {
+       "name": "Evian",
+       "size": "330 ml",
+       "price": 95
+      }
+     ]
+    },
+    {
+     "name": "Others",
+     "items": [
+      {
+       "name": "Soft Drinks",
+       "size": "355 ml",
+       "price": 70
+      },
+      {
+       "name": "Bottled Juice",
+       "size": "413 ml",
+       "price": 60
+      },
+      {
+       "name": "Gatorade",
+       "size": "500 ml",
+       "price": 75
+      },
+      {
+       "name": "Glass of Milk",
+       "size": "350 ml",
+       "price": 45
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "The Grand Mayan, by Brio\nMonday to Sunday 7:15am to 10:45pm"
+}

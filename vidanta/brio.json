@@ -1,0 +1,490 @@
+{
+ "name": "Brio Spa",
+ "short": "Brio",
+ "category": "spa",
+ "info": "The Grand Mayan (Muyil tower)\nOpen to all guests, ages 18+\nDaily 9am to 7pm\nLast appointment 5pm. Vidanta's website shows longer hours (until 9pm), so confirm when booking.\nBook 24 hours ahead: ext. 127\nArrive 30 min early for the hydrotherapy area. Swimsuit required.\nTemazcal sweat lodge ritual available (book 24 to 48 hours ahead).",
+ "dress": "Swimsuit for wet areas",
+ "reserve": "Book ahead: ext. 127",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Packages",
+   "sections": [
+    {
+     "name": "Packages",
+     "items": [
+      {
+       "name": "Spa Romance",
+       "price": 8500,
+       "desc": "Couples massage, bottle of sparkling wine, fruit skewers with chocolate."
+      },
+      {
+       "name": "Summer Delights",
+       "price": 4500,
+       "desc": "Body wrap and refreshing facial."
+      },
+      {
+       "name": "México Lindo",
+       "price": 4500,
+       "desc": "Tequila massage and temazcal ritual."
+      },
+      {
+       "name": "Renewal Experience",
+       "price": 3700,
+       "desc": "Temazcal ritual and relaxing massage."
+      },
+      {
+       "name": "Experience Beauty",
+       "price": 5000,
+       "desc": "Relaxing massage, refreshing facial, manicure and pedicure."
+      },
+      {
+       "name": "Experience for Men",
+       "price": 6000,
+       "desc": "Relaxing massage, coconut body scrub, refreshing facial."
+      },
+      {
+       "name": "100 Minutes Just for You",
+       "price": 4500,
+       "size": "100 min",
+       "desc": "Relaxing massage and hydrating facial."
+      },
+      {
+       "name": "Feel Good!",
+       "price": 3999,
+       "desc": "Relaxing massage and reflexology."
+      }
+     ],
+     "note": "Prices include 16% tax. Tip not included. Cancel 6+ hours ahead or pay 50%."
+    }
+   ]
+  },
+  {
+   "meal": "Signature",
+   "sections": [
+    {
+     "name": "Signature Treatments",
+     "items": [
+      {
+       "name": "Temazcal",
+       "price": 2500,
+       "size": "60 min",
+       "desc": "Traditional Mesoamerican steam lodge ceremony. Book 24 to 48 hours ahead."
+      },
+      {
+       "name": "Pacific Ocean Experience",
+       "price": 4999,
+       "size": "80 min",
+       "desc": "Hot stone massage followed by a revitalizing facial."
+      },
+      {
+       "name": "Tequila Massage",
+       "price": 4999,
+       "size": "50 min",
+       "desc": "Tequila-infused salt exfoliation and massage."
+      },
+      {
+       "name": "Tequila Massage",
+       "price": 5550,
+       "size": "80 min",
+       "desc": "Tequila-infused salt exfoliation and massage."
+      },
+      {
+       "name": "Brio Romance (couples)",
+       "price": 8500,
+       "size": "80 min",
+       "desc": "Couples massage with wine and chocolate-dipped fruit."
+      }
+     ],
+     "note": "Prices include 16% tax. Tip not included. Cancel 6+ hours ahead or pay 50%."
+    }
+   ]
+  },
+  {
+   "meal": "Massages",
+   "sections": [
+    {
+     "name": "Massages",
+     "items": [
+      {
+       "name": "Therapeutic Massage",
+       "price": 5300,
+       "size": "80 min",
+       "desc": "Firm pressure and stretching for muscle recovery."
+      },
+      {
+       "name": "Balancing Hot Stones",
+       "price": 5300,
+       "size": "80 min",
+       "desc": "Oil and warm stones to ease muscle tension."
+      },
+      {
+       "name": "Lomi Lomi Nui",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Rhythmic Hawaiian-style massage."
+      },
+      {
+       "name": "Lomi Lomi Nui",
+       "price": 4999,
+       "size": "80 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 5000,
+       "size": "50 min",
+       "desc": "Deep-pressure muscle release."
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 5800,
+       "size": "80 min"
+      },
+      {
+       "name": "Neck and Back",
+       "price": 2999,
+       "size": "25 min",
+       "desc": "Targeted deep-pressure relief."
+      },
+      {
+       "name": "Neck and Back",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Four Hands",
+       "price": 4999,
+       "size": "50 min",
+       "desc": "Two therapists working together."
+      },
+      {
+       "name": "Four Hands",
+       "price": 5999,
+       "size": "80 min"
+      },
+      {
+       "name": "Swedish",
+       "price": 4800,
+       "size": "50 min",
+       "desc": "Gentle full-body circulation massage."
+      },
+      {
+       "name": "Swedish",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Prenatal",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Gentle massage for pregnancy comfort."
+      },
+      {
+       "name": "Prenatal",
+       "price": 4999,
+       "size": "80 min"
+      },
+      {
+       "name": "Sacral Cranial",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Acupressure from skull to sacrum for posture and headaches."
+      },
+      {
+       "name": "Sacral Cranial",
+       "price": 4999,
+       "size": "80 min"
+      },
+      {
+       "name": "Reflexology",
+       "price": 2999,
+       "size": "25 min",
+       "desc": "Foot pressure-point work."
+      },
+      {
+       "name": "Reflexology",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Essential Aromatherapy",
+       "price": 4999,
+       "size": "80 min",
+       "desc": "Essential oil massage for relaxation."
+      },
+      {
+       "name": "Sports Massage",
+       "price": 5000,
+       "size": "50 min",
+       "desc": "For soft-tissue strain from exercise."
+      },
+      {
+       "name": "Sports Massage",
+       "price": 5800,
+       "size": "80 min"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Beach Massages",
+   "sections": [
+    {
+     "name": "Beach Massages",
+     "items": [
+      {
+       "name": "Sacral Cranial",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Sacral Cranial",
+       "price": 4999,
+       "size": "80 min"
+      },
+      {
+       "name": "Lymphatic Drainage",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Lymph-movement massage to reduce swelling."
+      },
+      {
+       "name": "Lymphatic Drainage",
+       "price": 4999,
+       "size": "80 min"
+      },
+      {
+       "name": "Swedish",
+       "price": 4800,
+       "size": "50 min"
+      },
+      {
+       "name": "Swedish",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 5000,
+       "size": "50 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 5800,
+       "size": "80 min"
+      },
+      {
+       "name": "Reflexology",
+       "price": 2999,
+       "size": "25 min"
+      },
+      {
+       "name": "Reflexology",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Neck and Back",
+       "price": 2999,
+       "size": "25 min"
+      },
+      {
+       "name": "Neck and Back",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Foot Recovery",
+       "price": 2999,
+       "size": "25 min",
+       "desc": "Foot exfoliation and firm massage for tired legs."
+      },
+      {
+       "name": "Foot Recovery",
+       "price": 3999,
+       "size": "50 min"
+      },
+      {
+       "name": "Therapeutic",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Couples Tequila Massage",
+       "price": 6500,
+       "size": "80 min",
+       "desc": "Tequila massage for two."
+      },
+      {
+       "name": "Cocoa Bliss",
+       "price": 4999,
+       "size": "90 min",
+       "desc": "Cocoa-themed massage."
+      }
+     ],
+     "note": "11am to 4pm, winter season only."
+    }
+   ]
+  },
+  {
+   "meal": "Facials and Body",
+   "sections": [
+    {
+     "name": "Facials",
+     "items": [
+      {
+       "name": "Anti-Aging SRNS",
+       "price": 6499,
+       "size": "80 min",
+       "desc": "Epigenetics-based anti-aging facial."
+      },
+      {
+       "name": "Timexpert Lift",
+       "price": 6499,
+       "size": "80 min",
+       "desc": "Lifting and firming facial."
+      },
+      {
+       "name": "Hydraluronic",
+       "price": 5999,
+       "size": "80 min",
+       "desc": "Deep hydration facial."
+      },
+      {
+       "name": "Vita C Excellence",
+       "price": 5999,
+       "size": "80 min",
+       "desc": "Vitamin C brightening facial."
+      },
+      {
+       "name": "European Facial",
+       "price": 5999,
+       "size": "80 min",
+       "desc": "Classic deep-cleansing facial."
+      },
+      {
+       "name": "Purexpert",
+       "price": 5999,
+       "size": "80 min",
+       "desc": "For oily, normal or combination skin."
+      },
+      {
+       "name": "Facial for Men",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Revitalizing facial for men."
+      },
+      {
+       "name": "So Delicate",
+       "price": 3999,
+       "size": "50 min",
+       "desc": "Calming facial for sensitive skin."
+      }
+     ]
+    },
+    {
+     "name": "Body Treatments",
+     "items": [
+      {
+       "name": "Flor de Sal (Salt Flower)",
+       "price": 4999,
+       "size": "80 min",
+       "desc": "Salt exfoliation, mist and hot stone massage."
+      },
+      {
+       "name": "Caricia de Seda (Silky Skin)",
+       "price": 4999,
+       "size": "80 min",
+       "desc": "Silk body wrap for hydration."
+      },
+      {
+       "name": "Chocolate Delight",
+       "price": 4999,
+       "size": "80 min",
+       "desc": "Cocoa body wrap."
+      },
+      {
+       "name": "After-Sun",
+       "price": 4999,
+       "size": "50 min",
+       "desc": "Aloe and mint wrap for sunburned skin."
+      },
+      {
+       "name": "Coconut Exfoliation",
+       "price": 1999,
+       "size": "25 min",
+       "desc": "Coconut, honey and nut scrub."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Salon",
+   "sections": [
+    {
+     "name": "Hands and Feet",
+     "items": [
+      {
+       "name": "Manicure",
+       "price": 800,
+       "size": "50 min"
+      },
+      {
+       "name": "Pedicure",
+       "price": 1000,
+       "size": "50 min"
+      },
+      {
+       "name": "Manicure and Pedicure",
+       "price": 1600,
+       "size": "80 min"
+      },
+      {
+       "name": "Nail Polish Change",
+       "price": 399,
+       "size": "30 min"
+      },
+      {
+       "name": "Gel Polish",
+       "price": 500,
+       "size": "30 min"
+      },
+      {
+       "name": "Gel Polish Removal",
+       "price": 300,
+       "size": "30 min"
+      },
+      {
+       "name": "Gel Removal and New Gel Polish",
+       "price": 800,
+       "size": "50 min"
+      },
+      {
+       "name": "Acrylic Nails",
+       "price": 1000,
+       "size": "90 min"
+      },
+      {
+       "name": "Acrylic Nail Refill",
+       "price": 1000,
+       "size": "50 min"
+      },
+      {
+       "name": "Acrylic Nail Repair",
+       "price": 220,
+       "size": "30 min"
+      },
+      {
+       "name": "Acrylic Nail Removal",
+       "price": 750,
+       "size": "30 min"
+      }
+     ],
+     "note": "Hair, makeup and waxing are also offered. Call ext. 127 for those prices."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "name": "Café del Lago",
+ "short": "Café del Lago",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Breakfast",
+   "hours": "Buffet 7am to 11am",
+   "sections": [
+    {
+     "name": "Breakfast Buffet",
+     "note": "7am to 11am",
+     "items": [
+      {
+       "name": "Adult",
+       "price": 550,
+       "desc": "Heads up: Samba's breakfast buffet is $490."
+      },
+      {
+       "name": "Child",
+       "size": "ages 6 to 12",
+       "price": 265,
+       "desc": "Heads up: $250 at Samba's breakfast buffet."
+      },
+      {
+       "name": "Little Kid",
+       "size": "ages 3 to 5",
+       "price": 175,
+       "desc": "Heads up: $150 at Samba's breakfast buffet."
+      }
+     ]
+    },
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "name": "Continental Breakfast",
+       "price": 325,
+       "desc": "Juice or fruit plate, house sweet roll, butter, jam, and coffee, tea, or milk."
+      },
+      {
+       "name": "Mayan Breakfast",
+       "price": 420,
+       "desc": "Juice, coffee, fruit cup, toast, butter, jam, and a main dish of your choice."
+      },
+      {
+       "name": "Fresh Fruit Plate",
+       "size": "465 g",
+       "price": 190,
+       "desc": "House granola with cottage cheese or plain yogurt."
+      },
+      {
+       "name": "Cereal with Milk",
+       "size": "250 g",
+       "price": 130,
+       "desc": "Corn Flakes, Froot Loops, All-Bran, Frosted Flakes, Cocoa Krispies, or Corn Pops. With banana or strawberries."
+      },
+      {
+       "name": "Oat and Seed Bowl with Banana",
+       "size": "348 g",
+       "price": 190,
+       "desc": "Almond milk, chia, caramelized banana, walnuts, toasted almonds, honey."
+      },
+      {
+       "name": "Eggs Any Style",
+       "size": "2 pcs | 465 g",
+       "price": 230,
+       "desc": "Fried, scrambled, or ranchero with ham, bacon, or sausage. Refried beans, hash browns, avocado."
+      },
+      {
+       "name": "Omelette Any Style",
+       "size": "3 eggs | 500 g",
+       "price": 245,
+       "desc": "Ham, bacon, sausage, cheese, tomato, peppers, onion, or mushrooms. Refried beans, hash browns, avocado."
+      }
+     ]
+    },
+    {
+     "name": "Mexican Favorites",
+     "items": [
+      {
+       "name": "Chilaquiles",
+       "size": "455 g",
+       "price": 220,
+       "desc": "Spicy green, red, or mole sauce. Cream, red onion, cheese.",
+       "options": [
+        {
+         "name": "With chicken (80 g)",
+         "price": 270
+        },
+        {
+         "name": "With beef (100 g)",
+         "price": 295
+        },
+        {
+         "name": "With eggs (2)",
+         "price": 255
+        }
+       ],
+       "heat": 1
+      },
+      {
+       "name": "Egg and Machaca Burrito",
+       "size": "235 g",
+       "price": 250,
+       "desc": "Flour tortilla, refried beans, Gouda, eggs with machaca (dried beef). Salsa and avocado."
+      },
+      {
+       "name": "Quesadillas",
+       "size": "3 pcs | 220 g",
+       "price": 210,
+       "desc": "Handmade corn tortillas with Gouda. Refried beans, pico de gallo, guacamole.",
+       "options": [
+        {
+         "name": "With huitlacoche, chilorio, or chicken tinga",
+         "price": 225
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Classics",
+     "items": [
+      {
+       "name": "Eggs Benedict",
+       "size": "430 g",
+       "price": 275,
+       "desc": "Two poached eggs on an English muffin, Canadian bacon, Hollandaise, spinach salad."
+      },
+      {
+       "name": "Croque Madame Croissant",
+       "size": "480 g",
+       "price": 295,
+       "desc": "House ham, Gruyère, fried egg, béchamel."
+      },
+      {
+       "name": "Pancakes, Waffles, or French Toast",
+       "size": "3 pcs | 270 g",
+       "price": 245,
+       "desc": "With berries and maple syrup."
+      },
+      {
+       "name": "House Sweet Bread",
+       "size": "1 pc",
+       "price": 45,
+       "options": [
+        {
+         "name": "Basket of 4",
+         "price": 125
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Extras",
+     "items": [
+      {
+       "name": "Eggs",
+       "size": "2 pcs",
+       "price": 70
+      },
+      {
+       "name": "Ham",
+       "size": "100 g",
+       "price": 85,
+       "desc": "Heads up: $70 at Puerto Manjar."
+      },
+      {
+       "name": "Bacon",
+       "size": "100 g",
+       "price": 95
+      },
+      {
+       "name": "Sausage",
+       "size": "100 g",
+       "price": 80
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Drinks",
+   "sections": [
+    {
+     "name": "Beverages",
+     "items": [
+      {
+       "name": "Juice Selection",
+       "size": "240 ml",
+       "price": 70,
+       "desc": "Orange, grapefruit, pineapple, watermelon, cactus with pineapple and celery, or seasonal fruit."
+      },
+      {
+       "name": "Americano",
+       "size": "350 ml",
+       "price": 70
+      },
+      {
+       "name": "Tea",
+       "size": "350 ml",
+       "price": 60
+      },
+      {
+       "name": "Glass of Milk",
+       "size": "240 ml",
+       "price": 45,
+       "desc": "Low-fat or skim."
+      },
+      {
+       "name": "Chocolate",
+       "size": "240 ml",
+       "price": 70,
+       "desc": "Hot or cold."
+      }
+     ]
+    },
+    {
+     "name": "Still Water",
+     "items": [
+      {
+       "name": "Bonafont",
+       "size": "330 ml",
+       "price": 45
+      },
+      {
+       "name": "Evian",
+       "size": "330 ml",
+       "price": 100
+      },
+      {
+       "name": "Evian",
+       "size": "750 ml",
+       "price": 220
+      }
+     ]
+    },
+    {
+     "name": "Sparkling Water",
+     "items": [
+      {
+       "name": "Topo Chico",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Evian Sparkling",
+       "size": "330 ml",
+       "price": 125
+      },
+      {
+       "name": "San Pellegrino",
+       "size": "500 ml",
+       "price": 150
+      },
+      {
+       "name": "Evian Sparkling",
+       "size": "750 ml",
+       "price": 220
+      }
+     ]
+    },
+    {
+     "name": "Beers",
+     "items": [
+      {
+       "name": "Domestic Beer",
+       "size": "355 ml",
+       "price": 95
+      },
+      {
+       "name": "Imported Beer",
+       "size": "355 ml",
+       "price": 110
+      },
+      {
+       "name": "Cielo Rojo",
+       "size": "490 ml",
+       "price": 150,
+       "desc": "Beer, Clamato, lime, Worcestershire, Maggi, salt, pepper, Tabasco."
+      },
+      {
+       "name": "Michelada",
+       "size": "400 ml",
+       "price": 130,
+       "desc": "Beer, lime, Worcestershire, Maggi, salt, pepper, Tabasco."
+      },
+      {
+       "name": "Chelada",
+       "size": "385 ml",
+       "price": 125,
+       "desc": "Beer, lime, salt."
+      }
+     ]
+    },
+    {
+     "name": "Non-Alcoholic",
+     "items": [
+      {
+       "name": "Soft Drinks",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Lemonade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, lime, simple syrup."
+      },
+      {
+       "name": "Orangeade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, orange juice, simple syrup."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Cocktails & Wine",
+   "sections": [
+    {
+     "name": "Specials",
+     "items": [
+      {
+       "name": "Mimosa",
+       "size": "150 ml",
+       "price": 195,
+       "desc": "Sparkling wine, orange juice, cherry."
+      },
+      {
+       "name": "Bloody Mary",
+       "size": "220 ml",
+       "price": 185,
+       "desc": "Vodka (60 ml), lime, Bloody Mary mix."
+      },
+      {
+       "name": "Tequila Sunrise",
+       "size": "220 ml",
+       "price": 190,
+       "desc": "Tequila (60 ml), lime, orange juice, grenadine."
+      },
+      {
+       "name": "Salty Dog",
+       "size": "220 ml",
+       "price": 190,
+       "desc": "Vodka (60 ml), lime, grapefruit, salt."
+      }
+     ]
+    },
+    {
+     "name": "Liqueurs",
+     "items": [
+      {
+       "name": "Baileys",
+       "size": "60 ml",
+       "price": 195
+      },
+      {
+       "name": "Kahlúa",
+       "size": "60 ml",
+       "price": 190
+      }
+     ]
+    },
+    {
+     "name": "Sparkling Wine & Champagne",
+     "note": "Bottles",
+     "items": [
+      {
+       "name": "Moët & Chandon Impérial Brut",
+       "size": "750 ml",
+       "price": 2185
+      },
+      {
+       "name": "Lombard Extra Brut",
+       "size": "750 ml",
+       "price": 2925
+      },
+      {
+       "name": "Palacio de Bornos Semiseco, Rueda",
+       "size": "750 ml",
+       "price": 1310
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "By La Plaza\nMonday to Sunday 7am to 12pm (noon)"
+}

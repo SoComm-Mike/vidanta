@@ -1,0 +1,635 @@
+{
+ "name": "Spatium",
+ "short": "Spatium",
+ "category": "spa",
+ "info": "Next to Grand Luxxe Residence, in the jungle\nGrand Luxxe guests only, ages 18+\nDaily 9am to 7pm\nLast appointment 6pm. Vidanta's website shows longer hours (8am until 9pm), so confirm when booking.\nBook 24 hours ahead: ext. 127 or callcenterspa.nv@vidanta.com\nHydrotherapy Annex: jacuzzi, cold plunge, steam, sauna. Arrive 30 min early.\nPackages are from Vidanta's 2026 menu. Other prices are from their 2022 menu and may have gone up.",
+ "dress": "Swimsuit for wet areas",
+ "reserve": "Book ahead: ext. 127",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Packages",
+   "sections": [
+    {
+     "name": "Packages (2026)",
+     "items": [
+      {
+       "name": "Mediterranean Light Experience",
+       "price": 7000,
+       "desc": "Massage plus an oxygen or citrus facial."
+      },
+      {
+       "name": "Spatium Romance (couples)",
+       "price": 9000,
+       "size": "90 min",
+       "desc": "Couples massage, sparkling wine, fruit skewers, chocolates."
+      },
+      {
+       "name": "Summer Delights",
+       "price": 5900,
+       "desc": "Body wrap and refreshing facial."
+      }
+     ],
+     "note": "Prices include 16% tax. Tip not included. Cancel 6+ hours ahead or pay 50%."
+    }
+   ]
+  },
+  {
+   "meal": "Journeys",
+   "sections": [
+    {
+     "name": "Journey Through Mexico",
+     "items": [
+      {
+       "name": "True Score Massage",
+       "price": 5800,
+       "size": "80 min",
+       "desc": "Signature massage."
+      },
+      {
+       "name": "Cacao Body Wrap",
+       "price": 4200,
+       "size": "50 min"
+      },
+      {
+       "name": "Avocado Facial",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "Therapeutic Reductive Massage",
+       "price": 5700,
+       "size": "80 min"
+      },
+      {
+       "name": "Hot Stones Massage",
+       "price": 5100,
+       "size": "80 min"
+      },
+      {
+       "name": "New Fire Ritual",
+       "price": 5900,
+       "size": "80 min",
+       "desc": "Warming, fire-themed ritual."
+      },
+      {
+       "name": "Spatium Retreat",
+       "price": 6200,
+       "size": "100 min",
+       "desc": "Extended signature experience."
+      },
+      {
+       "name": "Aromatherapy",
+       "price": 4900,
+       "size": "80 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Mediterranean Experience",
+     "items": [
+      {
+       "name": "Mediterranean Light",
+       "price": 4300,
+       "size": "50 min"
+      },
+      {
+       "name": "Mediterranean Light",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Diamond Rose Massage",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Diamond Facial",
+       "price": 6700,
+       "size": "90 min"
+      },
+      {
+       "name": "European Olea Experience",
+       "price": 4800,
+       "size": "80 min",
+       "desc": "Olive-based body treatment."
+      },
+      {
+       "name": "Lavender Ritual",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "Citrus Facial",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Citrus Body Wrap",
+       "price": 5500,
+       "size": "80 min"
+      },
+      {
+       "name": "Oxygen Facial",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Oxygen Body Wrap",
+       "price": 5500,
+       "size": "80 min"
+      },
+      {
+       "name": "Ayuna Well-Aging Facial",
+       "price": 6100,
+       "size": "80 min"
+      },
+      {
+       "name": "Ayuna Body Treatment",
+       "price": 5300,
+       "size": "80 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Discovering India",
+     "items": [
+      {
+       "name": "Abhyanga Massage",
+       "price": 4100,
+       "size": "50 min",
+       "desc": "Ayurvedic oil massage."
+      },
+      {
+       "name": "Abhyanga Massage",
+       "price": 4800,
+       "size": "80 min"
+      },
+      {
+       "name": "Shirodhara",
+       "price": 4100,
+       "size": "50 min",
+       "desc": "Warm oil poured over the forehead."
+      },
+      {
+       "name": "Shirodhara",
+       "price": 4800,
+       "size": "80 min"
+      },
+      {
+       "name": "Green Tea Body Wrap",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Lemongrass Therapy",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "Raksha Facial",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "Naash Facial",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "Poshan Facial",
+       "price": 4500,
+       "size": "50 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Around the World",
+     "items": [
+      {
+       "name": "Reiki Energy Healing",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Thai Holistic Ritual",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Thai Holistic Ritual",
+       "price": 4800,
+       "size": "80 min"
+      },
+      {
+       "name": "Shiatsu",
+       "price": 4300,
+       "size": "50 min",
+       "desc": "Japanese pressure-point massage."
+      },
+      {
+       "name": "Shiatsu",
+       "price": 5700,
+       "size": "80 min"
+      },
+      {
+       "name": "After Sun",
+       "price": 4500,
+       "size": "50 min"
+      },
+      {
+       "name": "The Essential Shock",
+       "price": 5500,
+       "size": "80 min",
+       "desc": "Anti-aging treatment."
+      },
+      {
+       "name": "Inhibit Facelift",
+       "price": 5500,
+       "size": "80 min"
+      },
+      {
+       "name": "European Facial",
+       "price": 5300,
+       "size": "80 min"
+      },
+      {
+       "name": "Refreshing Facial",
+       "price": 3100,
+       "size": "30 min"
+      }
+     ],
+     "note": "2022 prices."
+    }
+   ]
+  },
+  {
+   "meal": "Massages",
+   "sections": [
+    {
+     "name": "Signature Massages",
+     "items": [
+      {
+       "name": "Deep Relaxing",
+       "price": 5900,
+       "size": "80 min"
+      },
+      {
+       "name": "Therapeutic",
+       "price": 5700,
+       "size": "80 min"
+      },
+      {
+       "name": "Craniosacral",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Lymphatic Drainage",
+       "price": 4200,
+       "size": "50 min"
+      },
+      {
+       "name": "Lymphatic Drainage",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Prenatal",
+       "price": 4200,
+       "size": "50 min"
+      },
+      {
+       "name": "Prenatal",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Swedish",
+       "price": 4200,
+       "size": "50 min"
+      },
+      {
+       "name": "Swedish",
+       "price": 4900,
+       "size": "80 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 4300,
+       "size": "50 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 5100,
+       "size": "80 min"
+      },
+      {
+       "name": "Activate Sports",
+       "price": 4300,
+       "size": "50 min"
+      },
+      {
+       "name": "Activate Sports",
+       "price": 5100,
+       "size": "80 min"
+      },
+      {
+       "name": "Reflexology",
+       "price": 3200,
+       "size": "25 min"
+      },
+      {
+       "name": "Reflexology",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Back and Neck",
+       "price": 3200,
+       "size": "25 min"
+      },
+      {
+       "name": "Back and Neck",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Foot Recovery",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Custom Massage",
+       "price": 5900,
+       "size": "80 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Sir Spatium (for men)",
+     "items": [
+      {
+       "name": "True Score Massage",
+       "price": 5800,
+       "size": "80 min"
+      },
+      {
+       "name": "Deep Tissue",
+       "price": 4300,
+       "size": "50 min"
+      },
+      {
+       "name": "Executive Facial",
+       "price": 4900,
+       "size": "50 min"
+      },
+      {
+       "name": "Executive Facial",
+       "price": 5100,
+       "size": "80 min"
+      },
+      {
+       "name": "Tune-Up Massage",
+       "price": 4300,
+       "size": "50 min"
+      },
+      {
+       "name": "Tune-Up Massage",
+       "price": 5100,
+       "size": "80 min"
+      },
+      {
+       "name": "Back Treatment",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Foot Recovery",
+       "price": 4100,
+       "size": "50 min"
+      },
+      {
+       "name": "Barber Time",
+       "price": 1700,
+       "size": "60 min"
+      }
+     ],
+     "note": "2022 prices."
+    }
+   ]
+  },
+  {
+   "meal": "Salon",
+   "sections": [
+    {
+     "name": "Hands and Feet",
+     "items": [
+      {
+       "name": "Manicure",
+       "price": 1700,
+       "size": "50 min"
+      },
+      {
+       "name": "Pedicure",
+       "price": 1980,
+       "size": "50 min"
+      },
+      {
+       "name": "Manicure and Pedicure",
+       "price": 3100,
+       "size": "90 min"
+      },
+      {
+       "name": "Nail Polish Change",
+       "price": 800,
+       "size": "15 min"
+      },
+      {
+       "name": "Gel Polish",
+       "price": 1300,
+       "size": "30 min"
+      },
+      {
+       "name": "Gel Polish Removal",
+       "price": 800,
+       "size": "30 min"
+      },
+      {
+       "name": "Paraffin Treatment",
+       "price": 1100,
+       "size": "30 min"
+      },
+      {
+       "name": "Acrylic Nails",
+       "price": 2000,
+       "size": "90 min"
+      },
+      {
+       "name": "Acrylic Nail Refill",
+       "price": 1900,
+       "size": "50 min"
+      },
+      {
+       "name": "Acrylic Nail Fix",
+       "price": 800,
+       "size": "30 min"
+      },
+      {
+       "name": "Acrylic Nail Removal",
+       "price": 1200,
+       "size": "30 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Hair",
+     "items": [
+      {
+       "name": "Men's Cut",
+       "price": 980,
+       "size": "30 min"
+      },
+      {
+       "name": "Child's Cut",
+       "price": 610,
+       "size": "30 min"
+      },
+      {
+       "name": "Women's Cut, Short Hair",
+       "price": 1800,
+       "size": "60 min"
+      },
+      {
+       "name": "Women's Cut, Long Hair",
+       "price": 2500,
+       "size": "60 min"
+      },
+      {
+       "name": "Wash and Blow Dry, Short",
+       "price": 1300,
+       "size": "50 min"
+      },
+      {
+       "name": "Wash and Blow Dry, Long",
+       "price": 1900,
+       "size": "60 min"
+      },
+      {
+       "name": "Updo, Short",
+       "price": 2100,
+       "size": "60 min"
+      },
+      {
+       "name": "Updo, Medium or Long",
+       "price": 3000,
+       "size": "90 min"
+      },
+      {
+       "name": "Color, Short",
+       "price": 2100,
+       "size": "90 min"
+      },
+      {
+       "name": "Color, Medium",
+       "price": 2700,
+       "size": "90 min"
+      },
+      {
+       "name": "Color, Long",
+       "price": 3000,
+       "size": "90 min"
+      },
+      {
+       "name": "Highlights, Short",
+       "price": 3200,
+       "size": "120 min"
+      },
+      {
+       "name": "Highlights, Medium",
+       "price": 3500,
+       "size": "120 min"
+      },
+      {
+       "name": "Highlights, Long",
+       "price": 4300,
+       "size": "120 min"
+      },
+      {
+       "name": "Scalp Massage",
+       "price": 1600,
+       "size": "25 min"
+      },
+      {
+       "name": "Kerastase Treatment, Wash and Blow Dry",
+       "price": 2900,
+       "size": "60 min"
+      }
+     ],
+     "note": "2022 prices."
+    },
+    {
+     "name": "Makeup and Waxing",
+     "items": [
+      {
+       "name": "Makeup, Casual",
+       "price": 1600,
+       "size": "60 min"
+      },
+      {
+       "name": "Makeup, Special Event",
+       "price": 2100,
+       "size": "60 min"
+      },
+      {
+       "name": "Perfect Eyes",
+       "price": 1100,
+       "size": "30 min"
+      },
+      {
+       "name": "Brow, Lip or Chin Wax",
+       "price": 610,
+       "size": "30 min"
+      },
+      {
+       "name": "Underarm Wax",
+       "price": 1000,
+       "size": "30 min"
+      },
+      {
+       "name": "Half Leg Wax",
+       "price": 1600,
+       "size": "30 min"
+      },
+      {
+       "name": "Full Leg Wax",
+       "price": 1800,
+       "size": "50 min"
+      },
+      {
+       "name": "Bikini Wax",
+       "price": 1600,
+       "size": "30 min"
+      },
+      {
+       "name": "Back Wax",
+       "price": 1900,
+       "size": "50 min"
+      },
+      {
+       "name": "Chest Wax",
+       "price": 1400,
+       "size": "30 min"
+      }
+     ],
+     "note": "2022 prices."
+    }
+   ]
+  }
+ ]
+}

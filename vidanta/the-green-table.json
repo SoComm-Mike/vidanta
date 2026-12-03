@@ -1,0 +1,1586 @@
+{
+ "name": "The Green Table",
+ "short": "The Green Table",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Breakfast",
+   "sections": [
+    {
+     "name": "Breakfast",
+     "items": [
+      {
+       "name": "Continental Breakfast",
+       "price": 325,
+       "desc": "Juice or fruit plate, house sweet roll, butter, jam, and coffee, tea, or milk."
+      },
+      {
+       "name": "Mayan Breakfast",
+       "price": 420,
+       "desc": "Juice, coffee, fruit cup, toast, butter, jam, and a main dish of your choice."
+      },
+      {
+       "name": "Fresh Fruit Plate",
+       "size": "465 g",
+       "price": 190,
+       "desc": "House granola with cottage cheese or plain yogurt."
+      },
+      {
+       "name": "Cereal with Milk",
+       "size": "250 g",
+       "price": 130,
+       "desc": "Corn Flakes, Froot Loops, All-Bran, Frosted Flakes, Cocoa Krispies, or Corn Pops. With banana or strawberries."
+      },
+      {
+       "name": "Oat and Seed Bowl with Banana",
+       "size": "348 g",
+       "price": 190,
+       "desc": "Almond milk, chia, caramelized banana, walnuts, toasted almonds, honey."
+      },
+      {
+       "name": "Eggs Any Style",
+       "size": "2 pcs | 465 g",
+       "price": 230,
+       "desc": "Fried, scrambled, or ranchero with ham, bacon, or sausage. Refried beans, hash browns, avocado."
+      },
+      {
+       "name": "Omelette Any Style",
+       "size": "3 eggs | 500 g",
+       "price": 245,
+       "desc": "Ham, bacon, sausage, cheese, tomato, peppers, onion, or mushrooms. Refried beans, hash browns, avocado."
+      }
+     ]
+    },
+    {
+     "name": "Mexican Favorites",
+     "items": [
+      {
+       "name": "Chilaquiles",
+       "size": "455 g",
+       "price": 220,
+       "desc": "Spicy green, red, or mole sauce. Cream, red onion, cheese.",
+       "options": [
+        {
+         "name": "With chicken (80 g)",
+         "price": 270
+        },
+        {
+         "name": "With beef (100 g)",
+         "price": 295
+        },
+        {
+         "name": "With eggs (2)",
+         "price": 255
+        }
+       ],
+       "heat": 1
+      },
+      {
+       "name": "Egg and Machaca Burrito",
+       "size": "235 g",
+       "price": 250,
+       "desc": "Flour tortilla, refried beans, Gouda, eggs with machaca (dried beef). Salsa and avocado."
+      },
+      {
+       "name": "Quesadillas",
+       "size": "3 pcs | 220 g",
+       "price": 210,
+       "desc": "Handmade corn tortillas with Gouda. Refried beans, pico de gallo, guacamole.",
+       "options": [
+        {
+         "name": "With huitlacoche, chilorio, or chicken tinga",
+         "price": 225
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Classics",
+     "items": [
+      {
+       "name": "Croque Madame Croissant",
+       "size": "480 g",
+       "price": 295,
+       "desc": "House ham, Gruyère, fried egg, béchamel."
+      },
+      {
+       "name": "Pancakes, Waffles, or French Toast",
+       "size": "3 pcs | 270 g",
+       "price": 245,
+       "desc": "With berries and maple syrup."
+      },
+      {
+       "name": "House Sweet Bread",
+       "size": "1 pc",
+       "price": 45,
+       "options": [
+        {
+         "name": "Basket of 4",
+         "price": 125
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Extras",
+     "items": [
+      {
+       "name": "Eggs",
+       "size": "2 pcs",
+       "price": 70
+      },
+      {
+       "name": "Ham",
+       "size": "100 g",
+       "price": 85,
+       "desc": "Heads up: $70 at Puerto Manjar."
+      },
+      {
+       "name": "Bacon",
+       "size": "100 g",
+       "price": 95
+      },
+      {
+       "name": "Sausage",
+       "size": "100 g",
+       "price": 80
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Lunch",
+   "sections": [
+    {
+     "name": "Appetizers",
+     "items": [
+      {
+       "name": "Chunky Guacamole",
+       "size": "530 g",
+       "price": 255,
+       "desc": "Grilled cauliflower bites, toasted pumpkin seeds, blue corn chips."
+      },
+      {
+       "name": "Crudités Green",
+       "size": "660 g",
+       "price": 225,
+       "desc": "Carrot, watermelon, cucumber, pineapple, zucchini, green beans, blue cheese dressing."
+      },
+      {
+       "name": "Avocado, Corn, and Peaches with Feta",
+       "size": "610 g",
+       "price": 285,
+       "desc": "Olive oil, lemon, oregano, mint, seeds."
+      },
+      {
+       "name": "Grilled Asparagus with Hummus",
+       "size": "610 g",
+       "price": 520,
+       "desc": "Hummus, basil, chard, almonds, Burrata (130 g)."
+      }
+     ]
+    },
+    {
+     "name": "Ceviches",
+     "items": [
+      {
+       "name": "Fresh Tuna with Bonito Flakes",
+       "size": "330 g",
+       "price": 390,
+       "desc": "Tuna (150 g) in rice vinegar tiger milk, chives, ají chili, herb oil."
+      },
+      {
+       "name": "Habanero Shrimp Aguachile",
+       "size": "600 g",
+       "price": 325,
+       "desc": "Shrimp (150 g), red onion, avocado, cucumber, cilantro.",
+       "heat": 3
+      },
+      {
+       "name": "Tostadas Raspadas with Scallops and Shrimp",
+       "size": "2 pcs | 310 g",
+       "price": 250,
+       "desc": "Mashed avocado, lime, chiltepín, Cuyutlán salt.",
+       "heat": 2
+      },
+      {
+       "name": "Seafood Shot",
+       "size": "485 g",
+       "price": 325,
+       "desc": "Shrimp, octopus, scallops, cocktail sauce, pico, avocado."
+      },
+      {
+       "name": "Octopus and Shrimp Ceviche",
+       "size": "500 g",
+       "price": 410,
+       "desc": "Pineapple tiger milk, red onion, mint, grilled avocado."
+      }
+     ]
+    },
+    {
+     "name": "Classic Snacks",
+     "items": [
+      {
+       "name": "Boneless Chicken",
+       "size": "400 g",
+       "price": 335,
+       "desc": "Fried boneless (200 g), BBQ-Sriracha glaze, fries."
+      },
+      {
+       "name": "Nachos Luxxe",
+       "size": "500 g",
+       "price": 315,
+       "desc": "Melted cheese, beans, jalapeños, sour cream, pico de gallo.",
+       "options": [
+        {
+         "name": "With chicken (100 g)",
+         "price": 345
+        },
+        {
+         "name": "With flank steak (100 g)",
+         "price": 395
+        },
+        {
+         "name": "With shrimp (100 g)",
+         "price": 410
+        }
+       ],
+       "heat": 1
+      },
+      {
+       "name": "Tropical Chicken Wings",
+       "size": "400 g",
+       "price": 335,
+       "desc": "Wings (350 g), ranch, pineapple-habanero chutney.",
+       "heat": 2
+      },
+      {
+       "name": "Gobernador-Style Tacos",
+       "size": "3 pcs | 350 g",
+       "price": 390,
+       "desc": "Garlic-butter shrimp, onion, tomato, poblano, chipotle mayo, cheese crust."
+      },
+      {
+       "name": "Flank Steak Tacos",
+       "size": "3 pcs | 510 g",
+       "price": 490,
+       "desc": "Flank steak (200 g), caramelized onion, cheese crust, beans, pico, guacamole.",
+       "heat": 1
+      }
+     ]
+    },
+    {
+     "name": "Salads",
+     "items": [
+      {
+       "name": "Caesar Salad",
+       "size": "200 g",
+       "price": 280,
+       "desc": "Caesar dressing, croûtons, Parmesan."
+      },
+      {
+       "name": "Grilled Lettuce and Seared Salmon",
+       "size": "490 g",
+       "price": 390,
+       "desc": "Salmon (100 g), capers, cream-vinegar dressing, goat cheese, dill."
+      }
+     ]
+    },
+    {
+     "name": "Pitas & Wraps",
+     "items": [
+      {
+       "name": "Fajita Pita",
+       "size": "300 g",
+       "desc": "Peppers, onion, cheese, guacamole, pico de gallo.",
+       "options": [
+        {
+         "name": "Chicken (150 g)",
+         "price": 310
+        },
+        {
+         "name": "Beef (150 g)",
+         "price": 390
+        }
+       ]
+      },
+      {
+       "name": "Pita Burger",
+       "size": "400 g",
+       "price": 375,
+       "desc": "200 g patty in pita, Gouda, lettuce, tomato, bacon, pickles. Fries."
+      },
+      {
+       "name": "Lettuce Wrap",
+       "size": "400 g",
+       "price": 295,
+       "desc": "Sautéed chicken, carrot, zucchini, red cabbage, mint, rice noodles. Spicy peanut sauce.",
+       "heat": 1
+      }
+     ]
+    },
+    {
+     "name": "Sandwiches & Burgers",
+     "items": [
+      {
+       "name": "Carolina-Style Hot Dog",
+       "size": "480 g",
+       "price": 290,
+       "desc": "Jumbo sausage, bacon, cheese crust, caramelized onion, coleslaw, cheese sauce, jalapeños. Fries.",
+       "heat": 1
+      },
+      {
+       "name": "The Green Table Burger",
+       "size": "600 g",
+       "price": 410,
+       "desc": "200 g patty, melted cheese, bacon, tomato, caramelized onion, pickle salad. Fries."
+      },
+      {
+       "name": "Club Sandwich",
+       "size": "450 g",
+       "price": 375,
+       "desc": "Ham, chicken, Gouda, bacon, lettuce, egg, tomato. Coleslaw and fries."
+      },
+      {
+       "name": "Veggie Wrap",
+       "size": "450 g",
+       "price": 295,
+       "desc": "Sprouts, tomato, lettuce, avocado, beet hummus, cucumber, carrot, spinach, ranch, panela."
+      }
+     ]
+    },
+    {
+     "name": "Main Course",
+     "items": [
+      {
+       "name": "Pomodoro Rigatoni with Prosciutto",
+       "size": "540 g",
+       "price": 245,
+       "desc": "Pomodoro, basil, prosciutto, Grana Padano."
+      },
+      {
+       "name": "Coconut Roasted Fish",
+       "size": "300 g",
+       "price": 480,
+       "desc": "Baked fish (200 g), garlic, chives, vegetables, coconut curry, edamame purée."
+      },
+      {
+       "name": "Rib Eye",
+       "size": "480 g",
+       "price": 1060,
+       "desc": "Rib eye (330 g), chimichurri, fries, beefsteak tomatoes, panela."
+      },
+      {
+       "name": "Fine Herbs Portobello",
+       "size": "300 g",
+       "price": 290,
+       "desc": "Confit portobello stuffed with quinoa and seeds, tomato sauce, tofu, pesto."
+      }
+     ]
+    },
+    {
+     "name": "Desserts",
+     "items": [
+      {
+       "name": "Apple Tart",
+       "size": "180 g",
+       "price": 190,
+       "desc": "Almond cream, caramel popcorn ice cream, vanilla sauce. Heads up: the same tart is $175 at Balché."
+      },
+      {
+       "name": "Brioche Brûlée",
+       "size": "160 g",
+       "price": 190,
+       "desc": "Vanilla-soaked brioche, crème brûlée top, candied nuts, plum-rum ice cream."
+      },
+      {
+       "name": "Mexican-Style Tiramisù",
+       "size": "200 g",
+       "price": 190,
+       "desc": "Spiced coffee, orange marmalade, cappuccino ice cream."
+      },
+      {
+       "name": "Assorted Homemade Ice Cream",
+       "size": "250 g",
+       "price": 155
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Drinks",
+   "sections": [
+    {
+     "name": "Bottled Water",
+     "items": [
+      {
+       "name": "Bonafont",
+       "size": "330 ml",
+       "price": 45
+      },
+      {
+       "name": "Evian",
+       "size": "330 ml",
+       "price": 100
+      },
+      {
+       "name": "Agua de Piedra",
+       "size": "650 ml",
+       "price": 180
+      },
+      {
+       "name": "Alameda",
+       "size": "750 ml",
+       "price": 190
+      },
+      {
+       "name": "Evian",
+       "size": "750 ml",
+       "price": 220
+      }
+     ]
+    },
+    {
+     "name": "Sparkling Water",
+     "items": [
+      {
+       "name": "Topo Chico",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Evian Sparkling",
+       "size": "330 ml",
+       "price": 125
+      },
+      {
+       "name": "San Pellegrino",
+       "size": "500 ml",
+       "price": 150
+      },
+      {
+       "name": "Agua de Piedra Sparkling",
+       "size": "650 ml",
+       "price": 180
+      },
+      {
+       "name": "Alameda Sparkling",
+       "size": "750 ml",
+       "price": 190
+      },
+      {
+       "name": "Evian Sparkling",
+       "size": "750 ml",
+       "price": 220
+      }
+     ]
+    },
+    {
+     "name": "Beers",
+     "items": [
+      {
+       "name": "Domestic Beer",
+       "size": "355 ml",
+       "price": 95
+      },
+      {
+       "name": "Imported Beer",
+       "size": "355 ml",
+       "price": 110
+      },
+      {
+       "name": "Cielo Rojo",
+       "size": "490 ml",
+       "price": 150,
+       "desc": "Beer, tomato juice, lime, Worcestershire, Maggi, salt, pepper, Tabasco."
+      },
+      {
+       "name": "Michelada",
+       "size": "400 ml",
+       "price": 130,
+       "desc": "Beer, lime, Worcestershire, Maggi, salt, pepper, Tabasco."
+      },
+      {
+       "name": "Chelada",
+       "size": "385 ml",
+       "price": 125,
+       "desc": "Beer, lime, salt."
+      }
+     ]
+    },
+    {
+     "name": "Non-Alcoholic",
+     "items": [
+      {
+       "name": "Soft Drinks",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Jamaica Collins",
+       "size": "325 ml",
+       "price": 80,
+       "desc": "Hibiscus, lime, basil, sparkling water."
+      },
+      {
+       "name": "Fantasy",
+       "size": "220 ml",
+       "price": 145,
+       "desc": "Guava, pineapple, peppermint, lime, simple syrup."
+      },
+      {
+       "name": "Amatista",
+       "size": "220 ml",
+       "price": 155,
+       "desc": "Strawberry, kiwi, pineapple, lime, simple syrup."
+      },
+      {
+       "name": "Smoothies",
+       "size": "280 ml",
+       "price": 145,
+       "desc": "Strawberry, mango, blackberry, guava, tamarind, or kiwi."
+      },
+      {
+       "name": "Lemonade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, lime, simple syrup."
+      },
+      {
+       "name": "Orangeade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, orange juice, simple syrup."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Spirits",
+   "sections": [
+    {
+     "name": "Cognac",
+     "items": [
+      {
+       "name": "Hennessy X.O.",
+       "price": 1035,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 12475
+        }
+       ]
+      },
+      {
+       "name": "Hennessy V.S.O.P.",
+       "price": 445,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3635
+        }
+       ]
+      },
+      {
+       "name": "Rémy Martin V.S.O.P.",
+       "price": 390,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3825
+        }
+       ]
+      },
+      {
+       "name": "Courvoisier V.S.O.P.",
+       "price": 340,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3480
+        }
+       ]
+      },
+      {
+       "name": "Martell V.S.O.P.",
+       "price": 300,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3005
+        }
+       ]
+      }
+     ],
+     "note": "Prices are per drink. Bottle prices are listed under each one."
+    },
+    {
+     "name": "Single Malt",
+     "items": [
+      {
+       "name": "Glenfiddich 18",
+       "price": 640,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 6818
+        }
+       ]
+      },
+      {
+       "name": "The Macallan 12",
+       "price": 425,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3670
+        }
+       ]
+      },
+      {
+       "name": "Glenmorangie 10",
+       "price": 310,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3130
+        }
+       ]
+      },
+      {
+       "name": "Glenfiddich 12",
+       "price": 280,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3115
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Scotch & Blended Whisky",
+     "items": [
+      {
+       "name": "Buchanan’s 18",
+       "price": 465,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4365
+        }
+       ]
+      },
+      {
+       "name": "Chivas Regal 18",
+       "price": 445,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4260
+        }
+       ]
+      },
+      {
+       "name": "Buchanan’s 12",
+       "price": 260,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2445
+        }
+       ]
+      },
+      {
+       "name": "Johnnie Walker Black Label",
+       "price": 255,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2520
+        }
+       ]
+      },
+      {
+       "name": "Chivas Regal 12",
+       "price": 250,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2340
+        }
+       ]
+      },
+      {
+       "name": "Johnnie Walker Red Label",
+       "price": 190,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 1645
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Bourbon",
+     "items": [
+      {
+       "name": "Woodford Reserve",
+       "price": 270,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2740
+        }
+       ]
+      },
+      {
+       "name": "Maker’s Mark",
+       "price": 200,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1755
+        }
+       ]
+      },
+      {
+       "name": "Jim Beam",
+       "price": 180,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1455
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Whiskey",
+     "items": [
+      {
+       "name": "Jack Daniel’s",
+       "price": 200,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1685
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Brandy",
+     "items": [
+      {
+       "name": "Torres 20",
+       "price": 295,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2555
+        }
+       ]
+      },
+      {
+       "name": "Torres 10",
+       "price": 185,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1310
+        }
+       ]
+      },
+      {
+       "name": "Terry Centenario",
+       "price": 180,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1225
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rum",
+     "items": [
+      {
+       "name": "Zacapa XO",
+       "price": 545,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 7590
+        }
+       ]
+      },
+      {
+       "name": "Zacapa 23",
+       "price": 290,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3115
+        }
+       ]
+      },
+      {
+       "name": "Flor de Caña 12",
+       "price": 245,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2615
+        }
+       ]
+      },
+      {
+       "name": "Matusalem Gran Reserva",
+       "price": 200,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1950
+        }
+       ]
+      },
+      {
+       "name": "Havana Club 7",
+       "price": 190,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1495
+        }
+       ]
+      },
+      {
+       "name": "Appleton Estate",
+       "price": 185,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1480
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Vodka",
+     "items": [
+      {
+       "name": "Belvedere",
+       "price": 255,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2805
+        }
+       ]
+      },
+      {
+       "name": "Grey Goose",
+       "price": 235,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2390
+        }
+       ]
+      },
+      {
+       "name": "Tito’s",
+       "price": 235,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2390
+        }
+       ]
+      },
+      {
+       "name": "Absolut Elyx",
+       "price": 220,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2100
+        }
+       ]
+      },
+      {
+       "name": "Ketel One",
+       "price": 215,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1350
+        }
+       ]
+      },
+      {
+       "name": "Absolut",
+       "price": 210,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1230
+        }
+       ]
+      },
+      {
+       "name": "Smirnoff",
+       "price": 190,
+       "options": [
+        {
+         "name": "Bottle (1 L)",
+         "price": 1130
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gin",
+     "items": [
+      {
+       "name": "The Botanist",
+       "price": 285,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2550
+        }
+       ]
+      },
+      {
+       "name": "Hendrick’s",
+       "price": 260,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2350
+        }
+       ]
+      },
+      {
+       "name": "Bulldog",
+       "price": 215,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2035
+        }
+       ]
+      },
+      {
+       "name": "Bombay Sapphire",
+       "price": 205,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2010
+        }
+       ]
+      },
+      {
+       "name": "Tanqueray",
+       "price": 205,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2010
+        }
+       ]
+      },
+      {
+       "name": "Beefeater",
+       "price": 205,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2010
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Silver Tequila",
+     "items": [
+      {
+       "name": "Patrón Silver",
+       "price": 240,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1910
+        }
+       ]
+      },
+      {
+       "name": "7 Leguas",
+       "price": 230,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1790
+        }
+       ]
+      },
+      {
+       "name": "Cazadores",
+       "price": 180,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1170
+        }
+       ]
+      },
+      {
+       "name": "Don Julio",
+       "price": 255,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2065
+        }
+       ]
+      },
+      {
+       "name": "Hornitos Plata",
+       "price": 190,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1280
+        }
+       ]
+      },
+      {
+       "name": "Herradura",
+       "price": 235,
+       "options": [
+        {
+         "name": "Bottle (950 ml)",
+         "price": 1705
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Gold Tequila",
+     "items": [
+      {
+       "name": "Clase Azul",
+       "price": 845,
+       "options": [
+        {
+         "name": "Bottle (750 ml)",
+         "price": 9110
+        }
+       ]
+      },
+      {
+       "name": "Patrón",
+       "price": 255,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2110
+        }
+       ]
+      },
+      {
+       "name": "Herradura",
+       "price": 250,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2110
+        }
+       ]
+      },
+      {
+       "name": "7 Leguas",
+       "price": 245,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1975
+        }
+       ]
+      },
+      {
+       "name": "Don Julio",
+       "price": 270,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2200
+        }
+       ]
+      },
+      {
+       "name": "Hornitos",
+       "price": 200,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1575
+        }
+       ]
+      },
+      {
+       "name": "Cazadores",
+       "price": 190,
+       "options": [
+        {
+         "name": "Bottle (950 ml)",
+         "price": 1535
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Aged Tequila",
+     "items": [
+      {
+       "name": "Patrón",
+       "price": 285,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2970
+        }
+       ]
+      },
+      {
+       "name": "7 Leguas",
+       "price": 275,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2545
+        }
+       ]
+      },
+      {
+       "name": "Herradura",
+       "price": 275,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2545
+        }
+       ]
+      },
+      {
+       "name": "1800",
+       "price": 270,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2485
+        }
+       ]
+      },
+      {
+       "name": "Tres Generaciones",
+       "price": 260,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2370
+        }
+       ]
+      },
+      {
+       "name": "Hornitos Black Barrel",
+       "price": 215,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1835
+        }
+       ]
+      },
+      {
+       "name": "Cazadores",
+       "price": 205,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 1790
+        }
+       ]
+      },
+      {
+       "name": "Don Julio 70",
+       "price": 345,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 3390
+        }
+       ]
+      },
+      {
+       "name": "Don Julio",
+       "price": 300,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 3020
+        }
+       ]
+      },
+      {
+       "name": "Don Julio 1942",
+       "price": 935,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 10295
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Extra Aged Tequila",
+     "items": [
+      {
+       "name": "Herradura Selección Suprema",
+       "price": 1035,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 11600
+        }
+       ]
+      },
+      {
+       "name": "Reserva de la Familia",
+       "price": 680,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 6760
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Flecha Azul Tequila",
+     "items": [
+      {
+       "name": "Silver",
+       "price": 335,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3330
+        }
+       ]
+      },
+      {
+       "name": "Reposado",
+       "price": 360,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3590
+        }
+       ]
+      },
+      {
+       "name": "Añejo",
+       "price": 425,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3850
+        }
+       ]
+      },
+      {
+       "name": "Cristalino",
+       "price": 510,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 5100
+        }
+       ]
+      },
+      {
+       "name": "Extra Añejo",
+       "price": 895,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 9355
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mezcal",
+     "items": [
+      {
+       "name": "Espíritu Lauro (Karwinskii & Espadín)",
+       "price": 295,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2910
+        }
+       ]
+      },
+      {
+       "name": "Mil Heridas (Espadín)",
+       "price": 255,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1940
+        }
+       ]
+      },
+      {
+       "name": "Montelobos (Espadín)",
+       "price": 225,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1755
+        }
+       ]
+      },
+      {
+       "name": "Mil Diablos (Espadín)",
+       "price": 215,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 1535
+        }
+       ]
+      },
+      {
+       "name": "Las Garrafas Quetzal (Arroqueño & Espadín)",
+       "price": 435,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 4180
+        }
+       ]
+      },
+      {
+       "name": "Las Garrafas Mono Azul (Salmiana & Espadín)",
+       "price": 300,
+       "options": [
+        {
+         "name": "Bottle (700 ml)",
+         "price": 2460
+        }
+       ]
+      },
+      {
+       "name": "Creyente (Espadín)",
+       "price": 320,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3180
+        }
+       ]
+      },
+      {
+       "name": "Creyente (Tobalá)",
+       "price": 390,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4120
+        }
+       ]
+      },
+      {
+       "name": "Creyente (Cuishe)",
+       "price": 420,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4710
+        }
+       ]
+      },
+      {
+       "name": "Gracias a Dios (Tobalá)",
+       "price": 580,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 5600
+        }
+       ]
+      },
+      {
+       "name": "Gracias a Dios (Mexicano)",
+       "price": 420,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4600
+        }
+       ]
+      },
+      {
+       "name": "Gracias a Dios (Cuishe)",
+       "price": 420,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 4600
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Raicilla",
+     "items": [
+      {
+       "name": "Hacienda El Divisadero (Angustifolia & Rhodacantha)",
+       "price": 260,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 3115
+        }
+       ]
+      },
+      {
+       "name": "Tres Gallos (Maximiliana)",
+       "price": 280,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2600
+        }
+       ]
+      },
+      {
+       "name": "El Acabo (Maximiliana)",
+       "price": 270,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2500
+        }
+       ]
+      },
+      {
+       "name": "Maltraña (Maximiliana)",
+       "price": 310,
+       "options": [
+        {
+         "name": "Bottle",
+         "price": 2980
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Liqueurs",
+     "items": [
+      {
+       "name": "Oporto Taylor’s 20",
+       "price": 570
+      },
+      {
+       "name": "Drambuie",
+       "price": 255
+      },
+      {
+       "name": "Grand Marnier",
+       "price": 245
+      },
+      {
+       "name": "Licor 43",
+       "price": 225
+      },
+      {
+       "name": "Pama de Granada",
+       "price": 205
+      },
+      {
+       "name": "Midori",
+       "price": 200
+      },
+      {
+       "name": "Oporto Ferreira",
+       "price": 200
+      },
+      {
+       "name": "Baileys",
+       "price": 195
+      },
+      {
+       "name": "Campari",
+       "price": 195
+      },
+      {
+       "name": "Damiana",
+       "price": 190
+      },
+      {
+       "name": "Sambuca Vaccari",
+       "price": 190
+      },
+      {
+       "name": "Frangelico",
+       "price": 190
+      },
+      {
+       "name": "Kahlúa",
+       "price": 190
+      },
+      {
+       "name": "Amaretto Disaronno",
+       "price": 215
+      },
+      {
+       "name": "Dubonnet",
+       "price": 180
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "Grand Luxxe Spa Tower pools\nMonday to Sunday 7am to 5:30pm\nPool Bar and Happy Hour menus served here (see Pool Bars).\nGrand Luxxe 4 Bar serves this menu."
+}

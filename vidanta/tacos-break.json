@@ -1,0 +1,412 @@
+{
+ "name": "Tacos Break",
+ "short": "Tacos Break",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Lunch",
+   "sections": [
+    {
+     "name": "Tacos",
+     "note": "Priced per taco.",
+     "items": [
+      {
+       "name": "Al Pastor Taco",
+       "size": "30 g",
+       "price": 55
+      },
+      {
+       "name": "Beef Steak Taco",
+       "size": "60 g",
+       "price": 65
+      },
+      {
+       "name": "Chicken Taco",
+       "size": "60 g",
+       "price": 60
+      },
+      {
+       "name": "Chorizo Taco",
+       "size": "60 g",
+       "price": 55
+      },
+      {
+       "name": "Pastor and Grilled Beef Taco",
+       "size": "50 g",
+       "price": 70,
+       "desc": "Listed twice on the menu, at $70 and $65."
+      },
+      {
+       "name": "Rajas (Poblano Strips) Taco",
+       "size": "70 g",
+       "price": 50
+      },
+      {
+       "name": "Mushroom Taco",
+       "size": "50 g",
+       "price": 55
+      }
+     ]
+    },
+    {
+     "name": "Quesadillas",
+     "note": "Priced per piece.",
+     "items": [
+      {
+       "name": "Cheese Quesadilla",
+       "size": "70 g",
+       "price": 65
+      },
+      {
+       "name": "Chicken Quesadilla",
+       "size": "75 g",
+       "price": 95
+      },
+      {
+       "name": "Al Pastor Quesadilla",
+       "size": "60 g",
+       "price": 95
+      },
+      {
+       "name": "Beef Steak Quesadilla",
+       "size": "60 g",
+       "price": 110
+      },
+      {
+       "name": "Chorizo Quesadilla",
+       "size": "60 g",
+       "price": 95
+      },
+      {
+       "name": "Rajas Quesadilla",
+       "size": "100 g",
+       "price": 80
+      },
+      {
+       "name": "Mushroom Quesadilla",
+       "size": "90 g",
+       "price": 80
+      },
+      {
+       "name": "Gringa",
+       "size": "120 g",
+       "price": 160,
+       "desc": "Flour tortilla with cheese, al pastor, grilled pineapple."
+      }
+     ]
+    },
+    {
+     "name": "Alambres",
+     "note": "Grilled with bacon, mushrooms, peppers, and onions. Add cheese for $40.",
+     "items": [
+      {
+       "name": "Al Pastor Alambre",
+       "size": "130 g",
+       "price": 210
+      },
+      {
+       "name": "Beef Steak Alambre",
+       "size": "130 g",
+       "price": 240
+      },
+      {
+       "name": "Chicken Alambre",
+       "size": "120 g",
+       "price": 195
+      },
+      {
+       "name": "Chorizo Alambre",
+       "size": "120 g",
+       "price": 195
+      },
+      {
+       "name": "Veggie Alambre",
+       "price": 185,
+       "desc": "Carrot, peppers, zucchini, mushrooms, onion, cactus."
+      }
+     ]
+    },
+    {
+     "name": "Queso Fundido",
+     "note": "With corn tortillas.",
+     "items": [
+      {
+       "name": "Queso Fundido",
+       "size": "260 g",
+       "price": 150,
+       "options": [
+        {
+         "name": "With mushrooms",
+         "price": 175
+        },
+        {
+         "name": "With chorizo",
+         "price": 175
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Tortas",
+     "note": "Cheese, onion, lettuce, tomato, jalapeño, avocado.",
+     "items": [
+      {
+       "name": "Al Pastor Torta",
+       "size": "120 g",
+       "price": 220
+      },
+      {
+       "name": "Beef Steak Torta",
+       "size": "100 g",
+       "price": 250
+      }
+     ]
+    },
+    {
+     "name": "Burritos",
+     "note": "Flour tortilla with beans and cheese.",
+     "items": [
+      {
+       "name": "Al Pastor Burrito",
+       "price": 210
+      },
+      {
+       "name": "Beef Steak Burrito",
+       "price": 240
+      },
+      {
+       "name": "Chicken Burrito",
+       "price": 190
+      },
+      {
+       "name": "Rajas Burrito",
+       "price": 160
+      },
+      {
+       "name": "Mushroom Burrito",
+       "price": 160
+      }
+     ]
+    },
+    {
+     "name": "Specialties",
+     "items": [
+      {
+       "name": "Cheese Crust (Costra)",
+       "size": "190 g",
+       "price": 120
+      },
+      {
+       "name": "Guacamole",
+       "size": "335 g",
+       "price": 230
+      },
+      {
+       "name": "Frijoles Charros",
+       "size": "300 g",
+       "price": 75,
+       "desc": "Bean broth with dried chilis, epazote, bacon, chorizo, sausage."
+      }
+     ]
+    },
+    {
+     "name": "Desserts",
+     "items": [
+      {
+       "name": "Homemade Flan",
+       "size": "130 g",
+       "price": 75
+      },
+      {
+       "name": "Garrafa-Style Sorbet",
+       "size": "1 scoop",
+       "price": 70
+      },
+      {
+       "name": "Churros",
+       "size": "110 g",
+       "price": 75
+      },
+      {
+       "name": "Corn Cake",
+       "size": "120 g",
+       "price": 80
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Drinks",
+   "sections": [
+    {
+     "name": "Beers",
+     "items": [
+      {
+       "name": "Domestic Beer",
+       "size": "355 ml",
+       "price": 95
+      },
+      {
+       "name": "Imported Beer",
+       "size": "355 ml",
+       "price": 110
+      },
+      {
+       "name": "Cielo Rojo",
+       "size": "500 ml",
+       "price": 150,
+       "desc": "Beer, Clamato, lime, Worcestershire, Maggi, Tabasco, salt, pepper."
+      },
+      {
+       "name": "Michelada",
+       "size": "380 ml",
+       "price": 130,
+       "desc": "Beer, lime, Worcestershire, Maggi, Tabasco, salt, pepper."
+      },
+      {
+       "name": "Chelada",
+       "size": "370 ml",
+       "price": 125,
+       "desc": "Beer, lime, salt."
+      }
+     ]
+    },
+    {
+     "name": "Non-Alcoholic",
+     "items": [
+      {
+       "name": "Soft Drinks",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Agua Fresca",
+       "size": "220 ml",
+       "price": 55,
+       "desc": "Fresh fruit-flavored water."
+      },
+      {
+       "name": "Lemonade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, lime, simple syrup."
+      },
+      {
+       "name": "Orangeade",
+       "size": "325 ml",
+       "price": 75,
+       "desc": "Sparkling water, orange juice, simple syrup."
+      },
+      {
+       "name": "Lemonade or Orangeade Pitcher",
+       "size": "2 L",
+       "price": 225
+      }
+     ]
+    },
+    {
+     "name": "Water",
+     "items": [
+      {
+       "name": "Bonafont",
+       "size": "330 ml",
+       "price": 45
+      },
+      {
+       "name": "Evian",
+       "size": "330 ml",
+       "price": 100
+      },
+      {
+       "name": "Topo Chico",
+       "size": "355 ml",
+       "price": 75
+      },
+      {
+       "name": "Evian Sparkling",
+       "size": "330 ml",
+       "price": 125
+      },
+      {
+       "name": "San Pellegrino",
+       "size": "500 ml",
+       "price": 150
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Mixology",
+   "sections": [
+    {
+     "name": "Cocktails",
+     "items": [
+      {
+       "name": "Mezcaliña Taco Break",
+       "size": "150 ml",
+       "price": 230,
+       "desc": "Mil Heridas mezcal, soursop, cucumber, ginger, salt, lime."
+      },
+      {
+       "name": "Paloma",
+       "size": "220 ml",
+       "price": 210,
+       "desc": "Tromba Silver tequila (60 ml), grapefruit soda, salt, lime."
+      },
+      {
+       "name": "Spicy Margarita",
+       "size": "150 ml",
+       "price": 215,
+       "desc": "Jalapeño-infused vodka, Controy, margarita mix, lime.",
+       "heat": 2
+      },
+      {
+       "name": "Mojito",
+       "size": "220 ml",
+       "price": 195,
+       "desc": "Appleton Estate rum (60 ml), lime, syrup, mint, sparkling water."
+      },
+      {
+       "name": "Margarita Taco",
+       "size": "150 ml",
+       "price": 210,
+       "desc": "Tromba Silver tequila (60 ml), orange liqueur, lime, simple syrup."
+      },
+      {
+       "name": "Grand Collins",
+       "size": "220 ml",
+       "price": 190,
+       "desc": "Vodka, hibiscus, lime, basil, sparkling water."
+      },
+      {
+       "name": "Raicilla Ananá",
+       "size": "150 ml",
+       "price": 285,
+       "desc": "Raicilla, pineapple, mint, lime, simple syrup."
+      }
+     ]
+    },
+    {
+     "name": "Tequila",
+     "note": "60 ml pours",
+     "items": [
+      {
+       "name": "José Cuervo Tradicional Gold",
+       "size": "60 ml",
+       "price": 195
+      },
+      {
+       "name": "Don Julio 70 Cristalino",
+       "size": "60 ml",
+       "price": 345
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "Mercado México\nMonday to Sunday 1pm to 10:45pm"
+}

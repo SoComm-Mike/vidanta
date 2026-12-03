@@ -1,0 +1,81 @@
+{
+ "name": "Vidanta Vallarta Course",
+ "short": "Norman Course",
+ "category": "golf",
+ "sub": "The Norman Signature Course",
+ "dress": "Collared shirt, no denim",
+ "reserve": "Tee time needed",
+ "slabel": "Pro Shop",
+ "info": "Greg Norman design. Home of the PGA TOUR Mexico Open, and named Renovation of the Year (Golf Inc., 2022)\nPaspalum greens and fairways along the Ameca River, with Sierra Madre views\nYou cross the Ameca Bridge, a 560-foot golf cart suspension bridge, to get there\nCheck in at the Vidanta Golf Pro Shop\nPro Shop daily 6:30am to 9pm\nFirst tee time 7:30am",
+ "facts": [
+  [
+   "Holes",
+   "18"
+  ],
+  [
+   "Par",
+   "73"
+  ],
+  [
+   "Length",
+   "7,287 yards (back tees)"
+  ],
+  [
+   "Bunkers",
+   "55"
+  ],
+  [
+   "Lakes",
+   "6"
+  ],
+  [
+   "Walking",
+   "Not allowed, carts only"
+  ]
+ ],
+ "tees": [
+  [
+   "Black",
+   "7,287 yd",
+   "75.1 / 143"
+  ],
+  [
+   "Blue",
+   "6,793 yd",
+   "72.1 / 133"
+  ],
+  [
+   "White",
+   "6,221 yd",
+   "70.5 / 125"
+  ],
+  [
+   "Gold",
+   "5,748 yd",
+   "67.5 / 116"
+  ],
+  [
+   "Red",
+   "5,256 yd",
+   "69.8 / 121"
+  ]
+ ],
+ "price": "Vidanta doesn't post green fees. One prepaid GolfNow tee time here was $236 per golfer (Aug 2026), so expect something in that range.",
+ "contact": [
+  {
+   "label": "Vidanta Golf (toll free from US and Canada)",
+   "tel": "+18662314423",
+   "show": "1-866-231-4423"
+  },
+  {
+   "label": "Resort main line",
+   "tel": "+523222264000",
+   "show": "+52 322 226 4000"
+  },
+  {
+   "label": "Golf email",
+   "email": "golfnv@vidantagolf.com"
+  }
+ ],
+ "menus": []
+}

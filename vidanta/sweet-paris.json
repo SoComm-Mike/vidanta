@@ -1,0 +1,486 @@
+{
+ "name": "Sweet Paris",
+ "short": "Sweet Paris",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Crêpes",
+   "sections": [
+    {
+     "name": "Breakfast Crêpes",
+     "note": "Vegan, gluten-free, or dairy-free batter available for +$50.",
+     "items": [
+      {
+       "name": "Allison's Parfait",
+       "size": "475 g",
+       "price": 210,
+       "desc": "Low-fat vanilla yogurt, banana, strawberries, toasted almonds, honey."
+      },
+      {
+       "name": "La Canadienne",
+       "size": "340 g",
+       "price": 210,
+       "desc": "Poutine cheese, scrambled eggs, potatoes, bacon, maple syrup."
+      },
+      {
+       "name": "The Feast",
+       "size": "430 g",
+       "price": 220,
+       "desc": "Scrambled eggs, Feta, Ricotta, Mozzarella, tomato, spinach, mushrooms."
+      },
+      {
+       "name": "Le Mexicain",
+       "size": "440 g",
+       "price": 220,
+       "desc": "Scrambled eggs, fresh cheese, refried beans, spiced carnitas, chipotle, avocado."
+      },
+      {
+       "name": "The Houstonian",
+       "size": "490 g",
+       "price": 220,
+       "desc": "Scrambled eggs, Mozzarella, bacon, sausage, potatoes, jalapeño.",
+       "heat": 1
+      },
+      {
+       "name": "Alaskan",
+       "size": "360 g",
+       "price": 230,
+       "desc": "Scrambled eggs, smoked salmon, pickled onion, capers, dill sour cream."
+      },
+      {
+       "name": "Croque Madame",
+       "size": "480 g",
+       "price": 230,
+       "desc": "Scrambled eggs, Gruyère, ham, béchamel."
+      }
+     ]
+    },
+    {
+     "name": "Savory Crêpes",
+     "note": "All come with a spring greens side salad.",
+     "items": [
+      {
+       "name": "Prosciutto",
+       "size": "320 g",
+       "price": 230,
+       "desc": "Prosciutto, cherry tomatoes, Mozzarella, basil."
+      },
+      {
+       "name": "Nordic",
+       "size": "280 g",
+       "price": 230,
+       "desc": "Smoked salmon, dill, sour cream, capers, scallions, lime."
+      },
+      {
+       "name": "Carbonara Chicken",
+       "size": "420 g",
+       "price": 220,
+       "desc": "Grilled chicken, bacon, carbonara sauce, Mozzarella, Parmesan."
+      },
+      {
+       "name": "Alfredo Chicken",
+       "size": "420 g",
+       "price": 220,
+       "desc": "Grilled chicken, mushrooms, Alfredo, Mozzarella, Parmesan."
+      },
+      {
+       "name": "Ham and Gruyère",
+       "size": "390 g",
+       "price": 220,
+       "desc": "Ham, Gruyère, Dijon, oregano, béchamel."
+      },
+      {
+       "name": "Turkey, Grapes, and Brie",
+       "size": "280 g",
+       "price": 220,
+       "desc": "Roast turkey, Brie, green grapes, walnuts."
+      },
+      {
+       "name": "Truffled Caprese",
+       "size": "325 g",
+       "price": 220,
+       "desc": "Mozzarella, basil-truffle marinated cherry tomatoes."
+      },
+      {
+       "name": "Chicken Enchilada",
+       "size": "390 g",
+       "price": 220,
+       "desc": "Grilled chicken, refried beans, cream, fresh cheese, chipotle."
+      }
+     ]
+    },
+    {
+     "name": "Sweet Crêpes",
+     "note": "Add vanilla ice cream for $75.",
+     "items": [
+      {
+       "name": "Berry Agave",
+       "size": "380 g",
+       "price": 220,
+       "desc": "Vegan. Agave-caramelized apples, strawberries, blackberries."
+      },
+      {
+       "name": "Nutella Crêpe",
+       "size": "200 g",
+       "price": 220,
+       "options": [
+        {
+         "name": "Strawberries or bananas",
+         "price": 235
+        },
+        {
+         "name": "Strawberries and bananas",
+         "price": 245
+        }
+       ]
+      },
+      {
+       "name": "Cajeta (Milk Caramel) Crêpe",
+       "size": "250 g",
+       "price": 220,
+       "options": [
+        {
+         "name": "Strawberries or bananas",
+         "price": 235
+        },
+        {
+         "name": "Strawberries and bananas",
+         "price": 245
+        }
+       ]
+      },
+      {
+       "name": "Bonne Maman",
+       "size": "340 g",
+       "price": 220,
+       "desc": "Four-berry jam with sweet cream."
+      },
+      {
+       "name": "Lime and Sugar",
+       "size": "190 g",
+       "price": 200,
+       "desc": "Fresh lime, whipped butter, vanilla bean sugar."
+      },
+      {
+       "name": "Oreo Cookies n' Cream",
+       "size": "285 g",
+       "price": 220,
+       "desc": "Oreo crumbles and vanilla cream."
+      },
+      {
+       "name": "S'mores Crêpe",
+       "size": "270 g",
+       "price": 240,
+       "desc": "Nutella, torched marshmallows, graham crackers, chocolate."
+      },
+      {
+       "name": "Apple Cinnamon Crème Brûlée",
+       "size": "450 g",
+       "price": 240,
+       "desc": "Torched vanilla cream, caramelized apples, cinnamon, caramel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Waffles & More",
+   "sections": [
+    {
+     "name": "Belgian Waffles",
+     "items": [
+      {
+       "name": "Plain Waffle",
+       "size": "145 g",
+       "price": 160
+      },
+      {
+       "name": "Dulce de Leche Waffle",
+       "size": "310 g",
+       "price": 190
+      },
+      {
+       "name": "Strawberries and Cream Waffle",
+       "size": "440 g",
+       "price": 200
+      },
+      {
+       "name": "Dulce de Leche and Banana Waffle",
+       "size": "510 g",
+       "price": 200
+      },
+      {
+       "name": "Nutella Waffle",
+       "size": "340 g",
+       "price": 190
+      },
+      {
+       "name": "Nutella, Strawberry, and Pecan Waffle",
+       "size": "440 g",
+       "price": 210,
+       "desc": "Nutella, strawberries, whipped cream, candied pecans."
+      },
+      {
+       "name": "Apple Crème Brûlée Waffle",
+       "size": "440 g",
+       "price": 210,
+       "desc": "Caramelized apples, crème brûlée spread, whipped cream, caramel."
+      },
+      {
+       "name": "Vanilla Berry Waffle",
+       "size": "420 g",
+       "price": 210,
+       "desc": "Vanilla cream, strawberry sauce, whipped cream, almonds, berries."
+      },
+      {
+       "name": "S'mores Waffle",
+       "size": "350 g",
+       "price": 215,
+       "desc": "Nutella, torched marshmallows, graham crackers, chocolate."
+      }
+     ]
+    },
+    {
+     "name": "Salads, Paninis & Soup",
+     "items": [
+      {
+       "name": "Cobb Salad",
+       "size": "400 g",
+       "price": 185,
+       "desc": "Lettuce, egg, cherry tomatoes, avocado, bacon, Feta, corn, Dijon vinaigrette."
+      },
+      {
+       "name": "Salade de Chèvre",
+       "size": "360 g",
+       "price": 195,
+       "desc": "Goat cheese, walnuts, almonds, cherry tomatoes, cranberries, Parmesan.",
+       "options": [
+        {
+         "name": "With chicken (80 g)",
+         "price": 215
+        },
+        {
+         "name": "With shrimp (80 g)",
+         "price": 240
+        }
+       ]
+      },
+      {
+       "name": "Panini Jambon-Fromage",
+       "size": "400 g",
+       "price": 175,
+       "desc": "Black Forest ham, aged Gruyère, sun-dried tomato, chipotle béchamel."
+      },
+      {
+       "name": "Mozzarella and Salami Panini",
+       "size": "295 g",
+       "price": 185,
+       "desc": "Fresh Mozzarella, salami, spinach, cherry tomatoes, pesto aioli."
+      },
+      {
+       "name": "Soup of the Day",
+       "size": "240 g",
+       "price": 130
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Kids",
+   "sections": [
+    {
+     "name": "Kids' Crêpes",
+     "items": [
+      {
+       "name": "Ham and Mozzarella",
+       "size": "175 g",
+       "price": 160
+      },
+      {
+       "name": "Pepperoni",
+       "size": "190 g",
+       "price": 140
+      },
+      {
+       "name": "Nutella",
+       "size": "270 g",
+       "price": 160
+      },
+      {
+       "name": "Peanut Butter and Jelly",
+       "size": "180 g",
+       "price": 160
+      },
+      {
+       "name": "Cajeta (Milk Caramel)",
+       "size": "130 g",
+       "price": 170
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Drinks",
+   "sections": [
+    {
+     "name": "Milkshakes",
+     "note": "All 355 ml",
+     "items": [
+      {
+       "name": "Very Berry",
+       "price": 120
+      },
+      {
+       "name": "Cajeta and Toasted Coconut",
+       "price": 125,
+       "desc": "Milk caramel sauce and toasted coconut."
+      },
+      {
+       "name": "Peanut Butter",
+       "price": 125
+      },
+      {
+       "name": "Nutella with Graham Crackers",
+       "price": 120
+      }
+     ]
+    },
+    {
+     "name": "Chocolate",
+     "note": "Hot or cold, 355 ml",
+     "items": [
+      {
+       "name": "Nutella Chocolate",
+       "price": 75
+      },
+      {
+       "name": "Mayan Chocolate",
+       "price": 70
+      }
+     ]
+    },
+    {
+     "name": "Coffee & Tea",
+     "items": [
+      {
+       "name": "Cappuccino",
+       "size": "355 ml",
+       "price": 75,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Caramel Macchiato",
+       "size": "355 ml",
+       "price": 75,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 95
+        }
+       ]
+      },
+      {
+       "name": "Americano",
+       "size": "355 ml",
+       "price": 60,
+       "options": [
+        {
+         "name": "600 ml",
+         "price": 70
+        }
+       ]
+      },
+      {
+       "name": "Espresso",
+       "size": "45 ml",
+       "price": 60
+      },
+      {
+       "name": "Double Espresso",
+       "size": "90 ml",
+       "price": 70
+      },
+      {
+       "name": "Extra Espresso Shot",
+       "size": "60 ml",
+       "price": 40
+      },
+      {
+       "name": "Gourmet Tea",
+       "price": 85,
+       "desc": "Hot or cold."
+      }
+     ]
+    },
+    {
+     "name": "Other Drinks",
+     "items": [
+      {
+       "name": "Lemonade",
+       "size": "355 ml",
+       "price": 70
+      },
+      {
+       "name": "Orange Juice",
+       "size": "355 ml",
+       "price": 70
+      },
+      {
+       "name": "Soft Drinks",
+       "size": "355 ml",
+       "price": 70
+      },
+      {
+       "name": "Glass of Milk",
+       "size": "355 ml",
+       "price": 45
+      }
+     ]
+    },
+    {
+     "name": "Bottled Water",
+     "items": [
+      {
+       "name": "Water",
+       "size": "330 ml",
+       "price": 45
+      },
+      {
+       "name": "Evian",
+       "size": "330 ml",
+       "price": 95
+      },
+      {
+       "name": "Perrier",
+       "size": "330 ml",
+       "price": 120
+      },
+      {
+       "name": "San Pellegrino",
+       "size": "500 ml",
+       "price": 140
+      },
+      {
+       "name": "Perrier",
+       "size": "750 ml",
+       "price": 180
+      },
+      {
+       "name": "Evian",
+       "size": "750 ml",
+       "price": 220
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "1st floor of La Plaza\nMonday to Sunday 7:15am to 10:45pm\nCrêpes marked with a gray dot on the menu donate $10 MXN to the Delia Morán Vidanta Foundation."
+}

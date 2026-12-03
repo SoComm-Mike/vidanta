@@ -1,0 +1,195 @@
+{
+ "name": "Sky Garden",
+ "short": "Sky Garden",
+ "currency": "MXN",
+ "menus": [
+  {
+   "meal": "Snacks",
+   "sections": [
+    {
+     "name": "Appetizers",
+     "items": [
+      {
+       "name": "Chunky Guacamole",
+       "size": "530 g",
+       "price": 255,
+       "desc": "Grilled cauliflower bites, toasted pumpkin seeds, blue corn chips."
+      },
+      {
+       "name": "Crudités Green",
+       "size": "660 g",
+       "price": 225,
+       "desc": "Carrot, watermelon, cucumber, pineapple, zucchini, green beans, blue cheese dressing, chili."
+      }
+     ]
+    },
+    {
+     "name": "Ceviches",
+     "items": [
+      {
+       "name": "Habanero Shrimp Aguachile",
+       "size": "606 g",
+       "price": 325,
+       "desc": "Shrimp (150 g), red onion, avocado, cucumber, cilantro.",
+       "heat": 3
+      },
+      {
+       "name": "Seafood Shot",
+       "size": "458 g",
+       "price": 325,
+       "desc": "Shrimp, octopus, scallops, cocktail sauce, pico de gallo, avocado."
+      }
+     ]
+    },
+    {
+     "name": "Classics",
+     "items": [
+      {
+       "name": "Nachos Luxxe",
+       "size": "500 g",
+       "price": 315,
+       "desc": "Melted cheese, beans, jalapeños, sour cream, pico de gallo.",
+       "options": [
+        {
+         "name": "With chicken (100 g)",
+         "price": 345
+        },
+        {
+         "name": "With flank steak (100 g)",
+         "price": 395
+        },
+        {
+         "name": "With shrimp (100 g)",
+         "price": 410
+        }
+       ],
+       "heat": 1
+      },
+      {
+       "name": "Gobernador-Style Tacos",
+       "size": "3 pcs | 350 g",
+       "price": 390,
+       "desc": "Garlic-butter shrimp, onion, tomato, poblano, chipotle mayo, cheese-crusted flour tortillas."
+      }
+     ]
+    },
+    {
+     "name": "Salads",
+     "items": [
+      {
+       "name": "Caesar Salad",
+       "size": "200 g",
+       "price": 280,
+       "desc": "Caesar dressing, croûtons, Parmesan."
+      }
+     ]
+    },
+    {
+     "name": "Sandwiches & Wraps",
+     "items": [
+      {
+       "name": "Lettuce Wrap",
+       "size": "400 g",
+       "price": 295,
+       "desc": "Sautéed chicken, carrot, zucchini, red cabbage, mint, cilantro, rice noodles. Spicy peanut sauce.",
+       "heat": 1
+      },
+      {
+       "name": "Carolina-Style Hot Dog",
+       "size": "480 g",
+       "price": 290,
+       "desc": "Jumbo sausage, bacon, cheese crust, caramelized onion, coleslaw, cheese sauce, jalapeños. Fries.",
+       "heat": 1
+      },
+      {
+       "name": "The Green Table Burger",
+       "size": "600 g",
+       "price": 410,
+       "desc": "200 g patty, melted cheese, bacon, tomato, caramelized onion, pickle salad. Fries."
+      },
+      {
+       "name": "Club Sandwich",
+       "size": "450 g",
+       "price": 375,
+       "desc": "Ham, chicken, Gouda, bacon, lettuce, egg, tomato. Coleslaw and fries."
+      }
+     ]
+    },
+    {
+     "name": "Popsicles & Ice Cream",
+     "items": [
+      {
+       "name": "Ice Cream Popsicles",
+       "size": "70 g",
+       "price": 80,
+       "desc": "Vanilla in milk chocolate, chocolate in dark chocolate, or coconut-raisin."
+      },
+      {
+       "name": "Fruit Popsicles",
+       "size": "80 g",
+       "price": 80,
+       "desc": "Pineapple-coconut-lime or banana-strawberry-orange."
+      },
+      {
+       "name": "Assorted Homemade Ice Cream",
+       "size": "250 g",
+       "price": 155
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "meal": "Kids",
+   "sections": [
+    {
+     "name": "Kids' Menu",
+     "items": [
+      {
+       "name": "Fruit Salad",
+       "size": "350 g",
+       "price": 155
+      },
+      {
+       "name": "Chicken Nuggets",
+       "size": "350 g",
+       "price": 215,
+       "desc": "With fries and a fruit skewer."
+      },
+      {
+       "name": "Kids Cheeseburger",
+       "size": "450 g",
+       "price": 240,
+       "desc": "With fries and a fruit skewer."
+      },
+      {
+       "name": "Corn Dog",
+       "size": "350 g",
+       "price": 280,
+       "desc": "With fries and a fruit skewer."
+      },
+      {
+       "name": "Chicken Quesadillas",
+       "size": "2 pcs | 350 g",
+       "price": 225,
+       "desc": "Guacamole and refried beans."
+      },
+      {
+       "name": "Pomodoro Spaghetti",
+       "size": "350 g",
+       "price": 265,
+       "desc": "With beef meatballs."
+      },
+      {
+       "name": "Vegan Chicken Tenders",
+       "size": "350 g",
+       "price": 275,
+       "desc": "Tartar sauce, fries, fruit."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "info": "Rooftop of the Grand Luxxe Residence Tower\nMonday to Sunday 11am to 6pm\nPool Bar and Happy Hour menus served here (see Pool Bars)."
+}

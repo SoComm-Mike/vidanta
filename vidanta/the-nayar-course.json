@@ -1,0 +1,50 @@
+{
+ "name": "The Nayar Course",
+ "short": "Nayar Course",
+ "category": "golf",
+ "sub": "Formerly the Nicklaus Design Course",
+ "dress": "Collared shirt, no denim",
+ "reserve": "Tee time needed",
+ "slabel": "Pro Shop",
+ "info": "Jack Nicklaus design, the original course at Vidanta Nuevo Vallarta\nVidanta calls it forgiving for beginners, with lakes and bunkers that still test good players\nBermuda greens and fairways, with canyon carries on some holes\nCheck in at the Vidanta Golf Pro Shop\nPro Shop daily 6:30am to 9pm",
+ "facts": [
+  [
+   "Holes",
+   "18"
+  ],
+  [
+   "Par",
+   "70"
+  ],
+  [
+   "Length",
+   "6,668 yards"
+  ],
+  [
+   "Bunkers",
+   "49"
+  ],
+  [
+   "Lakes",
+   "7"
+  ]
+ ],
+ "price": "Vidanta doesn't post green fees. Ask when you book.",
+ "contact": [
+  {
+   "label": "Vidanta Golf (toll free from US and Canada)",
+   "tel": "+18662314423",
+   "show": "1-866-231-4423"
+  },
+  {
+   "label": "Resort main line",
+   "tel": "+523222264000",
+   "show": "+52 322 226 4000"
+  },
+  {
+   "label": "Golf email",
+   "email": "golfnv@vidantagolf.com"
+  }
+ ],
+ "menus": []
+}

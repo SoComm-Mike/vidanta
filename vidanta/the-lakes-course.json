@@ -1,0 +1,50 @@
+{
+ "name": "The Lakes Course",
+ "short": "Lakes Course",
+ "category": "golf",
+ "sub": "10-hole par 3, lit for night golf",
+ "dress": "Collared shirt, no denim",
+ "reserve": "Tee time needed",
+ "slabel": "Pro Shop",
+ "info": "The only lit course in the area, with play until 10pm\nShort executive course, all par 3s, and walkable\nPaspalum greens and fairways. Good for a quick evening round\nCheck in at the Vidanta Golf Pro Shop\nPro Shop daily 6:30am to 9pm",
+ "facts": [
+  [
+   "Holes",
+   "10"
+  ],
+  [
+   "Par",
+   "30"
+  ],
+  [
+   "Length",
+   "886 yards"
+  ],
+  [
+   "Night play",
+   "Lit, until 10pm"
+  ],
+  [
+   "Walking",
+   "Yes"
+  ]
+ ],
+ "price": "Vidanta doesn't post rates. Ask when you book.",
+ "contact": [
+  {
+   "label": "Vidanta Golf (toll free from US and Canada)",
+   "tel": "+18662314423",
+   "show": "1-866-231-4423"
+  },
+  {
+   "label": "Resort main line",
+   "tel": "+523222264000",
+   "show": "+52 322 226 4000"
+  },
+  {
+   "label": "Golf email",
+   "email": "golfnv@vidantagolf.com"
+  }
+ ],
+ "menus": []
+}
