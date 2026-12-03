@@ -637,7 +637,11 @@ const DBURL='https://vidanta-guide-default-rtdb.firebaseio.com';
 let SY=store.get('sync',null),SV=store.get('syncsv',{}),OUT=store.get('syncout',[]),syLive=false,syES=null,syBusy=false,syRetry=0,syJoin=null,syLeave=false;
 function SH(){return!!(DBURL&&SY&&SY.code)}
 function nk(){const a=crypto.getRandomValues(new Uint8Array(5));return Date.now().toString(36).padStart(9,'0')+[...a].map(x=>(x%36).toString(36)).join('')}
-function mkCode(){const A='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(12));let c='';a.forEach((x,i)=>{c+=A[x%A.length];if(i==3||i==7)c+='-'});return c}
+// Trip code length for new tabs. 6 gives about 887 million codes; raise it (8, 9, 12) if ever needed.
+// Firebase rules must allow it: ".read"/".write": "$code.length >= 7" (6 characters plus the dash).
+const CODELEN=6;
+function syGroup(c){const g=c.length%4==0&&c.length>=8?4:3;return c.match(new RegExp('.{1,'+g+'}','g')).join('-')}
+function mkCode(){const A='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(CODELEN));return syGroup([...a].map(x=>A[x%A.length]).join(''))}
 function setPath(o,path,val){const ps=path.split('/').filter(Boolean);if(!ps.length)return val&&typeof val=='object'?val:{};let c=o;for(let i=0;i<ps.length-1;i++){if(!c[ps[i]]||typeof c[ps[i]]!='object')c[ps[i]]={};c=c[ps[i]]}if(val==null)delete c[ps[ps.length-1]];else c[ps[ps.length-1]]=val;return o}
 function syView(){const v=JSON.parse(JSON.stringify(SV||{}));OUT.forEach(op=>Object.entries(op.u).forEach(([p,x])=>setPath(v,p,x)));
  const it=(v.tab&&v.tab.items)||{},g=new Map();Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const id=r.id+'|'+(r.o||'');let e=g.get(id);if(!e){e={id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:0,keys:[]};g.set(id,e)}e.q++;e.keys.push(k)});
@@ -657,13 +661,13 @@ function syStart(){if(!SH())return;syView();try{syES&&syES.close()}catch(e){}
 function syUpload(){const u={};TAB.items.forEach(t=>{for(let i=0;i<t.q;i++)u['tab/items/'+nk()]={id:t.id,o:t.o||'',p:t.p,n:t.n,v:t.v}});LOG.forEach(e=>{const c=Object.assign({},e);delete c.key;u['log/'+nk()]=c});return u}
 function syBegin(code){const u=syUpload();if(!syJoin)u['tab/meta']={tipOn:TAB.tipOn!==false,ppl:TAB.ppl||1};SY={code};store.set('sync',SY);SV={};store.set('syncsv',SV);OUT=[];if(Object.keys(u).length)OUT.push({k:nk(),u});store.set('syncout',OUT);syJoin=null;syStart();syView();syRefresh()}
 function syStop(){syView();try{syES&&syES.close()}catch(e){}syES=null;syLive=false;TAB.items=TAB.items.map(t=>({id:t.id,o:t.o,p:t.p,n:t.n,v:t.v,q:t.q}));store.set('tab',{items:TAB.items,tip:15,ppl:TAB.ppl,tipOn:TAB.tipOn,tipv2:1});LOG.forEach(e=>delete e.key);store.set('log',LOG);SY=null;store.set('sync',null);OUT=[];store.set('syncout',OUT);SV={};store.set('syncsv',SV);syRefresh()}
-function syNorm(v){const c=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length==12?c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8):''}
+function syNorm(v){const c=String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');return c.length>=6&&c.length<=16?syGroup(c):''}
 function syStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 let syErr='',syChecking=false,syTyped='';
-async function syJoinCode(){const inp=$('#sycode');syTyped=inp?inp.value:'';const code=syNorm(syTyped);if(!code){syErr='Trip codes have 12 letters and numbers, like kq7m-2xfp-9wta.';render();return}
+async function syJoinCode(){const inp=$('#sycode');syTyped=inp?inp.value:'';const code=syNorm(syTyped);if(!code){syErr='Trip codes look like kq7-2xf: letters and numbers, dashes optional.';render();return}
  syChecking=true;syErr='';render();try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();syChecking=false;if(!j){syErr="No shared tab has that code. Check it and try again.";render();return}syJoin=code;syTyped='';syBegin(code);toast('Joined the shared tab');render()}
  catch(e){syChecking=false;syErr="Couldn't check the code. Make sure you're online and try again.";render()}}
-function syJoinBox(){return`<label class="jlbl" for="sycode">Have a trip code?</label><div class="jrow"><input id="sycode" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7m-2xfp-9wta" maxlength="20" value="${esc(syTyped)}" aria-describedby="syerr"><button id="syjoincode"${syChecking?' disabled':''}>${syChecking?'Checking…':'Join'}</button></div>${syErr?`<p class="jerr" id="syerr" role="alert">${esc(syErr)}</p>`:''}`}
+function syJoinBox(){return`<label class="jlbl" for="sycode">Have a trip code?</label><div class="jrow"><input id="sycode" inputmode="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20" value="${esc(syTyped)}" aria-describedby="syerr"><button id="syjoincode"${syChecking?' disabled':''}>${syChecking?'Checking…':'Join'}</button></div>${syErr?`<p class="jerr" id="syerr" role="alert">${esc(syErr)}</p>`:''}`}
 function syHTML(){if(!DBURL)return'';
  if(syJoin&&(!SY||SY.code!==syJoin))return`<section class="sec share"><h3>Join a shared tab?</h3><p class="meta">Someone sent you a link to their Vidanta tab. Joining means you'll both see the same tab and trip spending. Anything already on your tab gets added to it. Favorites stay on each phone.</p><div class="tabact"><button class="close" id="syjoin">Join ${syStandalone()?'shared tab':'here in the browser'}</button><button class="clr" id="synot">Not now</button></div>${syStandalone()?'':`<div class="jtip"><p class="meta" style="margin:0 0 10px">Added the guide to your home screen? Join there instead, since links open in the browser, not the app. Open the Vidanta app, go to your tab, and enter trip code <b>${esc(syJoin)}</b>.</p><button class="clr" id="sycopy">Copy code</button></div>`}</section>`;
  if(!SH())return`<section class="sec share"><h3>Share with another phone</h3><p class="meta">Both phones see the same tab and trip spending, and changes show up on the other phone in a second or two. Favorites stay on each phone. No sign-in needed.</p><div class="tabact"><button class="close" id="systart">Start sharing</button></div>${syJoinBox()}</section>`;
@@ -672,7 +676,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='4d62d4e5869a';let updShown=false,updLast=0;
+const BUILD='8a78edaad629';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -706,7 +710,7 @@ function baseURL(){const r=document.referrer||'';if(/claude\.ai\/(public\/)?arti
 async function share(title,text,hash){const url=baseURL()+'#'+hash;try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[k,v]=[h.slice(0,2),h.slice(2)];
- if(k=='j='&&/^[a-z0-9-]{12,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;st.tabv=true;st.now=st.map=st.favs=false;history.replaceState(null,'',location.pathname+location.search);render();return}
+ if(k=='j='&&/^[a-z0-9-]{7,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;st.tabv=true;st.now=st.map=st.favs=false;history.replaceState(null,'',location.pathname+location.search);render();return}
  if(k=='s='){const ix=DATA.findIndex(r=>r.key==v);if(ix>=0){st.v=ix;st.m=0;st.now=st.map=st.favs=st.tabv=false;render()}}
  if(k=='d='){const x=FL.find(f=>f.id==v);if(x){st.v=x.k;st.m=DATA[x.k].menus.indexOf(x.m);st.now=st.map=st.favs=st.tabv=false;render();requestAnimationFrame(()=>{const el=document.querySelector(`[data-fi="${FW.get(x.i)}"]`);if(el){const it=el.closest('.it');it.classList.add('flash');it.scrollIntoView({block:'center'})}})}}}
 function mkind(n){n=n.toLowerCase();return /spirit/.test(n)?'spirits':/kid/.test(n)?'kids':/sushi/.test(n)?'sushi':/dessert|crêpe|crepe|waffle|sweet|shake/.test(n)?'dessert':/coffee|santo gusto/.test(n)?'coffee':/taco/.test(n)?'tacos':/breakfast/.test(n)?'breakfast':/drink|cocktail|mixology|happy|beer|michelada|cantarito|coco|smoothie|wine/.test(n)?'drinks':/dinner|tasting/.test(n)?'dinner':'lunch'}
