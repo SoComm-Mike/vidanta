@@ -169,6 +169,26 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;color:var(--mute)}.legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .lg{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font-size:13px}.legend .lg.add{border-color:var(--sea);color:var(--sea);font-size:16px}
 .legend .lg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.menubtn{flex:none;width:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.menubtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html.drlock{overflow:hidden}
+#drawer{position:fixed;inset:0;z-index:90}#drawer[hidden]{display:none}
+.drbg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .25s}
+.drp2{position:absolute;top:0;bottom:0;left:0;width:min(88vw,400px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-102%);transition:transform .25s ease;box-shadow:8px 0 30px rgba(0,0,0,.25)}
+#drawer.on .drbg{opacity:1}#drawer.on .drp2{transform:none}
+@media (prefers-reduced-motion:reduce){.drbg,.drp2{transition:none}}
+.drh{display:flex;align-items:center;justify-content:space-between;gap:10px}.drh h2{font-size:22px;margin:0}
+.drh .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font-size:24px;cursor:pointer}
+.drq{display:grid;gap:4px;margin:12px 0 4px}.drq button{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:600 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.drq button:hover,.drq button:focus-visible{background:var(--chip)}.drq svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--sea);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.drq span{flex:1}
+.drq i{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e5533d;color:#fff;font:700 12px/22px Inter,sans-serif;text-align:center}
+.drs{margin:22px 0 8px;font:700 13px Inter,sans-serif;color:var(--mute);letter-spacing:.04em}
+#drin .sec{margin:0 0 10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}#drin .sec h3{margin-top:0}
+#drin .sec .jrow input{background:var(--bg)}.drline{display:flex;justify-content:space-between;align-items:center;gap:12px}.drline small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.drcur{display:inline-grid!important;grid-template-columns:auto auto;width:auto!important}.drcur button{min-width:76px}
+.drbtn{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.drhelp summary::after{content:'›';margin-left:auto;font-size:20px;color:var(--mute)}.drhelp[open] summary::after{transform:rotate(90deg)}.drhelp summary{list-style:none}.drhelp summary::-webkit-details-marker{display:none}.drp{margin:-2px 0 8px}.drhelp{margin-top:6px;padding:0 12px}.drhelp summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.drv{margin-top:18px;padding:0 12px}.setlink{margin-top:18px}.foot1{margin-top:22px}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -404,12 +424,11 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 <header class="hero" role="banner"><div class="hnight" aria-hidden="true"><div class="hdark"></div><div class="hdusk"></div><div id="hfx"></div></div><div class="in"><svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38a8 8 0 0 1 16 0" opacity=".85"/><path d="M28 40c0-10 1-18 4-26"/><path d="M32 14c-4-6-11-8-17-5 5 0 10 2 13 6"/><path d="M32 14c2-7 9-10 16-8-5 1-10 4-12 9"/><path d="M32 14c-7 0-12 4-14 10 4-4 9-6 13-6"/><path d="M32 14c7 1 12 5 13 11-4-3-8-5-12-5"/><path d="M4 40q5-4 10 0t10 0t10 0t10 0t10 0t6 0"/><path d="M10 45q5-3 10 0t10 0t10 0t10 0"/></g></svg><h1 class="wordmark"><span class="w1">Vidanta</span><span class="w2">Nuevo Vallarta</span></h1><p class="kicker"><span>Resort Guide</span></p><p class="sub">Every menu in one place. Prices in pesos unless you flip to dollars.</p><button id="stay" class="stay" aria-haspopup="dialog"></button><p id="wx" class="wx" aria-live="off"></p><p id="sun" class="sun" aria-live="off"></p></div></header>
 <div id="tsheet" class="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsh" hidden><div class="tsin"><h2 id="tsh">Which tower are you in?</h2><p class="meta">Menus will show how far each spot is, and you can sort by nearest. You can change it anytime from the top of the page.</p><div class="tlist" id="tlist"></div><button class="tskip" id="tskip">Skip for now</button></div></div>
 <div class="bar"><div class="in">
-<div class="pick"><div class="seg" id="seg" role="group" aria-label="Type"></div><div class="spotrow"><select id="spot" aria-label="Choose a spot"></select><div class="sortby" id="spotsort" role="group" aria-label="Sort spots" hidden><button data-lsort="az">A-Z</button><button data-lsort="near">Near</button></div></div></div>
+<div class="pick"><div class="seg" id="seg" role="group" aria-label="Type"></div><div class="spotrow"><button id="menubtn" class="menubtn" aria-label="Menu and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><select id="spot" aria-label="Choose a spot"></select><div class="sortby" id="spotsort" role="group" aria-label="Sort spots" hidden><button data-lsort="az">A-Z</button><button data-lsort="near">Near</button></div></div></div>
 <div class="row"><input type="search" id="q" placeholder="Search" aria-label="Search all menus">
 <button id="favbtn" class="favbtn" aria-pressed="false" aria-label="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><span id="favn"></span></button><button id="planbtn" class="favbtn" aria-pressed="false" aria-label="Trip calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4"/></svg><span id="plnn"></span></button><div class="cur" role="group" aria-label="Currency"><button id="mxn" aria-pressed="true">MXN</button><button id="usd" aria-pressed="false">USD</button></div></div>
 </div></div>
 <main id="main"></main>
-<p class="guidel"><button id="wgopen">Setup guide</button></p>
 <div id="wsheet" class="tsheet" role="dialog" aria-modal="true" aria-labelledby="wh" hidden><div class="tsin win" id="win"></div></div>
 <script>
 const DATA = /*DATA*/[];
@@ -687,7 +706,7 @@ function tabBar(){let b=$('#tabbar');const c=tabCount(),un=SH()?syUnseen():[],nb
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',ms||1600)}
 function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabTip(),tot=sub+tip;
  let h=`<div class="venue"><h2>My tab</h2><p class="meta">${SH()?'Your own running tab. Trip spending below is shared.':'Saved on this phone.'} Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
- if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p>`+logHTML()+syHTML();return}
+ if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p>`+logHTML()+syLink();return}
  const vs=[...new Set(TAB.items.map(t=>t.v))];
  h+=vs.map(v=>`<section class="sec"><h3>${esc(v)}</h3><div class="tabl">${TAB.items.map((t,ix)=>t.v!=v?'':`<div class="trow"><div class="tn">${esc(t.n)}${t.o?`<small>${esc(conv(t.o))}</small>`:''}<small>${one(t.p)} each (${other(t.p)})</small></div><div class="qty"><button data-tq="${ix}" data-d="-1" aria-label="One less ${esc(t.n)}">−</button><span>${t.q}</span><button data-tq="${ix}" data-d="1" aria-label="One more ${esc(t.n)}">+</button></div><div class="tp">${one(t.p*t.q)}<small>${other(t.p*t.q)}</small></div></div>`).join('')}</div></section>`).join('');
  h+=`<section class="sec totals"><div class="tl"><span>Subtotal (tax included)</span><span>${both(sub)}</span></div>
@@ -697,7 +716,7 @@ function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabT
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
  ${TAB.ppl>1?`<div class="tl big"><span>Each person</span><span>${both(tot/TAB.ppl)}</span></div>`:''}
  <p class="note">Dollar amounts use ${st.rate} pesos per dollar, ${fxNote()}</p>
- <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+logHTML()+syHTML();
+ <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+logHTML()+syLink();
  $('#main').innerHTML=h;check67([tot,Math.round(tot/st.rate),tot/TAB.ppl,Math.round(tot/TAB.ppl/st.rate),sub,Math.round(sub/st.rate),LOG.reduce((a,e)=>a+e.tot,0)])}
 
 // ===== Shared tab: Firebase Realtime Database over REST, joined with a trip code (no sign-in) =====
@@ -717,7 +736,7 @@ function syView(){const v=JSON.parse(JSON.stringify(SV||{}));OUT.forEach(op=>Obj
 function syClaim(){const it=SV&&SV.tab&&SV.tab.items;if(!it||!Object.keys(it).length)return;let n=0;
  Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const ex=TAB.items.find(t=>t.id==r.id&&(t.o||'')==(r.o||''));if(ex)ex.q++;else TAB.items.push({id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:1});n++});
  tabSave();syOp({'tab':null});if(n)toast(`Moved ${n} item${n==1?'':'s'} to your tab`)}
-let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();const ae=document.activeElement;planBadge();if((st.tabv||st.plan)&&!(ae&&ae.closest&&ae.closest('.share,#main')&&ae.tagName=='INPUT'))render()})}
+let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();drawerRender();const ae=document.activeElement;planBadge();if((st.tabv||st.plan)&&!(ae&&ae.closest&&ae.closest('.share,#main')&&ae.tagName=='INPUT'))render()})}
 function syOp(u){OUT.push({k:nk(),u});store.set('syncout',OUT);syView();syRefresh();syFlush()}
 async function syFlush(){if(!SH()||syBusy||!OUT.length)return;syBusy=true;
  try{while(OUT.length&&SH()){const op=OUT[0];const r=await fetch(`${DBURL}/trips/${SY.code}.json`,{method:'PATCH',body:JSON.stringify(op.u)});if(!r.ok)throw new Error(r.status);Object.entries(op.u).forEach(([p,x])=>setPath(SV,p,x));OUT.shift();store.set('syncout',OUT);store.set('syncsv',SV)}}
@@ -774,7 +793,7 @@ function wRender(){const el=$('#win');if(!el)return;let h='';const sa=syStandalo
  else if(W.s==3){if(SH())h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">You're already sharing</h2><p class="meta">This phone shares trip spending with trip code <b>${esc(SY.code)}</b>. Invite more people anytime from the bottom of your tab.</p><div class="wbtns"><button class="close" id="wfinish">Next</button></div>`;
   else h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Traveling with others?</h2><p class="meta">Share trip spending so everyone sees what's been spent. Each person keeps their own running tab, and when someone taps <b>Done, add to trip</b>, the meal shows up for everyone with their name on it.</p>${wName()?'':`<label class="jlbl first" for="wname">Your name (needed to share)</label><div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Mike"></div>`}<div class="wopt"><button id="wstart">Start a shared trip<small>You get a short code to send to the others.</small></button><button id="wjoinmode">I have a trip code<small>Someone already started one and sent you a code.</small></button><button id="wsolo">Just me for now<small>You can start sharing later from your tab.</small></button></div>${err}`}
  else if(W.s==31)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Enter your trip code</h2><p class="meta">It looks like kq7-2xf. Dashes and capitals don't matter.</p>${wName()?'':`<div class="jrow"><input id="wname" autocomplete="given-name" autocapitalize="words" maxlength="20" placeholder="Your name" aria-label="Your name"></div>`}<div class="jrow"><input id="wcode" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20" aria-label="Trip code"><button id="wjoin"${W.busy?' disabled':''}>${W.busy?'Checking…':'Join'}</button></div>${err}<button class="tskip" id="wback">Back</button>`;
- else if(W.s==32)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Your trip code</h2><p class="wcode">${esc(SY.code)}</p><p class="meta">Send this to everyone on the trip. In their Vidanta guide they enter it in the setup guide, or at the bottom of their tab under <b>Have a trip code?</b></p><div class="wbtns"><button class="close" id="winvite">Send invite</button></div><button class="tskip" id="wfinish">Next</button>`;
+ else if(W.s==32)h=`<p class="wstep">Step 3 of 3</p><h2 id="wh">Your trip code</h2><p class="wcode">${esc(SY.code)}</p><p class="meta">Send this to everyone on the trip. In their Vidanta guide they enter it in the setup guide, or at the bottom of their tab under <b>Have a trip code?</b> in the <b>☰</b> menu</p><div class="wbtns"><button class="close" id="winvite">Send invite</button></div><button class="tskip" id="wfinish">Next</button>`;
  else h=`<h2 id="wh">You're all set</h2><ul class="meta"><li>Tap <b>+</b> next to any dish or drink to add it to your tab.</li><li>Your total shows in the bar at the bottom. Tap it to see your tab, then <b>Done, add to trip</b> when you've paid.</li><li><b>Now</b> shows what's open right now, and the map shows where everything is.</li><li>Tap <b>📅</b> to plan meals day by day, and share a schedule with your group.</li></ul>${sa?'':`<h3>Add it to your home screen</h3><p class="meta">It opens full screen and works offline.<br>${homeSteps()}${SH()?' Shared trips work best from the home-screen app.':''}</p>`}<div class="wbtns"><button class="close" id="wdone">Start exploring</button></div>`;
  el.innerHTML=h;el.scrollTop=0;requestAnimationFrame(()=>{const f=el.querySelector('input:not([value]),input[value=""]')||$('#wh');f&&f.focus&&f.focus({preventScroll:true})})}
 function wTakeName(){const n=$('#wname');if(n){const v=n.value.trim().slice(0,20);if(v)store.set('myname',v)}return wName()}
@@ -863,7 +882,7 @@ function planItems(){const a=[];const pp=SH()?(overlay(SV,OUT).plan||{}):(store.
  if(GH()){const gp=overlay(GSV,GOUT).plan||{};Object.entries(gp).forEach(([k,x])=>{if(x&&x.v)a.push(Object.assign({},x,{k,sc:'g'}))})}return a}
 function planOp(sc,u){if(sc=='g'){if(GH())grOp(u);return}if(SH()){syOp(u);return}
  const o={plan:store.get('planl',{})||{}};Object.entries(u).forEach(([p,x])=>setPath(o,p,x));store.set('planl',o.plan);planRefresh()}
-let plRaf=0;function planRefresh(){planBadge();if(plRaf)return;plRaf=requestAnimationFrame(()=>{plRaf=0;planBadge();const ae=document.activeElement;if(st.plan&&!(ae&&ae.tagName=='INPUT'&&ae.closest('#main')))render()})}
+let plRaf=0;function planRefresh(){planBadge();if(plRaf)return;plRaf=requestAnimationFrame(()=>{plRaf=0;planBadge();drawerRender();const ae=document.activeElement;if(st.plan&&!(ae&&ae.tagName=='INPUT'&&ae.closest('#main')))render()})}
 
 // --- new items from others: pop-up and badge on the calendar button ---
 let PSEEN=new Set(store.get('pseen',[])||[]);const PTOLD=new Set(),PHL=new Set();
@@ -919,14 +938,14 @@ function renderPlan(){const K=KIDX(),days=tripDays();if(st.pday==null)st.pday=de
  else{const[y,m,dd]=d.split('-').map(Number);let ss='';try{const[,S]=sunRS(y,m,dd);ss=fm(minBB(S))}catch(e){}
   if(!items.length)h+=`<p class="empty">Nothing planned for ${esc(dayLbl(d))} yet. Tap the <b>calendar +</b> on any restaurant or dish to add it.</p>`;
   SLOTS.forEach(([c,l])=>{const its=items.filter(x=>(x.slot||'o')==c);if(!its.length)return;h+=`<section class="sec"><h3>${l}${c=='d'&&ss?` <small class="psun">sunset ${ss}</small>`:''}</h3><div class="plist">${its.map(card).join('')}</div></section>`})}
- h+=grHTML();
+ h+=grLink();
  $('#main').innerHTML=h;0}
 function grHTML(){if(!DBURL)return'';const nm=myName();
  if(!GH())return`<section class="sec share"><h3>Group schedule</h3><p class="meta">Traveling with a bigger group? Share a schedule with everyone: group dinners, tee times, the show. Each couple or family still keeps their own trip spending. When you add something, choose <b>Whole group</b> or <b>${SH()?'Just us':'Just me'}</b>.</p>${nm?'':`<label class="jlbl first" for="gname">Your name</label><div class="jrow"><input id="gname" maxlength="20" placeholder="Mike" autocapitalize="words"></div>`}<div class="tabact" style="margin-top:12px"><button class="close" id="grstart">Start a group</button></div><label class="jlbl" for="grcode">Have a group code?</label><div class="jrow"><input id="grcode" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="kq7-2xf" maxlength="20"><button id="grjoin"${grChecking?' disabled':''}>${grChecking?'Checking…':'Join'}</button></div>${grErr?`<p class="jerr" role="alert">${esc(grErr)}</p>`:''}</section>`;
  const n=GOUT.length,stx=n?(grLive?`Saving ${n} change${n==1?'':'s'}…`:`Offline. ${n} change${n==1?'':'s'} will sync when you're back online.`):grLive?'Group schedule is up to date':'Group schedule. Offline, showing the last saved version.';
  return`<section class="sec share"><h3>Group schedule</h3><div class="sys"><span class="sdot ${n?'wait':grLive?'ok':'off'}" aria-hidden="true"></span><span>${stx}</span></div><div class="tabact"><button class="close" id="grinv">Invite to the group</button><button class="clr" id="grstop">${grLeave?'Tap again to leave':'Leave group'}</button></div><p class="note">Group code <b>${esc(GR.code)}</b>. Everyone with it sees and can change the group schedule. Trip spending stays separate.</p></section>`}
 function shareText(title,text){try{if(navigator.share){navigator.share({title,text}).catch(()=>{});return}}catch(e){}navigator.clipboard.writeText(text).then(()=>toast('Invite copied. Paste it in a text.'),()=>toast(text,6000))}
-function grInvite(){shareText('Vidanta group schedule',`Join our group schedule in the Vidanta guide. Get the guide at ${baseURL()} and add it to your home screen. Then open it from your home screen, tap the 📅 calendar, and enter group code ${GR.code}.`)}
+function grInvite(){shareText('Vidanta group schedule',`Join our group schedule in the Vidanta guide. Get the guide at ${baseURL()} and add it to your home screen. Then open it from your home screen, open the ☰ menu, and enter group code ${GR.code}.`)}
 async function grJoinCode(){const inp=$('#grcode'),g=$('#gname');if(g&&g.value.trim())store.set('myname',g.value.trim().slice(0,20));if(!myName()){grErr='Add your name first, so the group knows who added what.';render();return}
  const code=syNorm(inp&&inp.value);if(!code){grErr='Group codes look like kq7-2xf.';render();return}grChecking=true;grErr='';render();const e=await grJoin(code);grChecking=false;grErr=e;if(!e)toast('Joined the group schedule');render()}
 function planClick(b){
@@ -1025,6 +1044,49 @@ function notify(o){let n=$('#ntf');if(!n){n=document.createElement('div');n.id='
 function ntHide(){const n=$('#ntf');if(n){n.classList.remove('on');setTimeout(()=>{if(!n.classList.contains('on'))n.hidden=true},350)}}
 document.addEventListener('click',e=>{const b=e.target.closest('#ntf button');if(!b)return;if(b.id=='ntx'){ntHide();return}if(b.id=='ntgo'){const a=$('#ntf')._act;ntHide();a&&a()}});
 
+// ===== Menu (☰): quick links and every setting in one place =====
+let drOpen=false,drNameT=null;
+const DR_IC={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 3.5v4M15.5 3.5v4"/></svg>',
+ tab:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12h6M9 15.5h3"/></svg>',
+ fav:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></svg>',
+ now:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+ map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l-5 2v13l5-2 6 2 5-2v-13l-5 2-6-2zM9 4.5v13M15 6.5v13"/></svg>'};
+function syLink(){if(!DBURL)return'';return`<p class="note setlink">${SH()?`Trip spending is shared (code <b>${esc(SY.code)}</b>).`:'Want your partner to see trip spending?'} <button class="golink" data-dopen="#drsy">Sharing settings ›</button></p>`}
+function grLink(){if(!DBURL)return'';return`<p class="note setlink">${GH()?`Group schedule: code <b>${esc(GR.code)}</b>.`:'Not in a group schedule.'} <button class="golink" data-dopen="#drgr">Group settings ›</button></p>`}
+function drawerHTML(){const nm=drNameT!=null?drNameT:myName(),tw=(TOWERS.find(t=>t[0]==st.tower)||[])[1];
+ const ql=[['cal','Trip calendar',planUnseen().length],['tab','My tab and trip spending',SH()?syUnseen().length:0],['fav','Favorites',0],['now',"What's open now",0],['map','Resort map',0]];
+ return`<div class="drh"><h2 id="drh">Vidanta Resort Guide</h2><button class="x" id="drx" aria-label="Close menu">×</button></div>
+ <nav class="drq" aria-label="Quick access">${ql.map(([k,l,n])=>`<button data-dgo="${k}">${DR_IC[k]}<span>${l}</span>${n?`<i>${n}</i>`:''}</button>`).join('')}</nav>
+ <h3 class="drs">Settings</h3>
+ <section class="sec drset"><label class="jlbl first" for="drname">Your name</label><p class="note" style="margin:2px 0 0">Shown on meals and calendar items you add.</p><div class="jrow"><input id="drname" maxlength="20" autocapitalize="words" autocomplete="given-name" placeholder="Mike" value="${esc(nm)}"><button id="drnamesave">Save</button></div></section>
+ <section class="sec drset"><div class="drline"><span><b>Staying at</b><small>${tw?esc(tw):'Not set'}</small></span><button class="drbtn" id="drtower">${tw?'Change':'Choose'}</button></div></section>
+ <section class="sec drset"><b>Currency</b><p class="note" style="margin:2px 0 8px">Which price shows first everywhere.</p><div class="cur drcur"><button data-dcur="mxn" aria-pressed="${!st.usd}">MXN</button><button data-dcur="usd" aria-pressed="${!!st.usd}">USD</button></div>
+  <label class="jlbl first" for="rate" style="margin-top:14px">Pesos per dollar</label><div class="jrow"><input id="rate" type="number" inputmode="decimal" step="0.01" min="1" value="${st.rate}"></div><p class="note fxn">That's ${fxNote()}${fxMine()?'':` Type your own to override it.${FX&&FX.src?' Rates: '+FX.src+'.':''}`}</p></section>
+ ${DBURL?`<h3 class="drs" id="drsy">Trip spending</h3><p class="note drp">Share what you've spent with your partner or family. Each phone keeps its own running tab.</p>${syHTML()}<h3 class="drs" id="drgr">Group</h3>${grHTML()}`:''}
+ <h3 class="drs">Help</h3><nav class="drq"><button id="drsetup">${DR_IC.now.replace('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>','<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 16.5v.5"/>')}<span>Setup guide</span></button><button id="drupd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg><span>Check for updates</span></button></nav>
+ <details class="drhelp"><summary>Add the guide to your home screen</summary><p class="meta">${homeSteps()}</p><p class="meta">It opens full screen and works offline.</p></details>
+ <p class="note drv">Version ${esc(BUILD.startsWith('__')?'dev':BUILD.slice(0,7))}</p>`}
+function drawerRender(){const el=$('#drin');if(!el||!drOpen)return;const ae=document.activeElement;if(ae&&ae.tagName=='INPUT'&&ae.closest('#drawer'))return;const sc=el.scrollTop;el.innerHTML=drawerHTML();el.scrollTop=sc}
+function drawerOpen(focusSel){let d=$('#drawer');if(!d){d=document.createElement('div');d.id='drawer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','drh');d.innerHTML='<div class="drbg" id="drbg"></div><div class="drp2" id="drin"></div>';document.body.appendChild(d)}
+ drOpen=true;drNameT=null;d.hidden=false;drawerRender();requestAnimationFrame(()=>{d.classList.add('on');const f=(focusSel&&$(focusSel))||$('#drx');f&&f.focus({preventScroll:true});if(focusSel&&$(focusSel))$(focusSel).scrollIntoView({block:'center'})});document.documentElement.classList.add('drlock')}
+function drawerClose(){const d=$('#drawer');if(!d)return;drOpen=false;d.classList.remove('on');document.documentElement.classList.remove('drlock');setTimeout(()=>{if(!drOpen)d.hidden=true},260);const m=$('#menubtn');m&&m.focus({preventScroll:true})}
+function drGo(k){drawerClose();st.q='';$('#q').value='';st.now=st.map=st.favs=st.tabv=st.plan=false;
+ if(k=='cal'){st.plan=true;st.pday=null}else if(k=='tab')st.tabv=true;else if(k=='fav')st.favs=true;else if(k=='now')st.now=true;else if(k=='map')st.map=true;render();scrollTo({top:$('.bar').offsetTop})}
+document.addEventListener('click',e=>{const b=e.target.closest('button,#drbg');if(!b)return;
+ if(b.id=='menubtn'){drOpen?drawerClose():drawerOpen();return}
+ if(b.dataset.dopen){drawerOpen(b.dataset.dopen);return}
+ if(!b.closest('#drawer'))return;
+ if(b.id=='drbg'||b.id=='drx'){drawerClose();return}
+ if(b.dataset.dgo){drGo(b.dataset.dgo);return}
+ if(b.id=='drnamesave'){const v=($('#drname').value||'').trim().slice(0,20);store.set('myname',v);if(SY){SY.name=v;store.set('sync',SY)}drNameT=null;toast(v?'Name saved':'Name cleared');drawerRender();return}
+ if(b.id=='drtower'){drawerClose();openTowers(false);return}
+ if(b.dataset.dcur){st.usd=b.dataset.dcur=='usd';save();render();return}
+ if(b.id=='drsetup'){drawerClose();wOpen();return}
+ if(b.id=='drupd'){b.querySelector('span').textContent='Checking…';updLast=0;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==BUILD)updGo();else{toast("You're on the newest version");drawerRender()}}).catch(()=>{toast("Couldn't check. Are you online?");drawerRender()});return}});
+document.addEventListener('input',e=>{if(e.target.id=='drname')drNameT=e.target.value});
+document.addEventListener('keydown',e=>{if(!drOpen)return;if(e.key=='Escape'){drawerClose();return}if(e.key=='Enter'&&e.target.id=='drname'){e.preventDefault();$('#drnamesave').click()}
+ if(e.key=='Tab'){const f=[...$('#drawer').querySelectorAll('button,input,summary,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
+
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf','show'].includes(cat(x.r)));
  if(!pool.length)return null;const w=pool.map(x=>(FAV.s.includes(x.r.key)?3:1)*(x.d==null?1:x.d<150?3:x.d<350?2.2:x.d<650?1.3:.6));
@@ -1052,7 +1114,7 @@ function baseURL(){const r=document.referrer||'';if(/claude\.ai\/(public\/)?arti
 async function share(title,text,hash){const url=baseURL()+'#'+hash;try{if(navigator.share){await navigator.share({title,text,url});return}}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const[k,v]=[h.slice(0,2),h.slice(2)];
- if(k=='j='&&/^[a-z0-9-]{7,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;st.tabv=true;st.now=st.map=st.favs=false;history.replaceState(null,'',location.pathname+location.search);render();return}
+ if(k=='j='&&/^[a-z0-9-]{7,20}$/.test(v)){if(SY&&SY.code==v)toast('Already sharing this tab');else syJoin=v;history.replaceState(null,'',location.pathname+location.search);render();setTimeout(()=>drawerOpen('#drsy'),300);return}
  if(k=='s='){const ix=DATA.findIndex(r=>r.key==v);if(ix>=0){st.v=ix;st.m=0;st.now=st.map=st.favs=st.tabv=st.plan=false;render()}}
  if(k=='d='){const x=FL.find(f=>f.id==v);if(x){st.v=x.k;st.m=DATA[x.k].menus.indexOf(x.m);st.now=st.map=st.favs=st.tabv=st.plan=false;render();requestAnimationFrame(()=>{const el=document.querySelector(`[data-fi="${FW.get(x.i)}"]`);if(el){const it=el.closest('.it');it.classList.add('flash');it.scrollIntoView({block:'center'})}})}}}
 function mkind(n){n=n.toLowerCase();return /spirit/.test(n)?'spirits':/kid/.test(n)?'kids':/sushi/.test(n)?'sushi':/dessert|crêpe|crepe|waffle|sweet|shake/.test(n)?'dessert':/coffee|santo gusto/.test(n)?'coffee':/taco/.test(n)?'tacos':/breakfast/.test(n)?'breakfast':/drink|cocktail|mixology|happy|beer|michelada|cantarito|coco|smoothie|wine/.test(n)?'drinks':/dinner|tasting/.test(n)?'dinner':'lunch'}
@@ -1132,6 +1194,7 @@ function openTowers(first){$('#tsh').textContent=first?'Which tower are you in?'
 function closeTowers(){$('#tsheet').hidden=true}
 function setTower(c){st.tower=c;store.set('tower',c);closeTowers();render()}
 function render(){
+  if(drOpen)queueMicrotask(drawerRender);
   if(!st.tabv)HL.clear();
   chips();fitSeg();$('#mxn').setAttribute('aria-pressed',!st.usd);$('#usd').setAttribute('aria-pressed',st.usd);
   const q=st.q.trim().toLowerCase();
@@ -1153,7 +1216,7 @@ function render(){
   ${r.menus.length>1?`<div class="tabs" role="tablist">${r.menus.map((x,k)=>`<button data-m="${k}" aria-pressed="${k==st.m}">${esc(x.meal)}</button>`).join('')}</div>`:''}
   ${m.hours?`<p class="hh"><b>${esc(m.meal)}:</b> ${esc(m.hours)}${m.deal?' · '+esc(m.deal):''}</p>`:''}
   <p class="legend"><span><b class="lg add">+</b> adds to your tab</span><span><b class="lg">★</b> saves a favorite</span></p><div class="menubg mb-${cat(r)=='spa'?'spa':mkind(m.meal)}">${m.sections.map(s=>`<section class="sec"><h3>${esc(s.name)}</h3>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="items">${s.items.map(i=>item(i)).join('')}</div></section>`).join('')}</div>
-  <div class="foot"><span>Dollar prices use</span><input id="rate" type="number" step="0.01" min="1" value="${st.rate}" aria-label="Pesos per dollar"><span>pesos per dollar.</span></div><p class="note fxn">That's ${fxNote()}${fxMine()?'':` Type your own to override it.${FX&&FX.src?' Rates: '+FX.src+'.':''}`}</p>`;
+  <p class="note fxn foot1">Dollar prices use ${st.rate} pesos per dollar (${fxMine()?'your own rate':'market rate'}). <button class="golink" data-dopen="#rate">Change</button></p>`;
 }
 const TEEC={Black:'#111',Blue:'#2563eb',White:'#fff',Gold:'#e0a400',Red:'#dc2626'};
 function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.findIndex(x=>x.key=='par-tee-zone'),course=r.key!='par-tee-zone';
