@@ -141,6 +141,13 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .gtag{display:inline-block;font:700 11px Inter,sans-serif;padding:1px 7px;border-radius:999px;background:#6d4bd8;color:#fff;margin-right:4px;vertical-align:1px}.psun{font:500 13px Inter,sans-serif;color:var(--mute)}
 .pact{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pact button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}.pact button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.pact .pdl{color:#c0392b}
 #pkin h3{margin-top:14px}
+.hello .hkick{margin:0;font:600 13px Inter,sans-serif;color:var(--mute)}.hello h2{margin:4px 0 0}
+.hello .hsub{margin:6px 0 0;color:var(--mute)}.hello h3{margin:18px 0 6px}
+.hnext{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--sea);color:#fff;display:grid;gap:3px}.hnext small{font:600 12px Inter,sans-serif;opacity:.85;text-transform:none}
+.hnext .pv{color:#fff;font-size:19px;text-decoration-color:rgba(255,255,255,.4)}.hnext span{font-size:14px;opacity:.95}.hnext .pnote{font-style:italic}.hnext .hwarn{margin-top:4px;font-weight:600;color:#ffd36a}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:2px}.hlist li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}.hlist li.past{opacity:.5}
+.hw{flex:none;min-width:74px;font:600 14px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}.hv{flex:1;min-width:0}.hv small{color:var(--mute)}
+.rtag{display:inline-block;font:700 11px Inter,sans-serif;padding:1px 7px;border-radius:999px;background:#22a06b;color:#fff;vertical-align:1px}
 .jlbl.first{border-top:0;padding-top:0;margin-top:4px}.jerr{color:#c0392b;font-weight:600;margin:8px 0 0}
 .jtip{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line)}
 .jtip b{font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -945,6 +952,44 @@ function heroSky(){const h=$('.hero');if(!h)return;const m=heroSkyMode();if(m===
  if(m!=='day'&&!$('#hfx').innerHTML)$('#hfx').innerHTML=nightSVG();h.classList.toggle('dusk',m=='dusk');h.classList.toggle('night',m=='night');heroFit()}
 try{const hn=new ResizeObserver(heroFit);hn.observe(document.querySelector('.hero'))}catch(e){}
 
+// ===== Hello card: a greeting plus today's agenda when the guide is opened =====
+// Test any moment with ?hello=2026-12-08T17:30 (resort time). Shows at most every 3 hours, or when the day changes.
+function helloNow(){const q=(location.search.match(/[?&]hello=(\d{4}-\d\d-\d\d)(?:T(\d\d):(\d\d))?/)||[]);if(q[1])return{d:q[1],t:q[2]?(+q[2])*60+(+q[3]):now().t,test:true};return{d:resortDate(),t:now().t,test:false}}
+function helloSlotMin(x){return x.time?tmin(x.time):(SLOTS.find(s=>s[0]==x.slot)||[])[2]??null}
+function helloItems(d){return planItems().filter(x=>x.day==d).sort((a,b)=>(helloSlotMin(a)??1500)-(helloSlotMin(b)??1500))}
+function helloLine(x,K,t){const r=DATA[K[x.v]];if(!r)return'';const m=helloSlotMin(x),when=x.time?fm(m):(SLOTS.find(s=>s[0]==x.slot)||['','Anytime'])[1];
+ return`<li${t!=null&&m!=null&&m+60<t?' class="past"':''}><span class="hw">${esc(when)}</span><span class="hv"><button class="pv" data-hv="${K[x.v]}">${esc(r.name)}</button>${x.n?` <small>${esc(x.n)}</small>`:''}${x.sc=='g'?' <span class="gtag">Group</span>':''}${x.res?' <span class="rtag">Reserved</span>':''}</span></li>`}
+function helloHTML(){const{d,t,test}=helloNow(),K=KIDX(),days=tripDays(),nm=myName(),hr=Math.floor(t/60);
+ const greet=hr>=5&&hr<12?'Good morning':hr>=12&&hr<17?'Good afternoon':'Good evening';
+ if(d>TRIP[1])return'';
+ let h=`<p class="hkick">${esc(dayLbl(d))}${test?' · test time '+fm(t):''}</p><h2 id="hh">${greet}${nm?', '+esc(nm):''}</h2>`;
+ if(d<TRIP[0]){const n=Math.round((Date.parse(TRIP[0])-Date.parse(d))/864e5);const first=helloItems(TRIP[0]);
+  h+=`<p class="hsub"><b>${n} day${n==1?'':'s'}</b> until Vidanta.</p>`;
+  h+=first.length?`<h3>First day: ${esc(dayLbl(TRIP[0]))}</h3><ul class="hlist">${first.map(x=>helloLine(x,K,null)).join('')}</ul>`:`<p class="meta">Nothing planned yet. Tap <b>📅</b> or the <b>calendar +</b> on any restaurant to start your plan.</p>`;
+  return h+`<div class="wbtns"><button class="close" id="hplan" data-hday="${TRIP[0]}">Open the plan</button></div><button class="tskip" id="hclose">Close</button>`}
+ const di=days.indexOf(d)+1,its=helloItems(d);
+ let wx='';try{const w=wxGet();if(w&&w.d){const dy=w.d.daily,i=dy.time.indexOf(d);if(i>=0)wx=`${esc(wxKind(wxDayCode(w.d,i))[1])}, high ${Math.round(dy.temperature_2m_max[i])}°`}}catch(e){}
+ let ss='';try{const[y,m,dd]=d.split('-').map(Number),[,S]=sunRS(y,m,dd);ss='sunset '+fm(minBB(S))}catch(e){}
+ h+=`<p class="hsub">Day ${di} of ${days.length}${wx?' · '+wx:''}${ss?' · '+ss:''}</p>`;
+ const next=its.find(x=>{const m=helloSlotMin(x);return m!=null&&m>=t-30});
+ if(next){const r=DATA[K[next.v]],m=helloSlotMin(next),dt=m-t;
+  h+=`<div class="hnext"><small>Coming up${next.time?(dt>0?' in '+dur(dt):', now'):''}</small><button class="pv" data-hv="${K[next.v]}">${esc(r?r.name:'')}</button><span>${next.time?fm(m):(SLOTS.find(s=>s[0]==next.slot)||['',''])[1]}${next.n?' · '+esc(next.n):''}${r&&r.dress?' · '+esc(r.dress):''}</span>${next.note?`<span class="pnote">“${esc(next.note)}”</span>`:''}${r&&r.reserve&&!next.res?`<span class="hwarn">${esc(r.reserve)}, not marked reserved yet</span>`:''}</div>`}
+ if(its.length)h+=`<h3>Today</h3><ul class="hlist">${its.map(x=>helloLine(x,K,t)).join('')}</ul>`;
+ else h+=`<p class="meta">Nothing planned for today. Tap <b>Open the plan</b> to add something, or check <b>Now</b> for what's open.</p>`;
+ const tm=days[di];if(tm&&(!next||t>=1260)){const ti=helloItems(tm);if(ti.length)h+=`<h3>Tomorrow, ${esc(dayShort(tm))}</h3><ul class="hlist">${ti.map(x=>helloLine(x,K,null)).join('')}</ul>`}
+ return h+`<div class="wbtns"><button class="close" id="hplan" data-hday="${d}">Open the plan</button></div><button class="tskip" id="hclose">Close</button>`}
+function helloShow(force){const{d,test}=helloNow();if(!force&&!test){if(!store.get('welcomed',false)||HASH0)return;const L=store.get('hello',{});if(L.d==d&&Date.now()-L.t<3*3600e3)return}
+ if($('#wsheet')&&!$('#wsheet').hidden)return;if($('#psheet')&&!$('#psheet').hidden)return;const html=helloHTML();if(!html)return;
+ let s=$('#hsheet');if(!s){s=document.createElement('div');s.id='hsheet';s.className='tsheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','hh');s.innerHTML='<div class="tsin win hello" id="hin"></div>';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target.id=='hsheet')helloClose()})}
+ $('#hin').innerHTML=html;s.hidden=false;store.set('hello',{d,t:Date.now()});requestAnimationFrame(()=>{const f=$('#hh');f&&f.focus&&f.focus({preventScroll:true})})}
+function helloClose(){const s=$('#hsheet');if(s)s.hidden=true}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#hsheet'))return;
+ if(b.id=='hclose'){helloClose();return}
+ if(b.id=='hplan'){helloClose();st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=b.dataset.hday;render();scrollTo({top:$('.bar').offsetTop});return}
+ if(b.dataset.hv!=null){helloClose();st.v=+b.dataset.hv;st.m=0;st.plan=st.now=st.map=st.favs=st.tabv=false;render();scrollTo({top:$('.bar').offsetTop});return}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#hsheet')&&!$('#hsheet').hidden)helloClose()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>helloShow(false),600)});
+
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf','show'].includes(cat(x.r)));
  if(!pool.length)return null;const w=pool.map(x=>(FAV.s.includes(x.r.key)?3:1)*(x.d==null?1:x.d<150?3:x.d<350?2.2:x.d<650?1.3:.6));
@@ -1150,7 +1195,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
 document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.plan=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
 document.addEventListener('input',e=>{if(e.target.id=='syname'){syNameT=e.target.value;syErr=''}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
-if(SH())syStart();if(GH())grStart();render();planBadge();sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
+if(SH())syStart();if(GH())grStart();render();planBadge();setTimeout(()=>helloShow(false),900);sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}if(e.key=='Enter'&&e.target.id=='syname'&&SH()){e.preventDefault();$('#synamesave')&&$('#synamesave').click()}});
 if(!store.get('welcomed',false)&&!store.get('towerAsked',false)&&!location.hash&&!HASH0)setTimeout(wOpen,500);
