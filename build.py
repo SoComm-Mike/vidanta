@@ -39,6 +39,6 @@ for r in data:
     if PB and "Happy Hour menus served here" in r.get("info","") and not r.get("hh"): r["hh"]=PB[0]["hh"]
 t=open(os.path.join(d,"template.html")).read()
 js=json.dumps(data,ensure_ascii=False).replace("</","<\\/")
-md=json.dumps(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"mapsrc","mapdata.json"))),ensure_ascii=False)
+md=json.dumps(json.load(open(os.environ.get("MAPDATA") or os.path.join(os.path.dirname(os.path.abspath(__file__)),"mapsrc","mapdata.json"))),ensure_ascii=False)
 open(os.path.join(d,"index.html"),"w").write(t.replace("/*DATA*/[]",js).replace("/*MAP*/{}",md).replace("/*MENUBG*/",__import__("menubg").css()))
 print(len(data),"venues",sum(len(s["items"]) for r in data for m in r["menus"] for s in m["sections"]),"items")
