@@ -728,7 +728,7 @@ const TAB=store.get('tab',{items:[],tip:15,ppl:1});if(!TAB.tipv2){TAB.tipOn=true
 function isSpaV(v){return DATA.some(r=>r.name==v&&cat(r)=='spa')}
 function spaSub(){return TAB.items.reduce((a,t)=>a+(isSpaV(t.v)?t.p*t.q:0),0)}
 function tabTip(){return TAB.tipOn?Math.round(spaSub()*.15):0}
-function tabXtip(){const x=TAB.xt;if(!x||!TAB.items.length)return 0;return x.k=='p'?Math.round(tabSub()*x.v/100):Math.round(x.v)}
+function tabXtip(){const x=TAB.xt;if(!x||!TAB.items.length)return 0;return x.k=='p'?Math.round(tabSub()*x.v/100):x.v}
 function tabTot(){return tabSub()+tabTip()+tabXtip()}
 // Amount sheet: change a price, add a charge (golf, shows, anything), or a tip in your own amount
 let AS=null;
@@ -748,7 +748,7 @@ function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
  el.innerHTML=h;if(first)requestAnimationFrame(()=>{const f=m=='charge'&&!AS.n?$('#asn'):$('#asa');f&&f.focus({preventScroll:true})})}
 function asTake(){const n=$('#asn');if(n)AS.n=n.value;const a=$('#asa');if(a)AS.amt=a.value}
 function asSave(){asTake();const v=parseFloat(String(AS.amt).replace(/,/g,'').replace(/[^0-9.]/g,''));if(!(v>0)){AS.err='Enter an amount.';asRender();return}
- const mxn=Math.round(st.usd?v*st.rate:v);
+ const mxn=st.usd?Math.round(v*st.rate*1e4)/1e4:Math.round(v);
  if(AS.mode=='price'){const t=TAB.items[AS.ix];if(t){if(t.op==null)t.op=t.p;t.p=mxn;if(t.p==t.op){delete t.ep;delete t.op}else t.ep=1}toast('Price updated')}
  else if(AS.mode=='tip'){TAB.xt={k:'a',v:mxn};toast('Tip added')}
  else{const nm=AS.n.trim().slice(0,40)||'Charge';stA('charge');TAB.items.push({id:'c'+nk(),o:'',p:mxn,n:nm,v:AS.v||'Other charges',q:AS.q,c:1});toast('Added to your tab')}
@@ -849,7 +849,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='62e72262b9b6';let updShown=false,updLast=0;
+const BUILD='e5532806b4fc';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
