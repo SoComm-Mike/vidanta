@@ -458,6 +458,7 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .credit .crh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.credit .crh .tep{font-weight:600}
 .crbar{height:10px;border-radius:5px;background:var(--sand);overflow:hidden;margin:6px 0 10px}.crbar span{display:block;height:100%;border-radius:5px;background:light-dark(var(--sea),#7fd3cf)}.crbar.over span{background:#c0392b}
 .crwarn{color:light-dark(#b23a1e,#ff9d7a)}
+#asheet{z-index:100}
 </style>
 </head>
 <body>
@@ -742,8 +743,8 @@ function asShow(mxn){return AS&&AS.cur=='USD'?String(Math.round(mxn/st.rate*100)
 function asNum(x){return parseFloat(String(x).replace(/,/g,'').replace(/[^0-9.]/g,''))}
 function asConv(){const v=asNum(AS&&AS.amt);if(!(v>0))return'';return AS.cur=='USD'?`≈ ${fmt(v*st.rate)} MXN`:`≈ ${usd(v)} USD`}
 function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
- let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':m=='credit'?'Prepaid resort credit':'Add to your tab'}</h2>`;
- if(m=='credit')h+=`<p class="meta">The full credit on your account, bonus included. Everything in trip spending comes off it except additional tips.${SH()?' Shared with your trip.':''}</p>`;
+ let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':m=='credit'?'Are you starting with a credit?':'Add to your tab'}</h2>`;
+ if(m=='credit')h+=`<p class="meta">Some stays come with resort credit, like a prepaid package or a promotion. Enter the full amount, including any bonus. Everything in trip spending comes off it, except additional tips.${SH()?' Shared with your trip.':''}</p>`;
  if(m=='price')h+=`<p class="meta">${esc(AS.n)}${AS.orig!=null?`. The menu price is ${one(AS.orig)}`:''}.</p>`;
  if(m=='tip')h+=`<p class="meta">For a tip you write on the check. Restaurants and bars already include one, so this is on top.</p>`;
  if(m=='charge'&&AS.v)h+=`<p class="meta">${esc(AS.v)}</p>`;
@@ -863,7 +864,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='f6381f314c8c';let updShown=false,updLast=0;
+const BUILD='729df8b3300e';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1163,6 +1164,7 @@ function drawerHTML(){const nm=drNameT!=null?drNameT:myName(),tw=(TOWERS.find(t=
  <h3 class="drs">Settings</h3>
  <section class="sec drset"><label class="jlbl first" for="drname">Your name</label><p class="note" style="margin:2px 0 0">Shown on meals and calendar items you add.</p><div class="jrow"><input id="drname" maxlength="20" autocapitalize="words" autocomplete="given-name" placeholder="Mike" value="${esc(nm)}"><button id="drnamesave">Save</button></div></section>
  <section class="sec drset"><div class="drline"><span><b>Staying at</b><small>${tw?esc(tw):'Not set'}</small></span><button class="drbtn" id="drtower">${tw?'Change':'Choose'}</button></div></section>
+ <section class="sec drset"><div class="drline"><span><b>Resort credit</b><small>${(()=>{const c=crGet();return c?(c.c=='USD'?usd(crTotal(c)):fmt(c.a))+' '+c.c+', tracked in My tab':'Are you starting with a credit?'})()}</small></span><button class="drbtn" id="crset">${crGet()?'Change':'Add'}</button></div></section>
  <section class="sec drset"><b>Currency</b><p class="note" style="margin:2px 0 8px">Which price shows first everywhere.</p><div class="cur drcur"><button data-dcur="mxn" aria-pressed="${!st.usd}">MXN</button><button data-dcur="usd" aria-pressed="${!!st.usd}">USD</button></div>
   <label class="jlbl first" for="rate" style="margin-top:14px">Pesos per dollar</label><div class="jrow"><input id="rate" type="number" inputmode="decimal" step="0.01" min="1" value="${st.rate}"></div><p class="note fxn">That's ${fxNote()}${fxMine()?'':` Type your own to override it.${FX&&FX.src?' Rates: '+FX.src+'.':''}`}</p></section>
  ${DBURL?`<h3 class="drs" id="drsy">Trip spending</h3><p class="note drp">Share what you've spent with your partner or family. Each phone keeps its own running tab.</p>${syHTML()}<h3 class="drs" id="drgr">Group</h3>${grHTML()}`:''}
@@ -1222,11 +1224,11 @@ function closeTab(){if(TAB.items.length)stA('close');const sub=tabSub(),tip=tabT
 function lbg(v){const r=DATA.find(x=>x.name==v);return r&&r.bg||''}
 // ===== Prepaid resort credit: everything in trip spending comes off it except additional tips (paid in cash) =====
 function crGet(){return SH()?((SV&&SV.credit)||null):store.get('credit',null)}
-function crSet(x){if(SH())syOp({credit:x});else store.set('credit',x);render()}
+function crSet(x){if(SH())syOp({credit:x});else store.set('credit',x);render();try{drawerRender()}catch(e){}}
 function crTotal(c){return c.c=='USD'?c.a*st.rate:c.a}
 function crUsed(){return LOG.reduce((a,e)=>a+e.tot-(e.xt||0),0)}
 function crDaysLeft(){const t=Date.parse(resortDate()),s=Date.parse(TRIP[0]),e=Date.parse(TRIP[1]);if(t<s)return Math.round((e-s)/864e5);if(t>e)return 0;return Math.max(1,Math.round((e-t)/864e5))}
-function creditHTML(){const c=crGet();if(!c)return`<button class="nohint addchg" id="crset">+ Track prepaid resort credit</button>`;
+function creditHTML(){const c=crGet();if(!c)return'';
  const tot=crTotal(c),used=crUsed(),left=tot-used,pct=Math.max(0,Math.min(100,tot?used/tot*100:0)),dl=crDaysLeft(),started=Date.parse(resortDate())>=Date.parse(TRIP[0]);
  let msg;if(left<0)msg='Anything past the credit is charged to your room as usual.';
  else if(!dl)msg='The trip is over.';
