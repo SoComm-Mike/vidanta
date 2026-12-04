@@ -770,7 +770,7 @@ function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabT
  h+=`<section class="sec totals"><div class="tl"><span>Subtotal (tax included)</span><span>${both(sub)}</span></div>
  ${ss?`<div class="tl"><span>Add 15% spa tip</span><button class="tgl" id="tiptgl" role="switch" aria-checked="${TAB.tipOn}" aria-label="Add 15% spa tip"><span></span></button></div>
  ${TAB.tipOn?`<div class="tl"><span>Spa tip (15% of ${one(ss)})</span><span>${both(tip)}</span></div>`:''}`:''}
- <div class="xtip"><span>Add a tip?</span><div class="tipb" role="group" aria-label="Add a tip">${[['0','None'],['10','10%'],['15','15%'],['20','20%'],['c','Other']].map(([k,l])=>`<button data-xt="${k}" aria-pressed="${k=='0'?!TAB.xt:k=='c'?!!(TAB.xt&&TAB.xt.k=='a'):!!(TAB.xt&&TAB.xt.k=='p'&&TAB.xt.v==+k)}">${l}</button>`).join('')}</div></div>
+ <div class="xtip"><span>Add additional tip?</span><div class="tipb" role="group" aria-label="Add additional tip">${[['0','None'],['10','10%'],['15','15%'],['20','20%'],['c','Other']].map(([k,l])=>`<button data-xt="${k}" aria-pressed="${k=='0'?!TAB.xt:k=='c'?!!(TAB.xt&&TAB.xt.k=='a'):!!(TAB.xt&&TAB.xt.k=='p'&&TAB.xt.v==+k)}">${l}</button>`).join('')}</div></div>
  ${xt?`<div class="tl"><span>Tip${TAB.xt.k=='p'?` (${TAB.xt.v}% of ${one(sub)})`:''}</span><span>${both(xt)}</span></div>`:''}
  <div class="tl big"><span>Total</span><span>${both(tot)}</span></div>
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
