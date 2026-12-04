@@ -89,13 +89,13 @@ seed=json.dumps({"tab":TABS,"log":LOGS,"group":GROUP,"mine":MINE},ensure_ascii=F
 DS='''
 function demoDay(n){const t=Date.parse(resortDate());return new Date(t+n*864e5).toISOString().slice(0,10)}
 function demoReset(){try{Object.keys(localStorage).filter(k=>k.startsWith('brisa.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
-function demoSeed(){if(store.get('seeded',0)==1)return;const S=__SEED__;
+function demoSeed(){if(store.get('seeded',0)==2)return;const S=__SEED__;
  TAB.items=S.tab.map(x=>Object.assign({},x));tabSave();
  S.log.forEach(e=>{const c=Object.assign({},e);c.d=demoDay(e._d);delete c._d;LOG.push(c)});logSave();
  const mk=(x,i,did)=>{const c=Object.assign({},x,{day:demoDay(x._d),did,ts:Date.now()-i*6e5});delete c._d;return c};
  const gp={};S.group.forEach((x,i)=>gp['demo-g'+i]=mk(x,i,'demo-'+x.who));GSV={plan:gp};store.set('grsv',GSV);
  const mp={};S.mine.forEach((x,i)=>mp['demo-m'+i]=mk(x,i,DID));store.set('planl',mp);
- store.set('welcomed',true);store.set('towerAsked',true);store.set('seeded',1)}
+ store.set('credit',{a:400,c:'USD'});store.set('welcomed',true);store.set('towerAsked',true);store.set('seeded',2)}
 '''.replace('__SEED__',seed)
 R("if(SH())syStart();if(GH())grStart();render();",DS+"demoSeed();if(SH())syStart();if(GH())grStart();render();")
 R("const TRIP=['2026-12-06','2026-12-13'];","const TRIP=(()=>{const t=Date.parse(resortDate());const f=x=>new Date(t+x*864e5).toISOString().slice(0,10);return[f(-1),f(5)]})();")

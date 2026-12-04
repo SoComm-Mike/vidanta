@@ -434,6 +434,9 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .xtip{display:grid;gap:8px;padding:10px 0}.xtip>span{font-weight:600}.xtip .tipb{display:flex;width:100%}.xtip .tipb button{flex:1;padding:0 4px;min-height:44px}
 .asopts{display:grid;gap:8px;margin:4px 0 6px}.asopts button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.asopts button[aria-pressed=true]{border:2px solid var(--sea)}.asopts b{display:block;font-size:15px}.asopts small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.asopts .ap{flex:none;text-align:right;font-weight:700}
 .asamt{align-items:center;gap:8px}.asamt input{flex:1;font-size:20px;font-weight:600}.asamt>span[aria-hidden]{font-weight:600;color:var(--mute)}.ascur{flex:none}.ascur button{min-height:44px}.asconv{margin:6px 0 0;min-height:1.4em;color:var(--mute);font-size:14px}.asq{margin-top:12px}
+.credit .crh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.credit .crh .tep{font-weight:600}
+.crbar{height:10px;border-radius:5px;background:var(--sand);overflow:hidden;margin:6px 0 10px}.crbar span{display:block;height:100%;border-radius:5px;background:light-dark(var(--sea),#7fd3cf)}.crbar.over span{background:#c0392b}
+.crwarn{color:light-dark(#b23a1e,#ff9d7a)}
 </style>
 </head>
 <body>
@@ -718,18 +721,20 @@ function asShow(mxn){return AS&&AS.cur=='USD'?String(Math.round(mxn/st.rate*100)
 function asNum(x){return parseFloat(String(x).replace(/,/g,'').replace(/[^0-9.]/g,''))}
 function asConv(){const v=asNum(AS&&AS.amt);if(!(v>0))return'';return AS.cur=='USD'?`≈ ${fmt(v*st.rate)} MXN`:`≈ ${usd(v)} USD`}
 function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
- let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':'Add to your tab'}</h2>`;
+ let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':m=='credit'?'Prepaid resort credit':'Add to your tab'}</h2>`;
+ if(m=='credit')h+=`<p class="meta">The full credit on your account, bonus included. Everything in trip spending comes off it except additional tips.${SH()?' Shared with your trip.':''}</p>`;
  if(m=='price')h+=`<p class="meta">${esc(AS.n)}${AS.orig!=null?`. The menu price is ${one(AS.orig)}`:''}.</p>`;
  if(m=='tip')h+=`<p class="meta">For a tip you write on the check. Restaurants and bars already include one, so this is on top.</p>`;
  if(m=='charge'&&AS.v)h+=`<p class="meta">${esc(AS.v)}</p>`;
  if(AS.opts)h+=`<div class="asopts" role="group" aria-label="Pick one">${AS.opts.map(([n,inc,p],i)=>`<button data-aso="${i}" aria-pressed="${AS.oi===i}"><span><b>${esc(n)}</b><small>${esc(inc)}</small></span><span class="ap">${one(p)}<small>each</small></span></button>`).join('')}</div>`;
  if(m=='charge')h+=`<label class="jlbl first" for="asn">What is it?</label><div class="jrow"><input id="asn" maxlength="40" autocomplete="off" value="${esc(AS.n)}" placeholder="${esc(AS.ph||'Taxi, tour, gift shop')}"></div>`;
- h+=`<label class="jlbl${m=='charge'?'':' first'}" for="asa">${m=='tip'?'Tip':'Price each'}, in ${AS.cur=='USD'?'dollars':'pesos'}</label><div class="jrow asamt"><span aria-hidden="true">$</span><input id="asa" type="text" inputmode="decimal" autocomplete="off" value="${esc(AS.amt)}" placeholder="0"><span class="tipb ascur" role="group" aria-label="Currency"><button data-ascur="MXN" aria-pressed="${AS.cur=='MXN'}">MXN</button><button data-ascur="USD" aria-pressed="${AS.cur=='USD'}">USD</button></span></div><p class="asconv" id="asconv" aria-live="polite">${asConv()}</p>`;
+ h+=`<label class="jlbl${m=='charge'?'':' first'}" for="asa">${m=='tip'?'Tip':m=='credit'?'Credit':'Price each'}, in ${AS.cur=='USD'?'dollars':'pesos'}</label><div class="jrow asamt"><span aria-hidden="true">$</span><input id="asa" type="text" inputmode="decimal" autocomplete="off" value="${esc(AS.amt)}" placeholder="0"><span class="tipb ascur" role="group" aria-label="Currency"><button data-ascur="MXN" aria-pressed="${AS.cur=='MXN'}">MXN</button><button data-ascur="USD" aria-pressed="${AS.cur=='USD'}">USD</button></span></div><p class="asconv" id="asconv" aria-live="polite">${asConv()}</p>`;
  if(m=='charge')h+=`<div class="tl asq"><span>How many</span><span class="qty"><button data-asq="-1" aria-label="Fewer">−</button><span>${AS.q}</span><button data-asq="1" aria-label="More">+</button></span></div>`;
- h+=`${AS.err?`<p class="jerr" role="alert">${esc(AS.err)}</p>`:''}<div class="wbtns"><button class="close" id="assave">${m=='price'?'Save price':m=='tip'?'Add tip':'Add to tab'}</button></div><button class="tskip" id="ascancel">Cancel</button>`;
+ h+=`${AS.err?`<p class="jerr" role="alert">${esc(AS.err)}</p>`:''}<div class="wbtns"><button class="close" id="assave">${m=='price'?'Save price':m=='tip'?'Add tip':m=='credit'?'Save credit':'Add to tab'}</button></div>${m=='credit'&&crGet()?'<button class="tskip" id="crdel">Stop tracking credit</button>':''}<button class="tskip" id="ascancel">Cancel</button>`;
  el.innerHTML=h;if(first)requestAnimationFrame(()=>{const f=m=='charge'&&!AS.n?$('#asn'):$('#asa');f&&f.focus({preventScroll:true})})}
 function asTake(){const n=$('#asn');if(n)AS.n=n.value;const a=$('#asa');if(a)AS.amt=a.value}
 function asSave(){asTake();const v=asNum(AS.amt);if(!(v>0)){AS.err='Enter an amount.';asRender();return}
+ if(AS.mode=='credit'){crSet({a:Math.round(v*100)/100,c:AS.cur});asClose();toast('Credit saved');return}
  const mxn=AS.cur=='USD'?Math.round(v*st.rate*1e4)/1e4:Math.round(v);
  if(AS.mode=='price'){const t=TAB.items[AS.ix];if(t){if(t.op==null)t.op=t.p;t.p=mxn;if(t.p==t.op){delete t.ep;delete t.op}else t.ep=1}toast('Price updated')}
  else if(AS.mode=='tip'){TAB.xt={k:'a',v:mxn};toast('Tip added')}
@@ -740,6 +745,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.asq&&AS){asTake();AS.q=Math.max(1,Math.min(30,AS.q+ +b.dataset.asq));asRender();return}
  if(b.dataset.ascur&&AS){asTake();const c=b.dataset.ascur;if(c!=AS.cur){const v=asNum(AS.amt);const mxn=v>0?(AS.cur=='USD'?v*st.rate:v):0;AS.cur=c;if(mxn)AS.amt=asShow(mxn)}asRender();return}
  if(b.id=='assave'){asSave();return}
+ if(b.id=='crset'){const c=crGet();asOpen({mode:'credit',cur:c?c.c:'USD',amt:c?String(c.a):''});return}
+ if(b.id=='crdel'){asClose();crSet(null);toast('Stopped tracking credit');return}
  if(b.id=='ascancel'){asClose();return}
  if(b.dataset.tep!=null){const t=TAB.items[+b.dataset.tep];if(t)asOpen({mode:'price',ix:+b.dataset.tep,n:t.n,orig:t.c?null:(t.op!=null?t.op:t.p),amt:asShow(t.p)});return}
  if(b.id=='tabchg'){asOpen({mode:'charge',v:'',ph:'Taxi, tour, gift shop'});return}
@@ -765,7 +772,7 @@ function barTop(){const h=$('.hero');return h?h.offsetTop+h.offsetHeight:0}
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',ms||1600)}
 function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabTip(),xt=tabXtip(),tot=sub+tip+xt;
  let h=`<div class="venue"><h2>My tab</h2><p class="meta">${SH()?'Your own running tab. Trip spending below is shared.':'Saved on this phone.'} Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
- if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p><button class="nohint addchg" id="tabchg">+ Add a charge without a menu</button>`+logHTML()+syLink();return}
+ if(!TAB.items.length){$('#main').innerHTML=h+`<p class="empty">Nothing on your tab yet. Tap the + next to any dish or drink to add it.</p><button class="nohint addchg" id="tabchg">+ Add a charge without a menu</button>`+creditHTML()+logHTML()+syLink();return}
  const vs=[...new Set(TAB.items.map(t=>t.v))];
  h+=vs.map(v=>`<section class="sec"><h3>${esc(v)}</h3><div class="tabl">${TAB.items.map((t,ix)=>t.v!=v?'':`<div class="trow"><div class="tn">${esc(t.n)}${t.o?`<small>${esc(conv(t.o))}</small>`:''}<button class="tep" data-tep="${ix}" aria-label="Change the price of ${esc(t.n)}">${one(t.p)} each (${other(t.p)})${t.ep?' · <i>edited</i>':''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div><div class="qty"><button data-tq="${ix}" data-d="-1" aria-label="One less ${esc(t.n)}">−</button><span>${t.q}</span><button data-tq="${ix}" data-d="1" aria-label="One more ${esc(t.n)}">+</button></div><div class="tp">${one(t.p*t.q)}<small>${other(t.p*t.q)}</small></div></div>`).join('')}</div></section>`).join('');
  h+=`<button class="nohint addchg" id="tabchg">+ Add a charge</button>`;
@@ -778,7 +785,7 @@ function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabT
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
  ${TAB.ppl>1?`<div class="tl big"><span>Each person</span><span>${both(tot/TAB.ppl)}</span></div>`:''}
  <p class="note">Dollar amounts use ${st.rate} pesos per dollar, ${fxNote()}</p>
- <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+logHTML()+syLink();
+ <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+creditHTML()+logHTML()+syLink();
  $('#main').innerHTML=h;check67([tot,Math.round(tot/st.rate),tot/TAB.ppl,Math.round(tot/TAB.ppl/st.rate),sub,Math.round(sub/st.rate),LOG.reduce((a,e)=>a+e.tot,0)])}
 
 // ===== Shared tab: Firebase Realtime Database over REST, joined with a trip code (no sign-in) =====
@@ -1192,6 +1199,22 @@ function resortDate(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Amer
 function dayLbl(d){const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
 function closeTab(){if(TAB.items.length)stA('close');const sub=tabSub(),tip=tabTip(),xt=tabXtip();if(SH()){if(!TAB.items.length)return;const lk=nk();SEEN.add(lk);seenSave();syOp({['log/'+lk]:{who:SY.name||'',d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,xt,tot:sub+tip+xt,it:TAB.items.map(x=>({n:x.n,o:x.o||'',q:x.q,p:x.p,v:x.v}))}});TAB.items=[];TAB.ppl=1;TAB.xt=null;tabSave();toast('Saved to trip spending');return}LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,xt,tot:sub+tip+xt,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;TAB.xt=null;tabSave();toast('Saved to trip spending')}
 function lbg(v){const r=DATA.find(x=>x.name==v);return r&&r.bg||''}
+// ===== Prepaid resort credit: everything in trip spending comes off it except additional tips (paid in cash) =====
+function crGet(){return SH()?((SV&&SV.credit)||null):store.get('credit',null)}
+function crSet(x){if(SH())syOp({credit:x});else store.set('credit',x);render()}
+function crTotal(c){return c.c=='USD'?c.a*st.rate:c.a}
+function crUsed(){return LOG.reduce((a,e)=>a+e.tot-(e.xt||0),0)}
+function crDaysLeft(){const t=Date.parse(resortDate()),s=Date.parse(TRIP[0]),e=Date.parse(TRIP[1]);if(t<s)return Math.round((e-s)/864e5);if(t>e)return 0;return Math.max(1,Math.round((e-t)/864e5))}
+function creditHTML(){const c=crGet();if(!c)return`<button class="nohint addchg" id="crset">+ Track prepaid resort credit</button>`;
+ const tot=crTotal(c),used=crUsed(),left=tot-used,pct=Math.max(0,Math.min(100,tot?used/tot*100:0)),dl=crDaysLeft(),started=Date.parse(resortDate())>=Date.parse(TRIP[0]);
+ let msg;if(left<0)msg='Anything past the credit is charged to your room as usual.';
+ else if(!dl)msg='The trip is over.';
+ else if(started&&dl<=2)msg=`<b class="crwarn">Unused credit is lost at checkout.</b> ${one(left)} ${st.usd?'USD':'MXN'} left to use by ${dayLbl(TRIP[1])}.`;
+ else msg=`About ${one(left/dl)} ${st.usd?'USD':'MXN'} a day for the ${dl} day${dl==1?'':'s'} ${started?'left':'of the trip'}.`;
+ return`<section class="sec credit"><div class="crh"><h3>Resort credit</h3><button class="tep" id="crset" aria-label="Edit resort credit">${c.c=='USD'?usd(tot):fmt(tot)} ${c.c} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>
+ <div class="crbar${left<0?' over':''}" role="progressbar" aria-label="Credit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div>
+ <div class="tl"><span>Used</span><span>${both(used)}</span></div><div class="tl big"><span>${left<0?'Over by':'Left'}</span><span>${both(Math.abs(left))}</span></div>
+ <p class="note">${msg} Additional tips don't count against it.</p></section>`}
 function logHTML(){if(!LOG.length)return'';const days={};LOG.forEach((e,ix)=>(days[e.d]=days[e.d]||[]).push([e,ix]));const all=LOG.reduce((a,e)=>a+e.tot,0);
  return`<section class="sec"><h3>Trip spending</h3><div class="tl big tripall"><span>Trip total</span><span>${both(all)}</span></div>${Object.keys(days).sort().reverse().map(d=>{const es=days[d];const dt=es.reduce((a,[e])=>a+e.tot,0);return`<div class="day"><div class="tl dayh"><span>${dayLbl(d)}</span><span>${both(dt)}</span></div>${es.map(([e,ix])=>`<div class="lrow${HL.has(e.key)?' new':''}${lbg(e.v)?' art':''}"${lbg(e.v)?` style="--lbg:url(&quot;${lbg(e.v)}&quot;)"`:''}><span class="lv"><b>${esc(e.v)}</b>${(()=>{const meta=`${e.who?esc(e.who)+' · ':''}${e.t} · ${e.n} item${e.n==1?'':'s'}${e.tip?' · incl. spa tip '+one(e.tip):''}${e.xt?' · incl. tip '+one(e.xt):''}`;if(!e.it||!e.it.length)return`<small>${meta}</small>`;const multi=new Set(e.it.map(x=>x.v)).size>1;return`<details class="lit"><summary><small>${meta}</small></summary><ul>${e.it.map(x=>`<li><span>${x.q>1?x.q+' × ':''}${esc(x.n)}${x.o?' <i>('+esc(x.o)+')</i>':''}${multi?`<em>${esc(x.v)}</em>`:''}</span><span>${one(x.p*x.q)}</span></li>`).join('')}${e.tip?`<li class="tipl"><span>Spa tip (15%)</span><span>${one(e.tip)}</span></li>`:''}${e.xt?`<li class="tipl"><span>Tip</span><span>${one(e.xt)}</span></li>`:''}</ul></details>`})()}</span><span class="lt">${one(e.tot)}<small>${other(e.tot)}</small></span><button class="ldel${st.ldel==ix?' conf':''}" data-ldel="${ix}" aria-label="Remove ${esc(e.v)} from trip spending">${st.ldel==ix?'Remove':'×'}</button></div>`).join('')}</div>`}).join('')}</section>`}
 
