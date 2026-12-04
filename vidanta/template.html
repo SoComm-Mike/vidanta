@@ -137,6 +137,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .pdays .dw{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.02em}.pdays .dn{font:700 22px/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pdays button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.pdays button[aria-pressed=true] .dw{color:rgba(255,255,255,.85)}
 .pdays button.today:not([aria-pressed=true]){border:2px solid var(--sea)}
+.pkey{display:flex;gap:16px;margin:-6px 0 12px;font-size:13px;color:var(--mute)}.pkey span{display:inline-flex;align-items:center;gap:6px}.pkey i{width:12px;height:12px;border-radius:50%;background:#e5533d}.pkey i.g{background:#6d4bd8}
+.pdays i.g{right:auto;left:5px;background:#6d4bd8}
 .pdays i{position:absolute;top:5px;right:5px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e5533d;color:#fff;font:700 12px/22px Inter,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .plist{display:grid;gap:10px}.pi{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}.pi.res{border-color:#22a06b;box-shadow:inset 3px 0 0 #22a06b}
 .pi.new{background:color-mix(in srgb,#ffd36a 22%,var(--chip))}.ptime{flex:none;font:700 15px Inter,sans-serif;min-width:52px;font-variant-numeric:tabular-nums}.pmain{flex:1;min-width:0}
@@ -898,9 +900,10 @@ function pkSave(){const nmI=$('#pkname');if(nmI&&nmI.value.trim())store.set('myn
 // --- plan screen ---
 function renderPlan(){const K=KIDX(),days=tripDays();if(st.pday==null)st.pday=defDay();const d=st.pday,all=planItems();
  planUnseen().forEach(x=>{PHL.add(x.k);PSEEN.add(x.k)});pseenSave();planBadge();
- const cnt=dd=>all.filter(x=>(x.day||'')==dd).length;
+ const cnt=dd=>all.filter(x=>(x.day||'')==dd&&x.sc!='g').length,gcnt=dd=>all.filter(x=>(x.day||'')==dd&&x.sc=='g').length,
+  bdg=dd=>`${cnt(dd)?`<i>${cnt(dd)}</i>`:''}${gcnt(dd)?`<i class="g">${gcnt(dd)}</i>`:''}`,lbl=dd=>[cnt(dd)?cnt(dd)+' planned':'',gcnt(dd)?gcnt(dd)+' group':''].filter(Boolean).join(', ');
  let h=`<div class="venue"><h2>Trip calendar</h2><p class="meta">${GH()?'Your plans and the group schedule, together.':SH()?'Shared with your trip.':'Saved on this phone.'} Add places with the <b>calendar +</b> on any restaurant or dish.</p></div>
- <div class="pdays">${days.map(x=>`<button data-pday="${x}" aria-pressed="${d==x}"${x==resortDate()?' class="today"':''} aria-label="${esc(dayLbl(x))}${cnt(x)?', '+cnt(x)+' planned':''}"><span class="dw">${esc(dayLbl(x).split(', ')[0])}</span><span class="dn">${+x.slice(8)}</span>${cnt(x)?`<i>${cnt(x)}</i>`:''}</button>`).join('')}<button data-pday="" aria-pressed="${d===''}" aria-label="Not sure when${cnt('')?', '+cnt('')+' ideas':''}"><span class="dw">Not sure</span><span class="dn">?</span>${cnt('')?`<i>${cnt('')}</i>`:''}</button></div>`;
+ <div class="pdays">${days.map(x=>`<button data-pday="${x}" aria-pressed="${d==x}"${x==resortDate()?' class="today"':''} aria-label="${esc(dayLbl(x))}${lbl(x)?', '+lbl(x):''}"><span class="dw">${esc(dayLbl(x).split(', ')[0])}</span><span class="dn">${+x.slice(8)}</span>${bdg(x)}</button>`).join('')}<button data-pday="" aria-pressed="${d===''}" aria-label="Not sure when${lbl('')?', '+lbl(''):''}"><span class="dw">Not sure</span><span class="dn">?</span>${bdg('')}</button></div>${GH()?`<p class="pkey"><span><i></i>Your plans</span><span><i class="g"></i>Group events</span></p>`:''}`;
  const items=all.filter(x=>(x.day||'')==d).sort((a,b)=>(tmin(a.time)??9999)-(tmin(b.time)??9999)||String(a.ts).localeCompare(String(b.ts)));
  const card=x=>{const r=DATA[K[x.v]];if(!r)return'';const vn=Object.keys(x.votes||{}).length,mine=!!(x.votes&&x.votes[DID]),wd=x.day?wdOf(x.day):null,t=x.time?tmin(x.time):(SLOTS.find(s=>s[0]==x.slot)||[])[2],op=x.day?openAt(r,x.day,t):null;
   const meta=[x.sc=='g'?'<span class="gtag">Group</span>':'',x.who?'Added by '+esc(x.who):''].filter(Boolean).join(' ');
