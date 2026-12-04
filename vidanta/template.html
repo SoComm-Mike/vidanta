@@ -838,6 +838,10 @@ function overlay(sv,out){const v=JSON.parse(JSON.stringify(sv||{}));(out||[]).fo
 // --- group channel (same pattern as trip spending, separate code) ---
 let GR=store.get('group',null),GSV=store.get('grsv',{}),GOUT=store.get('grout',[]),grES=null,grLive=false,grBusy=false,grRetry=0,grErr='',grChecking=false,grLeave=false;
 function GH(){return!!(DBURL&&GR&&GR.code)}
+// Everyone using the guide right now is in one group, so phones join it automatically.
+// Set AUTO_GROUP to '' to turn this off. Someone who taps "Leave group" stays out.
+const AUTO_GROUP='r95-bq7';
+if(AUTO_GROUP&&DBURL&&!GR&&!store.get('grleft',false)){GR={code:AUTO_GROUP};store.set('group',GR)}
 function grOp(u){GOUT.push({k:nk(),u});store.set('grout',GOUT);planRefresh();grFlush()}
 async function grFlush(){if(!GH()||grBusy||!GOUT.length)return;grBusy=true;
  try{while(GOUT.length&&GH()){const op=GOUT[0];const r=await fetch(`${DBURL}/trips/${GR.code}.json`,{method:'PATCH',body:JSON.stringify(op.u)});if(!r.ok)throw new Error(r.status);Object.entries(op.u).forEach(([p,x])=>setPath(GSV,p,x));GOUT.shift();store.set('grout',GOUT);store.set('grsv',GSV)}}
@@ -848,7 +852,7 @@ function grStart(){if(!GH())return;try{grES&&grES.close()}catch(e){}
   grES.addEventListener('put',e=>{try{const d=JSON.parse(e.data);grLive=true;grGot(d.path,d.data,false)}catch(x){}});
   grES.addEventListener('patch',e=>{try{const d=JSON.parse(e.data);grGot(d.path,d.data,true)}catch(x){}})}catch(e){}
  grFlush()}
-function grBegin(code,isNew){GR={code};store.set('group',GR);GSV={};store.set('grsv',GSV);GOUT=[];if(isNew)GOUT.push({k:nk(),u:{'info/started':Date.now(),'info/kind':'group'}});store.set('grout',GOUT);const pi=store.get('pinit',{});delete pi.g;store.set('pinit',pi);grStart();planRefresh()}
+function grBegin(code,isNew){store.set('grleft',false);GR={code};store.set('group',GR);GSV={};store.set('grsv',GSV);GOUT=[];if(isNew)GOUT.push({k:nk(),u:{'info/started':Date.now(),'info/kind':'group'}});store.set('grout',GOUT);const pi=store.get('pinit',{});delete pi.g;store.set('pinit',pi);grStart();planRefresh()}
 function grStop(){try{grES&&grES.close()}catch(e){}grES=null;grLive=false;GR=null;store.set('group',null);GSV={};store.set('grsv',GSV);GOUT=[];store.set('grout',GOUT);planRefresh()}
 async function grJoin(code){try{const r=await fetch(`${DBURL}/trips/${code}.json?shallow=true`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j)return'No group has that code. Check it and try again.';grBegin(code,false);return''}catch(e){return"Couldn't check the code. Make sure you're online and try again."}}
 addEventListener('online',()=>{grFlush();if(GH()&&!grLive)grStart()});
@@ -943,7 +947,7 @@ function planClick(b){
  if(b.id=='grstart'){const g=$('#gname');if(g&&g.value.trim())store.set('myname',g.value.trim().slice(0,20));if(!myName()){grErr='Add your name first, so the group knows who added what.';render();return true}grErr='';grBegin(mkCode(),true);toast('Group started');render();setTimeout(grInvite,300);return true}
  if(b.id=='grjoin'){grJoinCode();return true}
  if(b.id=='grinv'){grInvite();return true}
- if(b.id=='grstop'){if(grLeave){grLeave=false;grStop();toast('Left the group schedule')}else{grLeave=true;setTimeout(()=>{if(grLeave){grLeave=false;if(st.plan)render()}},3000)}render();return true}
+ if(b.id=='grstop'){if(grLeave){grLeave=false;grStop();store.set('grleft',true);toast('Left the group schedule')}else{grLeave=true;setTimeout(()=>{if(grLeave){grLeave=false;if(st.plan)render()}},3000)}render();return true}
  return false}
 
 // ===== Night header: after sunset the photo goes dark, a moon comes up and the palms twinkle =====
