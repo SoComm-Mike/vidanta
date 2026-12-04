@@ -781,6 +781,8 @@ const other=n=>st.usd?`${fmt(n)} MXN`:`≈ ${usd(n)} USD`;  // the other currenc
 function both(n){return st.usd?`${usd(n)} USD <small>${fmt(n)} MXN</small>`:`${fmt(n)} MXN <small>≈ ${usd(n)} USD</small>`}
 function tabBar(){let b=$('#tabbar');const c=tabCount(),un=SH()?syUnseen():[],nb=un.length?`<span class="newb">${un.length} new${new Set(un.map(e=>e.who)).size==1&&un[0].who?'<span class="nw"> from '+esc(un[0].who)+'</span>':''}</span>`:'';if(!b){b=document.createElement('button');b.id='tabbar';b.dataset.tabv='1';document.body.appendChild(b)}
  const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c&&lg)b.innerHTML=`<span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${one(LOG.reduce((a,e)=>a+e.tot,0))}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span></span>${nb}<span class="tv">View ›</span>`;if(c)b.innerHTML=`<span class="tc">${c}</span><span>Tab <b>${one(tabTot())}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span> <small>${other(tabTot())}</small></span>${nb}<span class="tv">View ›</span>`}
+// Where the sticky bar sits before it sticks: right under the header. (Its offsetTop moves once it sticks.)
+function barTop(){const h=$('.hero');return h?h.offsetTop+h.offsetHeight:0}
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',ms||1600)}
 function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabTip(),xt=tabXtip(),tot=sub+tip+xt;
  let h=`<div class="venue"><h2>My tab</h2><p class="meta">${SH()?'Your own running tab. Trip spending below is shared.':'Saved on this phone.'} Prices include 16% tax. Tips are already included at restaurants and bars. Spas don't include a tip, so one is added for spa treatments.</p></div>`;
@@ -854,7 +856,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='1387fb4c8582';let updShown=false,updLast=0;
+const BUILD='a89f15b5964a';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -905,7 +907,7 @@ function syUnseen(){return LOG.filter(e=>e.key&&!SEEN.has(e.key))}
 function syNewCheck(){if(!SH())return;if(!seenReady){LOG.forEach(e=>e.key&&SEEN.add(e.key));seenReady=true;seenSave();return}
  const fresh=syUnseen().filter(e=>!TOLD.has(e.key));if(!fresh.length)return;fresh.forEach(e=>TOLD.add(e.key));
  const who=[...new Set(fresh.map(e=>e.who||'Someone'))],tot=fresh.reduce((a,e)=>a+(+e.tot||0),0);
- notify({icon:'🧾',title:fresh.length==1?`${fresh[0].who||'Someone'} added a meal`:`${who.join(' and ')} added ${fresh.length} meals`,body:fresh.length==1?`${esc(one(fresh[0].tot))} at ${esc(fresh[0].v)}`:`${esc(one(tot))} in total`,btn:'View',act:()=>{st.plan=st.now=st.map=st.favs=false;st.tabv=true;render();scrollTo({top:$('.bar').offsetTop})}})}
+ notify({icon:'🧾',title:fresh.length==1?`${fresh[0].who||'Someone'} added a meal`:`${who.join(' and ')} added ${fresh.length} meals`,body:fresh.length==1?`${esc(one(fresh[0].tot))} at ${esc(fresh[0].v)}`:`${esc(one(tot))} in total`,btn:'View',act:()=>{st.plan=st.now=st.map=st.favs=false;st.tabv=true;render();scrollTo({top:barTop()})}})}
 function sySeenAll(){const u=syUnseen();if(!u.length)return;u.forEach(e=>{HL.add(e.key);SEEN.add(e.key)});seenSave()}
 
 // ===== Daily exchange rate: Frankfurter (backup: open.er-api.com). A rate the person types always wins. =====
@@ -986,7 +988,7 @@ function planNewCheck(sc){const code=sc=='g'?GR&&GR.code:SY&&SY.code;if(!code)re
  if(init[sc]!==code){items.forEach(x=>PSEEN.add(x.k));init[sc]=code;store.set('pinit',init);pseenSave();return}
  const fresh=items.filter(x=>x.did!==DID&&!PSEEN.has(x.k)&&!PTOLD.has(x.k));if(!fresh.length)return;fresh.forEach(x=>PTOLD.add(x.k));
  const K=KIDX(),x=fresh[0],nm=x=>(DATA[K[x.v]]||{}).name||'a spot',when=x=>!x.day?'sometime':x.time?`${dayShort(x.day)} at ${fm(tmin(x.time))}`:x.slot&&x.slot!='o'?`${dayShort(x.day)} ${SLOTS.find(s=>s[0]==x.slot)[1].toLowerCase()}`:dayShort(x.day);
- notify({icon:'📅',title:fresh.length==1?`${x.who||'Someone'} added to the ${sc=='g'?'group ':''}calendar`:`${fresh.length} new calendar items`,body:fresh.length==1?`${sc=='g'?'<span class="gtag">Group</span> ':''}${esc(nm(x))}${x.n?' · '+esc(x.n):''} · ${esc(when(x))}`:'Tap See it to look',btn:'See it',act:()=>{st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=x.day||'';render();scrollTo({top:$('.bar').offsetTop})}})}
+ notify({icon:'📅',title:fresh.length==1?`${x.who||'Someone'} added to the ${sc=='g'?'group ':''}calendar`:`${fresh.length} new calendar items`,body:fresh.length==1?`${sc=='g'?'<span class="gtag">Group</span> ':''}${esc(nm(x))}${x.n?' · '+esc(x.n):''} · ${esc(when(x))}`:'Tap See it to look',btn:'See it',act:()=>{st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=x.day||'';render();scrollTo({top:barTop()})}})}
 function planBadge(){const b=$('#plnn');if(!b)return;const n=planUnseen().length;b.textContent=n||'';const pb=$('#planbtn');if(pb){pb.setAttribute('aria-pressed',!!st.plan);pb.setAttribute('aria-label',`Trip calendar${n?', '+n+' new':''}`)}}
 
 // --- picker ---
@@ -1043,7 +1045,7 @@ function grInvite(){shareText('Vidanta group schedule',`Join our group schedule 
 async function grJoinCode(){const inp=$('#grcode'),g=$('#gname');if(g&&g.value.trim())store.set('myname',g.value.trim().slice(0,20));if(!myName()){grErr='Add your name first, so the group knows who added what.';render();return}
  const code=syNorm(inp&&inp.value);if(!code){grErr='Group codes look like kq7-2xf.';render();return}grChecking=true;grErr='';render();const e=await grJoin(code);grChecking=false;grErr=e;if(!e)toast('Joined the group schedule');render()}
 function planClick(b){
- if(b.id=='planbtn'){const on=!st.plan;st.plan=on;st.now=st.map=st.favs=st.tabv=false;st.q='';$('#q').value='';if(on)st.pday=null;render();scrollTo({top:$('.bar').offsetTop});return true}
+ if(b.id=='planbtn'){const on=!st.plan;st.plan=on;st.now=st.map=st.favs=st.tabv=false;st.q='';$('#q').value='';if(on)st.pday=null;render();scrollTo({top:barTop()});return true}
  if(b.dataset.pld!=null){const x=FL[+b.dataset.pld];const r=DATA[x.k];pkOpen({v:r.key,fid:x.id,n:x.i.name,slot:guessSlot(r)});return true}
  if(b.dataset.plv){const r=DATA.find(r=>r.key==b.dataset.plv);pkOpen({v:r.key,slot:guessSlot(r)});return true}
  if(b.dataset.pksc){PK.sc=b.dataset.pksc;PK.note=($('#pknote')||{}).value||PK.note;pkRender();return true}
@@ -1124,8 +1126,8 @@ function helloShow(force){const{d,test}=helloNow();if(!force&&!test){if(!store.g
 function helloClose(){const s=$('#hsheet');if(s)s.hidden=true}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#hsheet'))return;
  if(b.id=='hclose'){helloClose();return}
- if(b.id=='hplan'){helloClose();st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=b.dataset.hday;render();scrollTo({top:$('.bar').offsetTop});return}
- if(b.dataset.hv!=null){helloClose();st.v=+b.dataset.hv;st.m=0;st.plan=st.now=st.map=st.favs=st.tabv=false;render();scrollTo({top:$('.bar').offsetTop});return}});
+ if(b.id=='hplan'){helloClose();st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=b.dataset.hday;render();scrollTo({top:barTop()});return}
+ if(b.dataset.hv!=null){helloClose();st.v=+b.dataset.hv;st.m=0;st.plan=st.now=st.map=st.favs=st.tabv=false;render();scrollTo({top:barTop()});return}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#hsheet')&&!$('#hsheet').hidden)helloClose()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>helloShow(false),600)});
 
@@ -1165,7 +1167,7 @@ function drawerOpen(focusSel){stA('menu');let d=$('#drawer');if(!d){d=document.c
  drOpen=true;drNameT=null;d.hidden=false;drawerRender();requestAnimationFrame(()=>{d.classList.add('on');const f=(focusSel&&$(focusSel))||$('#drx');f&&f.focus({preventScroll:true});if(focusSel&&$(focusSel))$(focusSel).scrollIntoView({block:'center'})});document.documentElement.classList.add('drlock')}
 function drawerClose(){const d=$('#drawer');if(!d)return;drOpen=false;d.classList.remove('on');document.documentElement.classList.remove('drlock');setTimeout(()=>{if(!drOpen)d.hidden=true},260);const m=$('#menubtn');m&&m.focus({preventScroll:true})}
 function drGo(k){drawerClose();st.q='';$('#q').value='';st.now=st.map=st.favs=st.tabv=st.plan=false;
- if(k=='cal'){st.plan=true;st.pday=null}else if(k=='tab')st.tabv=true;else if(k=='fav')st.favs=true;else if(k=='now')st.now=true;else if(k=='map')st.map=true;render();scrollTo({top:$('.bar').offsetTop})}
+ if(k=='cal'){st.plan=true;st.pday=null}else if(k=='tab')st.tabv=true;else if(k=='fav')st.favs=true;else if(k=='now')st.now=true;else if(k=='map')st.map=true;render();scrollTo({top:barTop()})}
 document.addEventListener('click',e=>{const b=e.target.closest('button,#drbg');if(!b)return;
  if(b.id=='menubtn'){drOpen?drawerClose():drawerOpen();return}
  if(b.dataset.dopen){drawerOpen(b.dataset.dopen);return}
@@ -1377,14 +1379,14 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.dataset.ldel!=null){const ix=+b.dataset.ldel;if(st.ldel===ix){if(SH()){const k=LOG[ix]&&LOG[ix].key;if(k)syOp({['log/'+k]:null})}else{LOG.splice(ix,1);logSave()}st.ldel=null}else{st.ldel=ix;setTimeout(()=>{if(st.ldel===ix){st.ldel=null;if(st.tabv)render()}},3000)}render();return}
   if(b.dataset.heat){const L=['','A little kick','Spicy','Very spicy'];let p=$('#glpop');if(!p){p=document.createElement('div');p.id='glpop';p.setAttribute('role','dialog');document.body.appendChild(p)}p.innerHTML=`<button class="x" id="glx" aria-label="Close">×</button><b>${'🌶️'.repeat(+b.dataset.heat)} ${L[+b.dataset.heat]}</b><p>Heat guide: 🌶️ a little kick, 🌶️🌶️ spicy, 🌶️🌶️🌶️ very spicy. Based on the chilies in the dish. Ask your server to tone it down if needed.</p>`;p.hidden=false;return}
   if(b.dataset.ta!=null){tabAdd(+b.dataset.ta,b.dataset.oi!=null?+b.dataset.oi:null);return}
-  if(b.dataset.tabv){st.plan=false;st.tabv=true;st.now=false;st.map=false;st.favs=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
+  if(b.dataset.tabv){st.plan=false;st.tabv=true;st.now=false;st.map=false;st.favs=false;st.q='';$('#q').value='';render();scrollTo({top:barTop()});return}
   if(b.dataset.tq!=null){const t=TAB.items[+b.dataset.tq];t.q+=+b.dataset.d;if(t.q<=0)TAB.items.splice(+b.dataset.tq,1);tabSave();render();return}
   if(b.id=='tiptgl'){TAB.tipOn=!TAB.tipOn;tabSave();render();return}
   if(b.dataset.ppl!=null){TAB.ppl=Math.max(1,TAB.ppl+ +b.dataset.ppl);tabSave();render();return}
   if(b.id=='tabclr'){if(st.clr){TAB.items=[];TAB.ppl=1;tabSave();st.clr=false}else{st.clr=true;setTimeout(()=>{if(st.clr){st.clr=false;if(st.tabv)render()}},3000)}render();return}
   if(b.id=='surp'){st.pick=surprise();st.pick=st.pick?st.pick.k:-1;render();return}
   if(b.dataset.fi!=null||b.dataset.fs!=null){const isI=b.dataset.fi!=null,id=isI?FL[+b.dataset.fi].id:b.dataset.fs,arr=isI?FAV.i:FAV.s,ix=arr.indexOf(id);ix>=0?arr.splice(ix,1):arr.push(id);save();if(st.favs){render();return}document.querySelectorAll(isI?`[data-fi="${b.dataset.fi}"]`:`[data-fs="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',ix<0));favBadge();return}
-  if(b.id=='favbtn'){st.now=false;st.favs=!st.favs;st.map=false;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
+  if(b.id=='favbtn'){st.now=false;st.favs=!st.favs;st.map=false;st.q='';$('#q').value='';render();scrollTo({top:barTop()});return}
   if(b.id=='stay'||b.dataset.stay){openTowers(false);return}
   if(b.dataset.tw!=null){setTower(b.dataset.tw);return}
   if(b.id=='tskip'){if(b.dataset.mode=='clear')setTower('');else closeTowers();return}
@@ -1396,10 +1398,10 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.dataset.g=='map'){st.map=true;st.focus=null;st.q='';$('#q').value=''}
   else if(b.dataset.g){st.map=false;const sl=spotList(b.dataset.g),f=sl.find(x=>x.r.menus.length)||sl[0];if(f){st.v=f.k;st.m=0;st.q='';$('#q').value=''}}
   else if(b.dataset.pin!=null){openPin(+b.dataset.pin);if(MAP.pins[+b.dataset.pin].c=='67')six7();return}
-  else if(b.dataset.showmap!=null){st.map=true;st.focus=+b.dataset.showmap;st.q='';$('#q').value='';render();scrollTo({top:$('.bar').offsetTop});return}
+  else if(b.dataset.showmap!=null){st.map=true;st.focus=+b.dataset.showmap;st.q='';$('#q').value='';render();scrollTo({top:barTop()});return}
   else if(b.id=='zin'||b.id=='zout'){zoomBy(b.id=='zin'?1.5:1/1.5);return}
   else if(b.id=='mcx'){$('#mc').hidden=true;document.querySelectorAll('.pin.sel').forEach(p=>p.classList.remove('sel'));return}
-  else if(b.dataset.v!=null){st.map=false;st.v=+b.dataset.v;st.m=b.dataset.hm!=null?+b.dataset.hm:0;st.q='';$('#q').value='';scrollTo({top:$('.bar').offsetTop})}
+  else if(b.dataset.v!=null){st.map=false;st.v=+b.dataset.v;st.m=b.dataset.hm!=null?+b.dataset.hm:0;st.q='';$('#q').value='';scrollTo({top:barTop()})}
   else if(b.dataset.m!=null)st.m=+b.dataset.m;else if(b.id=='mxn'){st.usd=false;stA('cur')}else if(b.id=='usd'){st.usd=true;stA('cur')}else return;
   save();render()});
 document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.plan=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
