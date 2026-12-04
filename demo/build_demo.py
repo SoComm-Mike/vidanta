@@ -123,7 +123,7 @@ open(os.path.join(OUT,'version.json'),'w').write(json.dumps({"v":B})+'\n')
 png(mapdemo.svg(),3000,os.path.join(W,'map.png'));Image.open(os.path.join(W,'map.png')).convert('RGB').save(os.path.join(OUT,'map.jpg'),quality=84)
 for n,w in [('icon-180',180),('icon-192',192),('icon-512',512),('favicon-32',32)]:png(art.icon(),w,os.path.join(OUT,'icons',n+'.png'))
 sw=open(os.path.join(ROOT,'vidanta','web','sw.js')).read()
-sw=sw.replace("const V='vidanta-v3'","const V='brisa-v1'").replace("ks.filter(k=>k!==V)","ks.filter(k=>k!==V&&k.startsWith('brisa-'))")
+sw=sw.replace("const V='vidanta-v3'","const V='brisa-v1'").replace("startsWith('vidanta-')","startsWith('brisa-')")
 assert "brisa-v1" in sw and "startsWith('brisa-')" in sw
 open(os.path.join(OUT,'sw.js'),'w').write(sw)
 json.dump({"name":"Casa Brisa Resort Guide (demo)","short_name":"Casa Brisa","description":"A demo of a resort guest app by SoComm, with a made-up resort and sample data.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0c0c0e","theme_color":"#0c0c0e",
