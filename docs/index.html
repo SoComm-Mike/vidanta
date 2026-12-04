@@ -42,9 +42,10 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
 .refl{transform-box:fill-box;transform-origin:center;animation:rfl 3.5s ease-in-out infinite}@keyframes rfl{0%,100%{opacity:.5;transform:scaleX(1)}50%{opacity:.85;transform:scaleX(1.6)}}
 .hero:not(.night):not(.dusk) #hfx *{animation:none}
 @media (prefers-reduced-motion:reduce){.tw,.st,.refl{animation:none!important}.tw{opacity:.85}.st{opacity:.6}}
-.hero .in{position:relative;max-width:1000px;margin:auto;padding:56px max(5vw,16px);min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.xmas{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;transition:opacity 3s ease}.hero.night .xmas{opacity:1}.hero.dusk .xmas{opacity:.45}.hero:not(.night):not(.dusk) .xmas *{animation:none}
+.hero .in{position:relative;max-width:1000px;margin:auto;padding:48px max(5vw,16px) 40px;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .hero .mark{width:58px;height:44px;color:#fff;margin-bottom:6px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
-.hero .wordmark{margin:0;display:flex;flex-direction:column;align-items:center;line-height:.95;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .wordmark{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;line-height:.95;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .hero .w1{font:600 clamp(40px,9vw,68px)/1 Fraunces,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;padding-left:.14em}
 .hero .w2{font:italic 600 clamp(22px,4.6vw,32px)/1.2 Fraunces,Georgia,serif;letter-spacing:.06em;margin-top:2px;opacity:.95}
 .hero .kicker{display:flex;align-items:center;gap:12px;margin:12px 0 0;font:600 12px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -398,7 +399,7 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .stay b{font-weight:700}.stay .cv{opacity:.8;font-size:12px}
 .sun{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:12px 0 0;font:600 14px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);font-variant-numeric:tabular-nums}
 .sun:empty{display:none}
-.wx{display:grid;justify-items:center;margin:14px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:600 15px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);font-variant-numeric:tabular-nums}
+.wx{display:grid;justify-items:center;margin:20px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:600 15px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65);font-variant-numeric:tabular-nums}
 .wx:empty{display:none}.wx+.sun{margin-top:6px}
 .wxc{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .wxc.on{opacity:1;transform:none}.wxc.out{transform:translateY(-12px)}
@@ -445,8 +446,8 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 </style>
 </head>
 <body>
-<header class="hero" role="banner"><div class="hnight" aria-hidden="true"><div class="hdark"></div><div class="hdusk"></div><div id="hfx"></div></div><div class="in"><svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38a8 8 0 0 1 16 0" opacity=".85"/><path d="M28 40c0-10 1-18 4-26"/><path d="M32 14c-4-6-11-8-17-5 5 0 10 2 13 6"/><path d="M32 14c2-7 9-10 16-8-5 1-10 4-12 9"/><path d="M32 14c-7 0-12 4-14 10 4-4 9-6 13-6"/><path d="M32 14c7 1 12 5 13 11-4-3-8-5-12-5"/><path d="M4 40q5-4 10 0t10 0t10 0t10 0t10 0t6 0"/><path d="M10 45q5-3 10 0t10 0t10 0t10 0"/></g></svg><h1 class="wordmark"><span class="w1">Vidanta</span><span class="w2">Nuevo Vallarta</span></h1><p class="kicker"><span>Resort Guide</span></p><p class="sub">Every menu in one place. Prices in pesos unless you flip to dollars.</p><button id="stay" class="stay" aria-haspopup="dialog"></button><p id="wx" class="wx" aria-live="off"></p><p id="sun" class="sun" aria-live="off"></p></div></header>
-<div id="tsheet" class="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsh" hidden><div class="tsin"><h2 id="tsh">Which tower are you in?</h2><p class="meta">Menus will show how far each spot is, and you can sort by nearest. You can change it anytime from the top of the page.</p><div class="tlist" id="tlist"></div><button class="tskip" id="tskip">Skip for now</button></div></div>
+<header class="hero" role="banner"><div class="hnight" aria-hidden="true"><div class="hdark"></div><div class="hdusk"></div><div id="hfx"></div></div><div class="in"><svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38a8 8 0 0 1 16 0" opacity=".85"/><path d="M28 40c0-10 1-18 4-26"/><path d="M32 14c-4-6-11-8-17-5 5 0 10 2 13 6"/><path d="M32 14c2-7 9-10 16-8-5 1-10 4-12 9"/><path d="M32 14c-7 0-12 4-14 10 4-4 9-6 13-6"/><path d="M32 14c7 1 12 5 13 11-4-3-8-5-12-5"/><path d="M4 40q5-4 10 0t10 0t10 0t10 0t10 0t6 0"/><path d="M10 45q5-3 10 0t10 0t10 0t10 0"/></g></svg><h1 class="wordmark"><span class="w1">Vidanta</span><span class="w2">Nuevo Vallarta</span></h1><p class="kicker"><span>Resort Guide</span></p><p class="sub">Every menu in one place. Prices in pesos unless you flip to dollars.</p><p id="wx" class="wx" aria-live="off"></p><p id="sun" class="sun" aria-live="off"></p></div></header>
+<div id="tsheet" class="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsh" hidden><div class="tsin"><h2 id="tsh">Which tower are you in?</h2><p class="meta">Menus will show how far each spot is, and you can sort by nearest. You can change it anytime from the ☰ menu.</p><div class="tlist" id="tlist"></div><button class="tskip" id="tskip">Skip for now</button></div></div>
 <div class="bar"><div class="in">
 <div class="pick"><div class="seg" id="seg" role="group" aria-label="Type"></div><div class="spotrow"><button id="menubtn" class="menubtn" aria-label="Menu and settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><select id="spot" aria-label="Choose a spot"></select><div class="sortby" id="spotsort" role="group" aria-label="Sort spots" hidden><button data-lsort="az">A-Z</button><button data-lsort="near">Near</button></div></div></div>
 <div class="row"><input type="search" id="q" placeholder="Search" aria-label="Search all menus">
@@ -797,7 +798,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='33ae4727cb60';let updShown=false,updLast=0;
+const BUILD='2eaff420e4f0';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1111,6 +1112,23 @@ document.addEventListener('input',e=>{if(e.target.id=='drname')drNameT=e.target.
 document.addEventListener('keydown',e=>{if(!drOpen)return;if(e.key=='Escape'){drawerClose();return}if(e.key=='Enter'&&e.target.id=='drname'){e.preventDefault();$('#drnamesave').click()}
  if(e.key=='Tab'){const f=[...$('#drawer').querySelectorAll('button,input,summary,a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
 
+// ===== December: red and green Christmas lights strung under VIDANTA (night only, twinkling) =====
+// Test outside December with ?xmas=1 (and ?sky=night to see them lit).
+function xmasOn(){const q=(location.search.match(/[?&]xmas=([01])/)||[])[1];if(q)return q=='1';try{return resortDate().slice(5,7)=='12'}catch(e){return false}}
+function xmasBuild(){const h1=$('.wordmark'),w1=$('.w1');if(!h1||!w1)return;const old=$('#xmas');if(old)old.remove();if(!xmasOn())return;
+ const tn=w1.firstChild;if(!tn||!tn.length)return;const hb=h1.getBoundingClientRect();if(!hb.width)return;const R=[];
+ for(let i=0;i<tn.length;i++){const r=document.createRange();r.setStart(tn,i);r.setEnd(tn,i+1);R.push(r.getBoundingClientRect())}
+ const fs=parseFloat(getComputedStyle(w1).fontSize),base=R[0].top-hb.top+fs*0.86,sag=fs*0.16,bw=fs*0.075,bh=fs*0.12,pts=[];
+ R.forEach(r=>{pts.push([r.left-hb.left+r.width*0.12,base]);pts.push([r.left-hb.left+r.width*0.88,base])});
+ let path='',k=0,seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const bulbs=[];
+ for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],mx=(a[0]+b[0])/2,cy=a[1]+(i%2?sag:sag*0.35)*2;path+=(i?'':`M${a[0].toFixed(1)},${a[1].toFixed(1)}`)+` Q${mx.toFixed(1)},${cy.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+  const n=i%2?2:1;for(let j=1;j<=n;j++){const t=j/(n+1),x=(1-t)*(1-t)*a[0]+2*(1-t)*t*mx+t*t*b[0],y=(1-t)*(1-t)*a[1]+2*(1-t)*t*cy+t*t*b[1],c=k++%2?'#2fd16b':'#ff3b3b',by=y+bh*0.62;
+   bulbs.push(`<rect x="${(x-bw*.38).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(bh*.28).toFixed(1)}" rx="1" fill="#2c332d"/><g class="tw" style="animation-duration:${(1.2+rnd()*2.6).toFixed(2)}s;animation-delay:${(-rnd()*4).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" r="${(bw*2.2).toFixed(1)}" fill="${c}" opacity=".3" filter="url(#xgl)"/><ellipse cx="${x.toFixed(1)}" cy="${by.toFixed(1)}" rx="${(bw/2).toFixed(1)}" ry="${(bh*.42).toFixed(1)}" fill="${c}"/><ellipse cx="${(x-bw*.14).toFixed(1)}" cy="${(by-bh*.12).toFixed(1)}" rx="${(bw*.13).toFixed(1)}" ry="${(bh*.14).toFixed(1)}" fill="#fff" opacity=".7"/></g>`)}}
+ h1.insertAdjacentHTML('beforeend',`<svg id="xmas" class="xmas" aria-hidden="true" style="width:${hb.width}px;height:${hb.height}px" viewBox="0 0 ${hb.width} ${hb.height}"><defs><filter id="xgl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="${(bw*.6).toFixed(1)}"/></filter></defs><path d="${path}" fill="none" stroke="#1d2a1f" stroke-width="${Math.max(1,fs*.022).toFixed(1)}"/>${bulbs.join('')}</svg>`)}
+let xmW=0;function xmasFit(){const h=$('.wordmark');if(!h)return;const w=h.clientWidth;if(w===xmW&&$('#xmas'))return;xmW=w;xmasBuild()}
+try{document.fonts.ready.then(()=>{xmW=0;xmasFit()})}catch(e){}
+try{new ResizeObserver(xmasFit).observe(document.querySelector('.wordmark'))}catch(e){}
+
 // ===== Surprise me =====
 function surprise(){const n=now();const pool=DATA.map((r,k)=>({r,k,s:stat(r),d:distOf(r)})).filter(x=>x.s&&x.s.open&&inP(x.r.hours,n)>45&&x.r.menus.length&&!['spa','golf','show'].includes(cat(x.r)));
  if(!pool.length)return null;const w=pool.map(x=>(FAV.s.includes(x.r.key)?3:1)*(x.d==null?1:x.d<150?3:x.d<350?2.2:x.d<650?1.3:.6));
@@ -1212,7 +1230,7 @@ $('#spot').hidden=st.map||st.now;{const L=spotList(g),opt=({r,k})=>`<option valu
  const ss=$('#spotsort');ss.hidden=!st.tower||st.map||st.now;ss.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lsort==st.lsort));stayBtn()}
 function spotList(g){const a=DATA.map((r,k)=>({r,k,d:distOf(r)})).filter(x=>cat(x.r)==g);
  if(st.tower&&st.lsort=='near')a.sort((x,y)=>(x.d??1e9)-(y.d??1e9));else a.sort((x,y)=>x.r.name.localeCompare(y.r.name));return a}
-function stayBtn(){$('#stay').innerHTML=st.tower?`📍 Staying at <b>${esc(towerName())}</b> <span class="cv">▼</span>`:`📍 Where are you staying? <span class="cv">▼</span>`}
+function stayBtn(){const sb=$('#stay');if(!sb)return;sb.innerHTML=st.tower?`📍 Staying at <b>${esc(towerName())}</b> <span class="cv">▼</span>`:`📍 Where are you staying? <span class="cv">▼</span>`}
 function openTowers(first){$('#tsh').textContent=first?'Which tower are you in?':'Where are you staying?';$('#tskip').textContent=first?'Skip for now':(st.tower?'Clear my tower':'Close');$('#tskip').dataset.mode=first?'skip':(st.tower?'clear':'close');
  $('#tlist').innerHTML=TOWERS.map(([c,l])=>`<button data-tw="${c}" aria-pressed="${c==st.tower}"><span>${esc(l)}</span>${c==st.tower?'<span>✓</span>':''}</button>`).join('');$('#tsheet').hidden=false;store.set('towerAsked',true)}
 function closeTowers(){$('#tsheet').hidden=true}
