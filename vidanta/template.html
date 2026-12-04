@@ -433,7 +433,7 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .addchg{width:100%;margin:4px 0 12px;color:light-dark(var(--sea),#7fd3cf)}
 .xtip{display:grid;gap:8px;padding:10px 0}.xtip>span{font-weight:600}.xtip .tipb{display:flex;width:100%}.xtip .tipb button{flex:1;padding:0 4px;min-height:44px}
 .asopts{display:grid;gap:8px;margin:4px 0 6px}.asopts button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.asopts button[aria-pressed=true]{border:2px solid var(--sea)}.asopts b{display:block;font-size:15px}.asopts small{display:block;color:var(--mute);font-size:13px;line-height:1.35}.asopts .ap{flex:none;text-align:right;font-weight:700}
-.asamt{align-items:center;gap:8px}.asamt input{flex:1;font-size:20px;font-weight:600}.asamt>span{font-weight:600;color:var(--mute)}.asq{margin-top:12px}
+.asamt{align-items:center;gap:8px}.asamt input{flex:1;font-size:20px;font-weight:600}.asamt>span[aria-hidden]{font-weight:600;color:var(--mute)}.ascur{flex:none}.ascur button{min-height:44px}.asconv{margin:6px 0 0;min-height:1.4em;color:var(--mute);font-size:14px}.asq{margin-top:12px}
 </style>
 </head>
 <body>
@@ -711,9 +711,12 @@ function tabXtip(){const x=TAB.xt;if(!x||!TAB.items.length)return 0;return x.k==
 function tabTot(){return tabSub()+tabTip()+tabXtip()}
 // Amount sheet: change a price, add a charge (golf, shows, anything), or a tip in your own amount
 let AS=null;
-function asOpen(o){AS=Object.assign({n:'',amt:'',q:1,opts:null,oi:null,err:''},o);let s=$('#asheet');if(!s){s=document.createElement('div');s.id='asheet';s.className='tsheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','ash');s.innerHTML='<div class="tsin win" id="asin"></div>';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target.id=='asheet')asClose()})}s.hidden=false;asRender(true)}
+function asOpen(o){AS=Object.assign({n:'',amt:'',q:1,opts:null,oi:null,err:'',cur:'MXN'},o);let s=$('#asheet');if(!s){s=document.createElement('div');s.id='asheet';s.className='tsheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','ash');s.innerHTML='<div class="tsin win" id="asin"></div>';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target.id=='asheet')asClose()})}s.hidden=false;asRender(true)}
 function asClose(){const s=$('#asheet');if(s)s.hidden=true;AS=null}
-function asShow(mxn){return st.usd?String(Math.round(mxn/st.rate*100)/100):String(Math.round(mxn))}
+// Amounts are typed in pesos by default (that's what the receipts show). Dollars are one tap away.
+function asShow(mxn){return AS&&AS.cur=='USD'?String(Math.round(mxn/st.rate*100)/100):String(Math.round(mxn))}
+function asNum(x){return parseFloat(String(x).replace(/,/g,'').replace(/[^0-9.]/g,''))}
+function asConv(){const v=asNum(AS&&AS.amt);if(!(v>0))return'';return AS.cur=='USD'?`≈ ${fmt(v*st.rate)} MXN`:`≈ ${usd(v)} USD`}
 function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
  let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':'Add to your tab'}</h2>`;
  if(m=='price')h+=`<p class="meta">${esc(AS.n)}${AS.orig!=null?`. The menu price is ${one(AS.orig)}`:''}.</p>`;
@@ -721,13 +724,13 @@ function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
  if(m=='charge'&&AS.v)h+=`<p class="meta">${esc(AS.v)}</p>`;
  if(AS.opts)h+=`<div class="asopts" role="group" aria-label="Pick one">${AS.opts.map(([n,inc,p],i)=>`<button data-aso="${i}" aria-pressed="${AS.oi===i}"><span><b>${esc(n)}</b><small>${esc(inc)}</small></span><span class="ap">${one(p)}<small>each</small></span></button>`).join('')}</div>`;
  if(m=='charge')h+=`<label class="jlbl first" for="asn">What is it?</label><div class="jrow"><input id="asn" maxlength="40" autocomplete="off" value="${esc(AS.n)}" placeholder="${esc(AS.ph||'Taxi, tour, gift shop')}"></div>`;
- h+=`<label class="jlbl${m=='charge'?'':' first'}" for="asa">${m=='tip'?'Tip':m=='charge'?'Price each':'Price each'}, in ${st.usd?'dollars':'pesos'}</label><div class="jrow asamt"><span aria-hidden="true">$</span><input id="asa" type="text" inputmode="decimal" autocomplete="off" value="${esc(AS.amt)}" placeholder="0"><span class="ccy">${st.usd?'USD':'MXN'}</span></div>`;
+ h+=`<label class="jlbl${m=='charge'?'':' first'}" for="asa">${m=='tip'?'Tip':'Price each'}, in ${AS.cur=='USD'?'dollars':'pesos'}</label><div class="jrow asamt"><span aria-hidden="true">$</span><input id="asa" type="text" inputmode="decimal" autocomplete="off" value="${esc(AS.amt)}" placeholder="0"><span class="tipb ascur" role="group" aria-label="Currency"><button data-ascur="MXN" aria-pressed="${AS.cur=='MXN'}">MXN</button><button data-ascur="USD" aria-pressed="${AS.cur=='USD'}">USD</button></span></div><p class="asconv" id="asconv" aria-live="polite">${asConv()}</p>`;
  if(m=='charge')h+=`<div class="tl asq"><span>How many</span><span class="qty"><button data-asq="-1" aria-label="Fewer">−</button><span>${AS.q}</span><button data-asq="1" aria-label="More">+</button></span></div>`;
  h+=`${AS.err?`<p class="jerr" role="alert">${esc(AS.err)}</p>`:''}<div class="wbtns"><button class="close" id="assave">${m=='price'?'Save price':m=='tip'?'Add tip':'Add to tab'}</button></div><button class="tskip" id="ascancel">Cancel</button>`;
  el.innerHTML=h;if(first)requestAnimationFrame(()=>{const f=m=='charge'&&!AS.n?$('#asn'):$('#asa');f&&f.focus({preventScroll:true})})}
 function asTake(){const n=$('#asn');if(n)AS.n=n.value;const a=$('#asa');if(a)AS.amt=a.value}
-function asSave(){asTake();const v=parseFloat(String(AS.amt).replace(/,/g,'').replace(/[^0-9.]/g,''));if(!(v>0)){AS.err='Enter an amount.';asRender();return}
- const mxn=st.usd?Math.round(v*st.rate*1e4)/1e4:Math.round(v);
+function asSave(){asTake();const v=asNum(AS.amt);if(!(v>0)){AS.err='Enter an amount.';asRender();return}
+ const mxn=AS.cur=='USD'?Math.round(v*st.rate*1e4)/1e4:Math.round(v);
  if(AS.mode=='price'){const t=TAB.items[AS.ix];if(t){if(t.op==null)t.op=t.p;t.p=mxn;if(t.p==t.op){delete t.ep;delete t.op}else t.ep=1}toast('Price updated')}
  else if(AS.mode=='tip'){TAB.xt={k:'a',v:mxn};toast('Tip added')}
  else{const nm=AS.n.trim().slice(0,40)||'Charge';stA('charge');TAB.items.push({id:'c'+nk(),o:'',p:mxn,n:nm,v:AS.v||'Other charges',q:AS.q,c:1});toast('Added to your tab')}
@@ -735,6 +738,7 @@ function asSave(){asTake();const v=parseFloat(String(AS.amt).replace(/,/g,'').re
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.aso!=null&&AS){asTake();const o=AS.opts[+b.dataset.aso];AS.oi=+b.dataset.aso;AS.n=o[0];AS.amt=asShow(o[2]);AS.err='';asRender();return}
  if(b.dataset.asq&&AS){asTake();AS.q=Math.max(1,Math.min(30,AS.q+ +b.dataset.asq));asRender();return}
+ if(b.dataset.ascur&&AS){asTake();const c=b.dataset.ascur;if(c!=AS.cur){const v=asNum(AS.amt);const mxn=v>0?(AS.cur=='USD'?v*st.rate:v):0;AS.cur=c;if(mxn)AS.amt=asShow(mxn)}asRender();return}
  if(b.id=='assave'){asSave();return}
  if(b.id=='ascancel'){asClose();return}
  if(b.dataset.tep!=null){const t=TAB.items[+b.dataset.tep];if(t)asOpen({mode:'price',ix:+b.dataset.tep,n:t.n,orig:t.c?null:(t.op!=null?t.op:t.p),amt:asShow(t.p)});return}
@@ -742,6 +746,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.addchg){const r=DATA.find(x=>x.key==b.dataset.addchg);if(!r)return;const g=cat(r)=='golf';asOpen({mode:'charge',v:r.name,n:g?'Green fee':'',q:g?1:2,opts:r.experiences||null,ph:g?'Green fee, cart, lesson':'Tickets'});return}
  if(b.dataset.xt!=null){const x=b.dataset.xt;if(x=='c'){asOpen({mode:'tip',amt:TAB.xt&&TAB.xt.k=='a'?asShow(TAB.xt.v):''});return}TAB.xt=x=='0'?null:{k:'p',v:+x};tabSave();render();return}
 });
+document.addEventListener('input',e=>{if(AS&&e.target.id=='asa'){AS.amt=e.target.value;const c=$('#asconv');if(c)c.textContent=asConv()}});
 document.addEventListener('keydown',e=>{if(!AS)return;if(e.key=='Escape')asClose();else if(e.key=='Enter'&&e.target.closest&&e.target.closest('#asin')&&e.target.tagName=='INPUT'){e.preventDefault();asSave()}});
 const FID=new Map();
 function tabSave(){store.set('tab',TAB)}
