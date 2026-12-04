@@ -511,7 +511,7 @@ function pinch(mv){let d0=0,z0=1;const dist=t=>Math.hypot(t[0].clientX-t[1].clie
  mv.addEventListener('touchstart',e=>{if(e.touches.length==2){d0=dist(e.touches);z0=Z}},{passive:true});
  mv.addEventListener('touchmove',e=>{if(e.touches.length==2&&d0){e.preventDefault();const r=mv.getBoundingClientRect();setZ(z0*dist(e.touches)/d0,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)}},{passive:false});
  mv.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0},{passive:true})}
-function openPin(i,keep){const p=MAP.pins[i],vs=pinVens(i),mc=$('#mc');document.querySelectorAll('.pin.sel').forEach(x=>x.classList.remove('sel'));document.querySelector(`[data-pin="${i}"]`).classList.add('sel');
+function openPin(i,keep){stA('pin');const p=MAP.pins[i],vs=pinVens(i),mc=$('#mc');document.querySelectorAll('.pin.sel').forEach(x=>x.classList.remove('sel'));document.querySelector(`[data-pin="${i}"]`).classList.add('sel');
  mc.innerHTML=`<button class="x" id="mcx" aria-label="Close">×</button><p class="num">${esc(p.n)}</p><h3>${esc(p.l)}</h3>`+(vs.length?vs.map(k=>{const r=DATA[k];const same=vs.length==1&&p.l==r.name;return`<div class="mv"><div>${same?'':`<b>${esc(r.name)}</b>`}${statHTML(r)}</div><button data-v="${k}">${r.menus.length?'See menu':'See details'}</button></div>`}).join(''):`<p class="none">Not in this guide.</p>`);
  mc.hidden=false}
 function favSpotBtn(r){const on=FAV.s.includes(r.key);return`<button class="fav big" data-fs="${r.key}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(r.name)} ${on?'from':'to'} favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></button>`}
@@ -726,7 +726,7 @@ function tabTip(){return TAB.tipOn?Math.round(spaSub()*.15):0}
 const FID=new Map();
 function tabSave(){store.set('tab',TAB)}
 function tabFind(id,opt){return TAB.items.find(t=>t.id==id&&(t.o||'')==(opt||''))}
-function tabAdd(fi,oi){const x=FL[fi];const o=oi!=null?x.i.options[oi]:null;const ex=tabFind(x.id,o&&o.name);if(ex)ex.q++;else TAB.items.push({id:x.id,o:o?o.name:'',p:o?o.price:x.i.price,n:x.i.name,v:DATA[x.k].name,q:1});tabSave();tabBar();toast(`Added ${x.i.name}${o?' ('+o.name+')':''}`)}
+function tabAdd(fi,oi){const x=FL[fi];const o=oi!=null?x.i.options[oi]:null;const ex=tabFind(x.id,o&&o.name);if(ex)ex.q++;else (stA('add'),TAB.items).push({id:x.id,o:o?o.name:'',p:o?o.price:x.i.price,n:x.i.name,v:DATA[x.k].name,q:1});tabSave();tabBar();toast(`Added ${x.i.name}${o?' ('+o.name+')':''}`)}
 function tabSub(){return TAB.items.reduce((a,t)=>a+t.p*t.q,0)}
 function tabCount(){return TAB.items.reduce((a,t)=>a+t.q,0)}
 const usd=n=>{const v=n/st.rate;return'$'+(v<100?v.toFixed(2):Math.round(v).toLocaleString('en-US'))};
@@ -766,7 +766,7 @@ function syView(){const v=JSON.parse(JSON.stringify(SV||{}));OUT.forEach(op=>Obj
  const lg=v.log||{};LOG.splice(0,LOG.length,...Object.keys(lg).sort().filter(k=>lg[k]&&lg[k].d).map(k=>Object.assign({},lg[k],{it:lg[k].it?Object.values(lg[k].it):[],key:k})))}
 // Running tabs are per phone now. Items left on the old shared tab move onto whichever phone sees them first.
 function syClaim(){const it=SV&&SV.tab&&SV.tab.items;if(!it||!Object.keys(it).length)return;let n=0;
- Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const ex=TAB.items.find(t=>t.id==r.id&&(t.o||'')==(r.o||''));if(ex)ex.q++;else TAB.items.push({id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:1});n++});
+ Object.keys(it).sort().forEach(k=>{const r=it[k];if(!r||!r.n)return;const ex=TAB.items.find(t=>t.id==r.id&&(t.o||'')==(r.o||''));if(ex)ex.q++;else (stA('add'),TAB.items).push({id:r.id,o:r.o||'',p:+r.p,n:r.n,v:r.v,q:1});n++});
  tabSave();syOp({'tab':null});if(n)toast(`Moved ${n} item${n==1?'':'s'} to your tab`)}
 let syRaf=0;function syRefresh(){if(syRaf)return;syRaf=requestAnimationFrame(()=>{syRaf=0;tabBar();drawerRender();const ae=document.activeElement;planBadge();if((st.tabv||st.plan)&&!(ae&&ae.closest&&ae.closest('.share,#main')&&ae.tagName=='INPUT'))render()})}
 function syOp(u){OUT.push({k:nk(),u});store.set('syncout',OUT);syView();syRefresh();syFlush()}
@@ -805,7 +805,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='de13aa33d2b3';let updShown=false,updLast=0;
+const BUILD='36b246ed51c8';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -876,6 +876,19 @@ function fxNote(){if(fxMine())return`your own rate.${FX&&FX.r&&FX.r!==st.rate?` 
 const TRIP=['2026-12-06','2026-12-13'];
 const SLOTS=[['b','Breakfast',540],['l','Lunch',780],['d','Dinner',1170],['x','Drinks',1260],['o','Other',null]];
 const DID=store.get('did',null)||(()=>{const d=nk();store.set('did',d);return d})();
+// ===== Anonymous usage counts for the trip week: no names, no prices, no dishes. One record per phone per day. =====
+var STA=store.get('stats',{}),staLast='',staHid=0,staBusy=false;
+function stDay(){const d=resortDate();return STA[d]||(STA[d]={o:0,sa:0,off:0,v:{},a:{}})}
+function stSave(){try{const ks=Object.keys(STA).sort();while(ks.length>21)delete STA[ks.shift()]}catch(e){}store.set('stats',STA)}
+function stA(k){try{const x=stDay();x.a[k]=(x.a[k]||0)+1;stSave()}catch(e){}}
+function stV(k){try{const x=stDay();x.v[k]=(x.v[k]||0)+1;stSave()}catch(e){}}
+function stView(sig){if(!sig||sig===staLast)return;staLast=sig;if(sig.startsWith('v:'))stV(sig.slice(2));else stA(sig)}
+function stOpen(){try{const x=stDay();x.o++;if(syStandalone())x.sa++;if(!navigator.onLine)x.off++;x.b=BUILD;stSave();setTimeout(()=>stSend(false),4000)}catch(e){}}
+async function stSend(leaving){if(!DBURL||!DID)return;const sent=store.get('statsent',{});const days=Object.keys(STA).filter(d=>JSON.stringify(STA[d])!==sent[d]);if(!days.length)return;
+ if(leaving){days.forEach(d=>{try{fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body:JSON.stringify(STA[d]),keepalive:true}).catch(()=>{})}catch(e){}});return}
+ if(staBusy)return;staBusy=true;try{for(const d of days){const body=JSON.stringify(STA[d]);const r=await fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body});if(!r.ok)throw 0;sent[d]=body;store.set('statsent',sent)}}catch(e){}finally{staBusy=false}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){staHid=Date.now();stSend(true)}else if(staHid&&Date.now()-staHid>15*60e3){staLast='';stOpen()}});
+addEventListener('online',()=>stSend(false));
 function tripDays(){const out=[];const p=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};for(let t=p(TRIP[0]);t<=p(TRIP[1]);t+=864e5)out.push(new Date(t).toISOString().slice(0,10));return out}
 function dayShort(d){if(!d)return'Not sure when';const[w,md]=dayLbl(d).split(', ');return w+' '+md.split(' ')[1]}
 function wdOf(d){return new Date(d+'T12:00:00Z').getUTCDay()}
@@ -944,7 +957,7 @@ function pkRender(){const el=$('#pkin');if(!el||!PK)return;const K=KIDX(),r=DATA
  ${warn}<label class="jlbl first" for="pknote" style="margin-top:12px">Note (optional)</label><div class="jrow"><input id="pknote" maxlength="80" placeholder="Ask for a window table" value="${esc(PK.note)}"></div>
  ${PK.sc=='g'&&!myName()?`<label class="jlbl first" for="pkname" style="margin-top:12px">Your name</label><div class="jrow"><input id="pkname" maxlength="20" placeholder="Mike"></div>`:''}
  <div class="wbtns"><button class="close" id="pksave">${PK.k?'Save':'Add to calendar'}</button></div><button class="tskip" id="pkcancel">Cancel</button>`}
-function pkSave(){const nmI=$('#pkname');if(nmI&&nmI.value.trim())store.set('myname',nmI.value.trim().slice(0,20));
+function pkSave(){stA(PK&&PK.sc=='g'?'calG':'calAdd');const nmI=$('#pkname');if(nmI&&nmI.value.trim())store.set('myname',nmI.value.trim().slice(0,20));
  PK.note=($('#pknote')||{}).value||'';PK.time=($('#pktime')||{}).value||'';
  const base={v:PK.v,fid:PK.fid||'',n:PK.n||'',day:PK.day||'',slot:PK.day?PK.slot:'',time:PK.day?PK.time:'',note:PK.note.trim().slice(0,80)};
  if(PK.k&&PK.osc==PK.sc){const u={};Object.entries(base).forEach(([f,x])=>u[`plan/${PK.k}/${f}`]=x);planOp(PK.sc,u)}
@@ -1058,7 +1071,7 @@ function helloHTML(){const{d,t,test}=helloNow(),K=KIDX(),days=tripDays(),nm=myNa
 function helloShow(force){const{d,test}=helloNow();if(!force&&!test){if(!store.get('welcomed',false)||HASH0)return;const L=store.get('hello',{});if(L.d==d&&Date.now()-L.t<3*3600e3)return}
  if($('#wsheet')&&!$('#wsheet').hidden)return;if($('#psheet')&&!$('#psheet').hidden)return;const html=helloHTML();if(!html)return;
  let s=$('#hsheet');if(!s){s=document.createElement('div');s.id='hsheet';s.className='tsheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','hh');s.innerHTML='<div class="tsin win hello" id="hin"></div>';document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target.id=='hsheet')helloClose()})}
- $('#hin').innerHTML=html;s.hidden=false;store.set('hello',{d,t:Date.now()});requestAnimationFrame(()=>{const f=$('#hh');f&&f.focus&&f.focus({preventScroll:true})})}
+ $('#hin').innerHTML=html;s.hidden=false;stA('hello');store.set('hello',{d,t:Date.now()});requestAnimationFrame(()=>{const f=$('#hh');f&&f.focus&&f.focus({preventScroll:true})})}
 function helloClose(){const s=$('#hsheet');if(s)s.hidden=true}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#hsheet'))return;
  if(b.id=='hclose'){helloClose();return}
@@ -1099,7 +1112,7 @@ function drawerHTML(){const nm=drNameT!=null?drNameT:myName(),tw=(TOWERS.find(t=
  <details class="drhelp"><summary>Add the guide to your home screen</summary><p class="meta">${homeSteps()}</p><p class="meta">It opens full screen and works offline.</p></details>
  <footer class="drcred"><span class="cby">App made by</span><span class="cname">Mike <span class="cat">at</span></span><span class="sclogo" role="img" aria-label="SoComm"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#b4ff39" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path pathLength="100" d="M32 19 C28 12 18 11 12 15 C6 19 6 28 13 31 C9 33 9 43 15 47 C21 51 28 47 32 42"/><path pathLength="100" d="M32 19 C36 12 46 11 52 15 C58 19 58 28 51 31 C55 33 55 43 49 47 C43 51 36 47 32 42"/></g></svg><span>SOCOMM</span></span><span class="cver">Version ${esc(BUILD.startsWith('__')?'dev':BUILD.slice(0,7))}</span></footer>`}
 function drawerRender(){const el=$('#drin');if(!el||!drOpen)return;const ae=document.activeElement;if(ae&&ae.tagName=='INPUT'&&ae.closest('#drawer'))return;const sc=el.scrollTop;el.innerHTML=drawerHTML();el.scrollTop=sc}
-function drawerOpen(focusSel){let d=$('#drawer');if(!d){d=document.createElement('div');d.id='drawer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','drh');d.innerHTML='<div class="drbg" id="drbg"></div><div class="drp2" id="drin"></div>';document.body.appendChild(d)}
+function drawerOpen(focusSel){stA('menu');let d=$('#drawer');if(!d){d=document.createElement('div');d.id='drawer';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','drh');d.innerHTML='<div class="drbg" id="drbg"></div><div class="drp2" id="drin"></div>';document.body.appendChild(d)}
  drOpen=true;drNameT=null;d.hidden=false;drawerRender();requestAnimationFrame(()=>{d.classList.add('on');const f=(focusSel&&$(focusSel))||$('#drx');f&&f.focus({preventScroll:true});if(focusSel&&$(focusSel))$(focusSel).scrollIntoView({block:'center'})});document.documentElement.classList.add('drlock')}
 function drawerClose(){const d=$('#drawer');if(!d)return;drOpen=false;d.classList.remove('on');document.documentElement.classList.remove('drlock');setTimeout(()=>{if(!drOpen)d.hidden=true},260);const m=$('#menubtn');m&&m.focus({preventScroll:true})}
 function drGo(k){drawerClose();st.q='';$('#q').value='';st.now=st.map=st.favs=st.tabv=st.plan=false;
@@ -1147,7 +1160,7 @@ const LOG=store.get('log',[]);
 function logSave(){store.set('log',LOG)}
 function resortDate(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bahia_Banderas'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function dayLbl(d){const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
-function closeTab(){const sub=tabSub(),tip=tabTip();if(SH()){if(!TAB.items.length)return;const lk=nk();SEEN.add(lk);seenSave();syOp({['log/'+lk]:{who:SY.name||'',d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o||'',q:x.q,p:x.p,v:x.v}))}});TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending');return}LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending')}
+function closeTab(){if(TAB.items.length)stA('close');const sub=tabSub(),tip=tabTip();if(SH()){if(!TAB.items.length)return;const lk=nk();SEEN.add(lk);seenSave();syOp({['log/'+lk]:{who:SY.name||'',d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o||'',q:x.q,p:x.p,v:x.v}))}});TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending');return}LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,tot:sub+tip,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;tabSave();toast('Saved to trip spending')}
 function lbg(v){const r=DATA.find(x=>x.name==v);return r&&r.bg||''}
 function logHTML(){if(!LOG.length)return'';const days={};LOG.forEach((e,ix)=>(days[e.d]=days[e.d]||[]).push([e,ix]));const all=LOG.reduce((a,e)=>a+e.tot,0);
  return`<section class="sec"><h3>Trip spending</h3><div class="tl big tripall"><span>Trip total</span><span>${both(all)}</span></div>${Object.keys(days).sort().reverse().map(d=>{const es=days[d];const dt=es.reduce((a,[e])=>a+e.tot,0);return`<div class="day"><div class="tl dayh"><span>${dayLbl(d)}</span><span>${both(dt)}</span></div>${es.map(([e,ix])=>`<div class="lrow${HL.has(e.key)?' new':''}${lbg(e.v)?' art':''}"${lbg(e.v)?` style="--lbg:url(&quot;${lbg(e.v)}&quot;)"`:''}><span class="lv"><b>${esc(e.v)}</b>${(()=>{const meta=`${e.who?esc(e.who)+' · ':''}${e.t} · ${e.n} item${e.n==1?'':'s'}${e.tip?' · incl. spa tip '+one(e.tip):''}`;if(!e.it||!e.it.length)return`<small>${meta}</small>`;const multi=new Set(e.it.map(x=>x.v)).size>1;return`<details class="lit"><summary><small>${meta}</small></summary><ul>${e.it.map(x=>`<li><span>${x.q>1?x.q+' × ':''}${esc(x.n)}${x.o?' <i>('+esc(x.o)+')</i>':''}${multi?`<em>${esc(x.v)}</em>`:''}</span><span>${one(x.p*x.q)}</span></li>`).join('')}${e.tip?`<li class="tipl"><span>Spa tip (15%)</span><span>${one(e.tip)}</span></li>`:''}</ul></details>`})()}</span><span class="lt">${one(e.tot)}<small>${other(e.tot)}</small></span><button class="ldel${st.ldel==ix?' conf':''}" data-ldel="${ix}" aria-label="Remove ${esc(e.v)} from trip spending">${st.ldel==ix?'Remove':'×'}</button></div>`).join('')}</div>`}).join('')}</section>`}
@@ -1250,8 +1263,8 @@ function render(){
   const q=st.q.trim().toLowerCase();
   if(q){
     const hits=[];DATA.forEach(r=>r.menus.forEach(m=>m.sections.forEach(s=>s.items.forEach(i=>{const t=[i.name,i.desc,s.name,(i.options||[]).map(o=>o.name).join(' ')].join(' ').toLowerCase();if(t.includes(q))hits.push(item(i,`${r.name} · ${m.meal} · ${s.name}`))}))));
-    $('#main').innerHTML=`<div class="venue"><h2>${hits.length} match${hits.length==1?'':'es'}</h2><p class="meta">across all restaurants for “${esc(st.q)}”</p></div>`+(hits.length?`<div class="sec"><div class="items">${hits.join('')}</div></div>`:`<p class="empty">Nothing on any menu matches that.</p>`);return}
-  tabBar();
+    stView('search');$('#main').innerHTML=`<div class="venue"><h2>${hits.length} match${hits.length==1?'':'es'}</h2><p class="meta">across all restaurants for “${esc(st.q)}”</p></div>`+(hits.length?`<div class="sec"><div class="items">${hits.join('')}</div></div>`:`<p class="empty">Nothing on any menu matches that.</p>`);return}
+  tabBar();stView(st.tabv?'tab':st.now?'now':st.plan?'cal':st.favs?'favs':st.map?'map':DATA[st.v]?'v:'+DATA[st.v].key:'');
   if(st.tabv){renderTab();return}
   if(st.now){renderNow();return}
   if(st.plan){renderPlan();return}
@@ -1338,12 +1351,12 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   else if(b.id=='zin'||b.id=='zout'){zoomBy(b.id=='zin'?1.5:1/1.5);return}
   else if(b.id=='mcx'){$('#mc').hidden=true;document.querySelectorAll('.pin.sel').forEach(p=>p.classList.remove('sel'));return}
   else if(b.dataset.v!=null){st.map=false;st.v=+b.dataset.v;st.m=b.dataset.hm!=null?+b.dataset.hm:0;st.q='';$('#q').value='';scrollTo({top:$('.bar').offsetTop})}
-  else if(b.dataset.m!=null)st.m=+b.dataset.m;else if(b.id=='mxn')st.usd=false;else if(b.id=='usd')st.usd=true;else return;
+  else if(b.dataset.m!=null)st.m=+b.dataset.m;else if(b.id=='mxn'){st.usd=false;stA('cur')}else if(b.id=='usd'){st.usd=true;stA('cur')}else return;
   save();render()});
 document.addEventListener('change',e=>{if(e.target.id=='tower'){st.tower=e.target.value;store.set('tower',st.tower);render();return}if(e.target.id=='spot'){st.now=false;st.favs=false;st.map=false;st.tabv=false;st.plan=false;st.v=+e.target.value;st.m=0;st.q='';$('#q').value='';save();render();scrollTo({top:0});return}if(e.target.id=='rate'){const v=parseFloat(e.target.value);if(v>0){st.rate=Math.round(v*100)/100;store.set('ratemine',true);save();render()}}});
 document.addEventListener('input',e=>{if(e.target.id=='syname'){syNameT=e.target.value;syErr=''}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render();if(/^\s*(67|6\s*7|six\s*seven)\s*$/i.test(st.q))six7()});
-if(SH())syStart();if(GH())grStart();render();planBadge();setTimeout(()=>helloShow(false),900);sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
+stOpen();if(SH())syStart();if(GH())grStart();render();planBadge();setTimeout(()=>helloShow(false),900);sunLine();wxLoad();fxLoad();wxAuto();{const wx=$('#wx');if(wx){wx.addEventListener('click',()=>{stA('wx');wxNext();wxAuto()});wx.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();wxNext();wxAuto()}})}}goHash();addEventListener('hashchange',goHash);
 $('#tsheet').addEventListener('click',e=>{if(e.target.id=='tsheet')closeTowers()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#tsheet').hidden)closeTowers();if(e.key=='Enter'&&e.target.id=='sycode'){e.preventDefault();syJoinCode()}if(e.key=='Enter'&&e.target.id=='syname'&&SH()){e.preventDefault();$('#synamesave')&&$('#synamesave').click()}});
 if(!store.get('welcomed',false)&&!store.get('towerAsked',false)&&!location.hash&&!HASH0)setTimeout(wOpen,500);
