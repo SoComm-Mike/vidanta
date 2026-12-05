@@ -864,7 +864,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='729df8b3300e';let updShown=false,updLast=0;
+const BUILD='9a5655605578';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1009,7 +1009,7 @@ function pkOpen(o){PK=Object.assign({sc:'p',day:st.pday||defDay(),slot:'d',time:
 function pkClose(){const s=$('#psheet');if(s)s.hidden=true;PK=null}
 function pkRender(){const el=$('#pkin');if(!el||!PK)return;const K=KIDX(),r=DATA[K[PK.v]];const t=PK.time?tmin(PK.time):(SLOTS.find(s=>s[0]==PK.slot)||[])[2];const op=PK.day?openAt(r,PK.day,t):null;
  const warn=op===false?`<p class="jerr">Heads up: ${esc(r.name)} isn't open then. Hours on ${esc(dayShort(PK.day))}: ${esc(hoursOn(r,wdOf(PK.day)))}.</p>`:'';
- el.innerHTML=`<h2 id="pkh">${PK.k?'Move or edit':'Add to calendar'}</h2><p class="meta"><b>${esc(r?r.name:'')}</b>${PK.n?' · '+esc(PK.n):''}</p>
+ el.innerHTML=`<h2 id="pkh">${PK.k?'Change the day or time':'Add to calendar'}</h2><p class="meta"><b>${esc(r?r.name:'')}</b>${PK.n?' · '+esc(PK.n):''}</p>
  ${GH()?`<h3>Who sees it</h3><div class="chips2"><button data-pksc="p" aria-pressed="${PK.sc=='p'}">${SH()?'Just us':'Just me'}</button><button data-pksc="g" aria-pressed="${PK.sc=='g'}">Whole group</button></div>`:''}
  <h3>Day</h3><div class="chips2">${tripDays().map(d=>`<button data-pkday="${d}" aria-pressed="${PK.day==d}">${esc(dayShort(d))}</button>`).join('')}<button data-pkday="" aria-pressed="${!PK.day}">Not sure when</button></div>
  ${PK.day?`<h3>When</h3><div class="chips2">${SLOTS.map(([c,l])=>`<button data-pkslot="${c}" aria-pressed="${PK.slot==c}">${l}</button>`).join('')}</div><label class="jlbl first" for="pktime" style="margin-top:12px">Time (optional)</label><div class="jrow"><input id="pktime" type="time" value="${esc(PK.time)}"></div>`:''}
@@ -1037,8 +1037,8 @@ function renderPlan(){const K=KIDX(),days=tripDays();if(st.pday==null)st.pday=de
   const info=[x.day&&r.hours&&r.hours.length?'Open '+esc(hoursOn(r,wd)):'',r.dress?esc(r.dress):'',r.reserve?esc(r.reserve):''].filter(Boolean).join(' · ');
   return`<div class="pi${PHL.has(x.k)?' new':''}${x.res?' res':''}">${x.time?`<div class="ptime">${fm(tmin(x.time))}</div>`:''}<div class="pmain"><button class="pv" data-v="${K[x.v]}">${esc(r.name)}</button>${x.n?`<span class="pdish">${esc(x.n)}</span>`:''}
    ${meta?`<small>${meta}</small>`:''}${x.note?`<small class="pnote">“${esc(x.note)}”</small>`:''}${info?`<small>${info}</small>`:''}${op===false?`<small class="pwarn">Not open at this time</small>`:''}
-   <div class="pact"><button data-pvote="${x.sc}|${x.k}" aria-pressed="${mine}">👍${vn?' '+vn:''}</button><button data-pres="${x.sc}|${x.k}" aria-pressed="${!!x.res}">${x.res?'Reserved ✓':'Mark reserved'}</button><button data-pmove="${x.sc}|${x.k}">Move</button><button data-pdel="${x.sc}|${x.k}" class="pdl">${st.pdel==x.k?'Tap again':'Remove'}</button></div></div></div>`};
- if(d===''){h+=`<section class="sec"><h3>Not sure when</h3>${items.length?`<div class="plist">${items.map(card).join('')}</div>`:`<p class="empty">Ideas without a day go here. Tap <b>Move</b> on any of them to pick a day.</p>`}</section>`}
+   <div class="pact"><button data-pvote="${x.sc}|${x.k}" aria-pressed="${mine}">👍${vn?' '+vn:''}</button><button data-pres="${x.sc}|${x.k}" aria-pressed="${!!x.res}">${x.res?'Reserved ✓':'Mark reserved'}</button><button data-pmove="${x.sc}|${x.k}">Change</button><button data-pdel="${x.sc}|${x.k}" class="pdl">${st.pdel==x.k?'Tap again':'Remove'}</button></div></div></div>`};
+ if(d===''){h+=`<section class="sec"><h3>Not sure when</h3>${items.length?`<div class="plist">${items.map(card).join('')}</div>`:`<p class="empty">Ideas without a day go here. Tap <b>Change</b> on any of them to pick a day.</p>`}</section>`}
  else{const[y,m,dd]=d.split('-').map(Number);let ss='';try{const[,S]=sunRS(y,m,dd);ss=fm(minBB(S))}catch(e){}
   if(!items.length)h+=`<p class="empty">Nothing planned for ${esc(dayLbl(d))} yet. Tap the <b>calendar +</b> on any restaurant or dish to add it.</p>`;
   SLOTS.forEach(([c,l])=>{const its=items.filter(x=>(x.slot||'o')==c);if(!its.length)return;h+=`<section class="sec"><h3>${l}${c=='d'&&ss?` <small class="psun">sunset ${ss}</small>`:''}</h3><div class="plist">${its.map(card).join('')}</div></section>`})}
