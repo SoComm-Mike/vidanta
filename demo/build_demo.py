@@ -83,20 +83,20 @@ def lg(dd,tm,items):
     return{"_d":dd,"t":tm,"v":v,"n":sum(x['q'] for x in items),"sub":sub,"tip":0,"tot":sub,"it":[{k:x[k] for k in('n','o','q','p','v')} for x in items]}
 LOGS=[lg(-1,'9:10am',[ti('cafe-brisa','Chilaquiles Verdes'),ti('cafe-brisa','Café de Olla',2)]),lg(-1,'8:40pm',[ti('el-muelle','Al Pastor',4),ti('el-muelle','Gobernador',2),ti('el-muelle','Michelada',2)])]
 def pl(dd,v,slot,time,who='',n='',note='',res=False):return{"_d":dd,"v":v,"slot":slot,"time":time,"who":who,"n":n,"note":note,"res":res,"fid":""}
-GROUP=[pl(0,'atardecer','x','17:30','Ana','6','Sunset drinks'),pl(0,'marea','d','19:30','Diego','8',"Ana's birthday dinner",True),pl(1,'brisa-links','o','08:10','Sam','4','Meet at the Pro Shop',True),
+GROUP=[dict(pl(0,'atardecer','x','17:30','Ana','6','Sunset drinks'),votes={'d-ana':'Ana','d-sam':'Sam'}),dict(pl(0,'marea','d','19:30','Diego','8',"Ana's birthday dinner",True),votes={'d-diego':'Diego','d-ana':'Ana','d-sam':'Sam','d-luis':'Luis'}),pl(1,'brisa-links','o','08:10','Sam','4','Meet at the Pro Shop',True),
  pl(1,'noche-de-fuego','o','20:30','Ana','6','',True),pl(2,'fuego','d','19:00','Diego','10'),pl(3,'la-palapa','l','13:00','Sam','','Pool day')]
 MINE=[pl(0,'cafe-brisa','b','08:30'),pl(1,'spa-brisa','o','15:00','','2','Couples massage',True),pl(2,'el-muelle','l','13:30')]
 seed=json.dumps({"tab":TABS,"log":LOGS,"group":GROUP,"mine":MINE},ensure_ascii=False)
 DS='''
 function demoDay(n){const t=Date.parse(resortDate());return new Date(t+n*864e5).toISOString().slice(0,10)}
 function demoReset(){try{Object.keys(localStorage).filter(k=>k.startsWith('brisa.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
-function demoSeed(){if(store.get('seeded',0)==2)return;const S=__SEED__;
+function demoSeed(){if(store.get('seeded',0)==3)return;const S=__SEED__;
  TAB.items=S.tab.map(x=>Object.assign({},x));tabSave();
  S.log.forEach(e=>{const c=Object.assign({},e);c.d=demoDay(e._d);delete c._d;LOG.push(c)});logSave();
  const mk=(x,i,did)=>{const c=Object.assign({},x,{day:demoDay(x._d),did,ts:Date.now()-i*6e5});delete c._d;return c};
  const gp={};S.group.forEach((x,i)=>gp['demo-g'+i]=mk(x,i,'demo-'+x.who));GSV={plan:gp};store.set('grsv',GSV);
  const mp={};S.mine.forEach((x,i)=>mp['demo-m'+i]=mk(x,i,DID));store.set('planl',mp);
- store.set('credit',{a:400,c:'USD'});store.set('welcomed',true);store.set('towerAsked',true);store.set('seeded',2)}
+ store.set('credit',{a:400,c:'USD'});store.set('welcomed',true);store.set('towerAsked',true);store.set('seeded',3)}
 '''.replace('__SEED__',seed)
 R("if(SH())syStart();if(GH())grStart();render();",DS+"demoSeed();if(SH())syStart();if(GH())grStart();render();")
 R("const TRIP=['2026-12-06','2026-12-13'];","const TRIP=(()=>{const t=Date.parse(resortDate());const f=x=>new Date(t+x*864e5).toISOString().slice(0,10);return[f(-1),f(5)]})();")

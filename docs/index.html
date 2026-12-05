@@ -459,6 +459,7 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .crbar{height:10px;border-radius:5px;background:var(--sand);overflow:hidden;margin:6px 0 10px}.crbar span{display:block;height:100%;border-radius:5px;background:light-dark(var(--sea),#7fd3cf)}.crbar.over span{background:#c0392b}
 .crwarn{color:light-dark(#b23a1e,#ff9d7a)}
 #asheet{z-index:100}
+.pwho{display:block;margin-top:6px;color:var(--mute)}.pwho b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -864,7 +865,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='9a5655605578';let updShown=false,updLast=0;
+const BUILD='b42c442af9ba';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -992,10 +993,14 @@ let plRaf=0;function planRefresh(){planBadge();if(plRaf)return;plRaf=requestAnim
 let PSEEN=new Set(store.get('pseen',[])||[]);const PTOLD=new Set(),PHL=new Set();
 function pseenSave(){store.set('pseen',[...PSEEN].slice(-800))}
 function planUnseen(){return planItems().filter(x=>x.did!==DID&&!PSEEN.has(x.k))}
+let PCH=store.get('pchg',null);function pchSave(){store.set('pchg',PCH)}
 function planNewCheck(sc){const code=sc=='g'?GR&&GR.code:SY&&SY.code;if(!code)return;const init=store.get('pinit',{});const items=planItems().filter(x=>x.sc==sc);
+ const first=!PCH;if(first)PCH={};const chs=items.filter(x=>x.cht&&x.chd!==DID&&x.cht>(PCH[x.k]||0));chs.forEach(x=>PCH[x.k]=x.cht);if(chs.length)pchSave();
  if(init[sc]!==code){items.forEach(x=>PSEEN.add(x.k));init[sc]=code;store.set('pinit',init);pseenSave();return}
- const fresh=items.filter(x=>x.did!==DID&&!PSEEN.has(x.k)&&!PTOLD.has(x.k));if(!fresh.length)return;fresh.forEach(x=>PTOLD.add(x.k));
- const K=KIDX(),x=fresh[0],nm=x=>(DATA[K[x.v]]||{}).name||'a spot',when=x=>!x.day?'sometime':x.time?`${dayShort(x.day)} at ${fm(tmin(x.time))}`:x.slot&&x.slot!='o'?`${dayShort(x.day)} ${SLOTS.find(s=>s[0]==x.slot)[1].toLowerCase()}`:dayShort(x.day);
+ const fresh=items.filter(x=>x.did!==DID&&!PSEEN.has(x.k)&&!PTOLD.has(x.k));fresh.forEach(x=>PTOLD.add(x.k));
+ const changed=first?[]:chs.filter(x=>!fresh.includes(x));if(!fresh.length&&!changed.length)return;
+ const K=KIDX(),x=fresh[0]||changed[0],nm=x=>(DATA[K[x.v]]||{}).name||'a spot',when=x=>!x.day?'sometime':x.time?`${dayShort(x.day)} at ${fm(tmin(x.time))}`:x.slot&&x.slot!='o'?`${dayShort(x.day)} ${SLOTS.find(s=>s[0]==x.slot)[1].toLowerCase()}`:dayShort(x.day);
+ if(!fresh.length){changed.forEach(c=>PHL.add(c.k));notify({icon:'🔁',title:changed.length==1?`${x.chg||'Someone'} changed a ${sc=='g'?'group ':''}plan`:`${changed.length} plans changed`,body:changed.length==1?`${sc=='g'?'<span class="gtag">Group</span> ':''}${esc(nm(x))}${x.n?' · '+esc(x.n):''} · now ${esc(when(x))}`:'Tap See it to look',btn:'See it',act:()=>{st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=x.day||'';render();scrollTo({top:barTop()})}});return}
  notify({icon:'📅',title:fresh.length==1?`${x.who||'Someone'} added to the ${sc=='g'?'group ':''}calendar`:`${fresh.length} new calendar items`,body:fresh.length==1?`${sc=='g'?'<span class="gtag">Group</span> ':''}${esc(nm(x))}${x.n?' · '+esc(x.n):''} · ${esc(when(x))}`:'Tap See it to look',btn:'See it',act:()=>{st.plan=true;st.now=st.map=st.favs=st.tabv=false;st.pday=x.day||'';render();scrollTo({top:barTop()})}})}
 function planBadge(){const b=$('#plnn');if(!b)return;const n=planUnseen().length;b.textContent=n||'';const pb=$('#planbtn');if(pb){pb.setAttribute('aria-pressed',!!st.plan);pb.setAttribute('aria-label',`Trip calendar${n?', '+n+' new':''}`)}}
 
@@ -1019,7 +1024,7 @@ function pkRender(){const el=$('#pkin');if(!el||!PK)return;const K=KIDX(),r=DATA
 function pkSave(){stA(PK&&PK.sc=='g'?'calG':'calAdd');const nmI=$('#pkname');if(nmI&&nmI.value.trim())store.set('myname',nmI.value.trim().slice(0,20));
  PK.note=($('#pknote')||{}).value||'';PK.time=($('#pktime')||{}).value||'';
  const base={v:PK.v,fid:PK.fid||'',n:PK.n||'',day:PK.day||'',slot:PK.day?PK.slot:'',time:PK.day?PK.time:'',note:PK.note.trim().slice(0,80)};
- if(PK.k&&PK.osc==PK.sc){const u={};Object.entries(base).forEach(([f,x])=>u[`plan/${PK.k}/${f}`]=x);planOp(PK.sc,u)}
+ if(PK.k&&PK.osc==PK.sc){const u={};Object.entries(base).forEach(([f,x])=>u[`plan/${PK.k}/${f}`]=x);Object.assign(u,{[`plan/${PK.k}/chg`]:myName()||'Someone',[`plan/${PK.k}/chd`]:DID,[`plan/${PK.k}/cht`]:Date.now()});PCH[PK.k]=u[`plan/${PK.k}/cht`];pchSave();planOp(PK.sc,u)}
  else{const k=nk(),old=PK.k?planItems().find(x=>x.k==PK.k&&x.sc==PK.osc):null;const item=Object.assign({who:myName(),did:DID,res:old?!!old.res:false,ts:Date.now()},old?{votes:old.votes||null,who:old.who,did:old.did}:{},base);
   Object.keys(item).forEach(f=>item[f]==null&&delete item[f]);PSEEN.add(k);pseenSave();if(PK.k)planOp(PK.osc,{[`plan/${PK.k}`]:null});planOp(PK.sc,{[`plan/${k}`]:item})}
  const d=PK.day;toast(PK.k?'Plan updated':`Added for ${dayShort(d)}${d?' '+SLOTS.find(s=>s[0]==PK.slot)[1].toLowerCase():''}`);pkClose();if(st.plan){st.pday=d||'';render()}}
@@ -1033,11 +1038,12 @@ function renderPlan(){const K=KIDX(),days=tripDays();if(st.pday==null)st.pday=de
  <div class="pdays">${days.map(x=>`<button data-pday="${x}" aria-pressed="${d==x}"${x==resortDate()?' class="today"':''} aria-label="${esc(dayLbl(x))}${lbl(x)?', '+lbl(x):''}"><span class="dw">${esc(dayLbl(x).split(', ')[0])}</span><span class="dn">${+x.slice(8)}</span>${bdg(x)}</button>`).join('')}<button data-pday="" aria-pressed="${d===''}" aria-label="Not sure when${lbl('')?', '+lbl(''):''}"><span class="dw">Not sure</span><span class="dn">?</span>${bdg('')}</button></div>${GH()?`<p class="pkey"><span><i></i>Your plans</span><span><i class="g"></i>Group events</span></p>`:''}`;
  const items=all.filter(x=>(x.day||'')==d).sort((a,b)=>(tmin(a.time)??9999)-(tmin(b.time)??9999)||String(a.ts).localeCompare(String(b.ts)));
  const card=x=>{const r=DATA[K[x.v]];if(!r)return'';const vn=Object.keys(x.votes||{}).length,mine=!!(x.votes&&x.votes[DID]),wd=x.day?wdOf(x.day):null,t=x.time?tmin(x.time):(SLOTS.find(s=>s[0]==x.slot)||[])[2],op=x.day?openAt(r,x.day,t):null;
-  const meta=[x.sc=='g'?'<span class="gtag">Group</span>':'',x.who?'Added by '+esc(x.who):''].filter(Boolean).join(' ');
+  const meta=[x.sc=='g'?'<span class="gtag">Group</span>':'',x.who?'Added by '+esc(x.who):'',x.chg?`${x.who?'· ':''}Changed by ${x.chd==DID?'you':esc(x.chg)}`:''].filter(Boolean).join(' ');
+  const vnames=Object.entries(x.votes||{}).map(([d,n])=>d==DID?'You':(typeof n=='string'&&n?n:'Someone')).sort((a,b)=>(a=='You')-(b=='You')||a.localeCompare(b));
   const info=[x.day&&r.hours&&r.hours.length?'Open '+esc(hoursOn(r,wd)):'',r.dress?esc(r.dress):'',r.reserve?esc(r.reserve):''].filter(Boolean).join(' · ');
   return`<div class="pi${PHL.has(x.k)?' new':''}${x.res?' res':''}">${x.time?`<div class="ptime">${fm(tmin(x.time))}</div>`:''}<div class="pmain"><button class="pv" data-v="${K[x.v]}">${esc(r.name)}</button>${x.n?`<span class="pdish">${esc(x.n)}</span>`:''}
    ${meta?`<small>${meta}</small>`:''}${x.note?`<small class="pnote">“${esc(x.note)}”</small>`:''}${info?`<small>${info}</small>`:''}${op===false?`<small class="pwarn">Not open at this time</small>`:''}
-   <div class="pact"><button data-pvote="${x.sc}|${x.k}" aria-pressed="${mine}">👍${vn?' '+vn:''}</button><button data-pres="${x.sc}|${x.k}" aria-pressed="${!!x.res}">${x.res?'Reserved ✓':'Mark reserved'}</button><button data-pmove="${x.sc}|${x.k}">Change</button><button data-pdel="${x.sc}|${x.k}" class="pdl">${st.pdel==x.k?'Tap again':'Remove'}</button></div></div></div>`};
+   <div class="pact"><button data-pvote="${x.sc}|${x.k}" aria-pressed="${mine}" aria-label="${mine?'You are in. Tap to drop out':'Count me in'}${vn?', '+vn+' in':''}">👍${vn?' '+vn:''}</button><button data-pres="${x.sc}|${x.k}" aria-pressed="${!!x.res}">${x.res?'Reserved ✓':'Mark reserved'}</button><button data-pmove="${x.sc}|${x.k}">Change</button><button data-pdel="${x.sc}|${x.k}" class="pdl">${st.pdel==x.k?'Tap again':'Remove'}</button></div>${vnames.length?`<small class="pwho"><b>In:</b> ${vnames.map(esc).join(', ')}</small>`:''}</div></div>`};
  if(d===''){h+=`<section class="sec"><h3>Not sure when</h3>${items.length?`<div class="plist">${items.map(card).join('')}</div>`:`<p class="empty">Ideas without a day go here. Tap <b>Change</b> on any of them to pick a day.</p>`}</section>`}
  else{const[y,m,dd]=d.split('-').map(Number);let ss='';try{const[,S]=sunRS(y,m,dd);ss=fm(minBB(S))}catch(e){}
   if(!items.length)h+=`<p class="empty">Nothing planned for ${esc(dayLbl(d))} yet. Tap the <b>calendar +</b> on any restaurant or dish to add it.</p>`;
