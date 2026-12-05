@@ -53,7 +53,8 @@ t=re.sub(r"const TOWERS=\[\['P','Grand Luxxe Punta'\].*?\]\];\n","",t,count=1,fl
 R("function towerName(){","const TOWERS=[['1','Brisa Tower 1'],['2','Brisa Tower 2'],['3','Brisa Tower 3'],['V','Garden Villas']];\nfunction towerName(){")
 R("tower:store.get('tower','')","tower:store.get('tower','2')")
 R('alt="Illustrated map of Vidanta Nuevo Vallarta"','alt="Illustrated map of the Casa Brisa demo resort"')
-R("function xmasOn(){","function xmasOn(){return /[?&]xmas=1/.test(location.search);")
+R("function xmasOn(){","function xmasOn(){return false;")
+R("function nightSVG(){","function nightSVG(){return'';")  # the night lights sit on the Vidanta photo's palms; the demo header has none
 R("Tickets are sold by Cirque du Soleil. Prices and times change, so check the ticket page for your dates.","Prices and times change, so check before you go.")
 
 # --- demo mode: nothing syncs, group items live on this phone ---
