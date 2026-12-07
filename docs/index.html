@@ -460,6 +460,16 @@ main{max-width:1000px;margin:auto;padding:22px max(5vw,16px) 60px}
 .crwarn{color:light-dark(#b23a1e,#ff9d7a)}
 #asheet{z-index:100}
 .pwho{display:block;margin-top:6px;color:var(--mute)}.pwho b{color:var(--ink);font-weight:600}
+#tabbar .tbm{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:54px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#tabbar>.tv{flex:none;min-height:44px;padding:0 0 0 10px;border:0;border-left:1px solid rgba(255,255,255,.3);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+#tabbar .chev{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-left:auto;transition:transform .2s}#tabbar .tbm[aria-expanded=true] .chev{transform:rotate(180deg)}
+#tpeek{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 74px);max-width:560px;margin:auto;z-index:41;max-height:min(55vh,440px);overflow:auto;padding:12px 16px 14px;border-radius:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+#tpeek ul{list-style:none;margin:0;padding:0}#tpeek li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+#tpeek .pn{font-weight:600;font-size:15px}#tpeek .pn small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}#tpeek li b{min-width:64px;text-align:right}
+#tpeek .ptot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 12px;font-size:16px}#tpeek .pfull{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#tabbar .chev{transition:none}}
+.svl{display:grid;gap:8px}.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.sv b{display:block;font-size:16px}.sv small{display:block;color:var(--mute);font-size:13px}
+.sd{flex:none;font:600 12px Inter,sans-serif;padding:3px 8px;border-radius:999px;white-space:nowrap}.sgrp h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 </style>
 </head>
 <body>
@@ -774,7 +784,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.tep!=null){const t=TAB.items[+b.dataset.tep];if(t)asOpen({mode:'price',ix:+b.dataset.tep,n:t.n,orig:t.c?null:(t.op!=null?t.op:t.p),amt:asShow(t.p)});return}
  if(b.id=='tabchg'){asOpen({mode:'charge',v:'',ph:'Taxi, tour, gift shop'});return}
  if(b.dataset.addchg){const r=DATA.find(x=>x.key==b.dataset.addchg);if(!r)return;const g=cat(r)=='golf';asOpen({mode:'charge',v:r.name,n:g?'Green fee':'',q:g?1:2,opts:r.experiences||null,ph:g?'Green fee, cart, lesson':'Tickets'});return}
- if(b.dataset.xt!=null){const x=b.dataset.xt;if(x=='c'){asOpen({mode:'tip',amt:TAB.xt&&TAB.xt.k=='a'?asShow(TAB.xt.v):''});return}TAB.xt=x=='0'?null:{k:'p',v:+x};tabSave();render();return}
+ if(b.dataset.xt!=null){const x=b.dataset.xt;if(x=='c'){AS={cur:'USD'};asOpen({mode:'tip',cur:'USD',amt:TAB.xt&&TAB.xt.k=='a'?asShow(TAB.xt.v):''});return}TAB.xt=x=='0'?null:{k:'p',v:+x};tabSave();render();return}
 });
 document.addEventListener('input',e=>{if(AS&&e.target.id=='asa'){AS.amt=e.target.value;const c=$('#asconv');if(c)c.textContent=asConv()}});
 document.addEventListener('keydown',e=>{if(!AS)return;if(e.key=='Escape')asClose();else if(e.key=='Enter'&&e.target.closest&&e.target.closest('#asin')&&e.target.tagName=='INPUT'){e.preventDefault();asSave()}});
@@ -788,8 +798,19 @@ const usd=n=>{const v=n/st.rate;return'$'+(v<100?v.toFixed(2):Math.round(v).toLo
 const one=n=>st.usd?usd(n):fmt(n);                       // the selected currency, short
 const other=n=>st.usd?`${fmt(n)} MXN`:`≈ ${usd(n)} USD`;  // the other currency, for the line underneath
 function both(n){return st.usd?`${usd(n)} USD <small>${fmt(n)} MXN</small>`:`${fmt(n)} MXN <small>≈ ${usd(n)} USD</small>`}
-function tabBar(){let b=$('#tabbar');const c=tabCount(),un=SH()?syUnseen():[],nb=un.length?`<span class="newb">${un.length} new${new Set(un.map(e=>e.who)).size==1&&un[0].who?'<span class="nw"> from '+esc(un[0].who)+'</span>':''}</span>`:'';if(!b){b=document.createElement('button');b.id='tabbar';b.dataset.tabv='1';document.body.appendChild(b)}
- const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c&&lg)b.innerHTML=`<span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${one(LOG.reduce((a,e)=>a+e.tot,0))}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span></span>${nb}<span class="tv">View ›</span>`;if(c)b.innerHTML=`<span class="tc">${c}</span><span>Tab <b>${one(tabTot())}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span> <small>${other(tabTot())}</small></span>${nb}<span class="tv">View ›</span>`}
+function tabBar(){let b=$('#tabbar');const c=tabCount(),un=SH()?syUnseen():[],nb=un.length?`<span class="newb">${un.length} new${new Set(un.map(e=>e.who)).size==1&&un[0].who?'<span class="nw"> from '+esc(un[0].who)+'</span>':''}</span>`:'';if(!b){b=document.createElement('div');b.id='tabbar';document.body.appendChild(b)}
+ const lg=LOG.length;b.hidden=(!c&&!lg)||st.tabv;document.body.classList.toggle('hastab',(!!c||!!lg)&&!st.tabv);if(!c||b.hidden)st.peek=false;
+ if(!c&&lg)b.innerHTML=`<button class="tbm" data-tabv="1"><span class="coin" aria-hidden="true">$</span><span>Trip spending <b>${one(LOG.reduce((a,e)=>a+e.tot,0))}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span></span>${nb}<span class="tv">View ›</span></button>`;
+ if(c)b.innerHTML=`<button class="tbm" id="tbpeek" aria-expanded="${!!st.peek}" aria-controls="tpeek" aria-label="${st.peek?'Hide':'Show'} what's on your tab"><span class="tc">${c}</span><span>Tab <b>${one(tabTot())}</b> <span class="ccy">${st.usd?'USD':'MXN'}</span> <small>${other(tabTot())}</small></span>${nb}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button class="tv" data-tabv="1">View ›</button>`;
+ peekRender()}
+// Quick look at the tab without leaving the menu
+function peekRender(){let p=$('#tpeek');if(!p){p=document.createElement('div');p.id='tpeek';p.setAttribute('role','region');p.setAttribute('aria-label','Your tab');document.body.appendChild(p)}
+ p.hidden=!st.peek;if(!st.peek){p.innerHTML='';return}
+ p.innerHTML=`<ul>${TAB.items.map((t,ix)=>`<li><span class="pn">${esc(t.n)}${t.o?` <small>${esc(t.o)}</small>`:''}<small>${esc(t.v)}</small></span><span class="qty"><button data-tq="${ix}" data-d="-1" aria-label="One less ${esc(t.n)}">−</button><span>${t.q}</span><button data-tq="${ix}" data-d="1" aria-label="One more ${esc(t.n)}">+</button></span><b>${one(t.p*t.q)}</b></li>`).join('')}</ul>
+ <div class="ptot"><span>Total${tabTip()||tabXtip()?' with tip':''}</span><b>${both(tabTot())}</b></div><button class="pfull" data-tabv="1">Open full tab ›</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');
+ if(b&&b.id=='tbpeek'){st.peek=!st.peek;tabBar();return}
+ if(st.peek&&!e.target.closest('#tpeek')&&!e.target.closest('#tabbar')){st.peek=false;tabBar()}});
 // Where the sticky bar sits before it sticks: right under the header. (Its offsetTop moves once it sticks.)
 function barTop(){const h=$('.hero');return h?h.offsetTop+h.offsetHeight:0}
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',ms||1600)}
@@ -865,7 +886,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='b42c442af9ba';let updShown=false,updLast=0;
+const BUILD='ca6f53a48bc2';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1344,8 +1365,13 @@ function render(){
   chips();fitSeg();$('#mxn').setAttribute('aria-pressed',!st.usd);$('#usd').setAttribute('aria-pressed',st.usd);
   const q=st.q.trim().toLowerCase();
   if(q){
-    const hits=[];DATA.forEach(r=>r.menus.forEach(m=>m.sections.forEach(s=>s.items.forEach(i=>{const t=[i.name,i.desc,s.name,(i.options||[]).map(o=>o.name).join(' ')].join(' ').toLowerCase();if(t.includes(q))hits.push(item(i,`${r.name} · ${m.meal} · ${s.name}`))}))));
-    stView('search');$('#main').innerHTML=`<div class="venue"><h2>${hits.length} match${hits.length==1?'':'es'}</h2><p class="meta">across all restaurants for “${esc(st.q)}”</p></div>`+(hits.length?`<div class="sec"><div class="items">${hits.join('')}</div></div>`:`<p class="empty">Nothing on any menu matches that.</p>`);return}
+    // closest first when we know where you're staying, otherwise A to Z
+    const order=DATA.map((r,ix)=>({r,ix,d:distOf(r)})).sort((a,b)=>(a.d==null)-(b.d==null)||(a.d??0)-(b.d??0)||a.r.name.localeCompare(b.r.name));
+    const near=order.some(o=>o.d!=null);
+    const vh=order.filter(({r})=>[r.name,r.short,r.sub,(r.info||'').split('\n')[0],{fine:'fine dining',bar:'bar drinks',spa:'spa massage',golf:'golf',show:'show'}[cat(r)]||'restaurant'].join(' ').toLowerCase().includes(q));
+    let n=0;const groups=order.map(({r,d})=>{const hs=[];r.menus.forEach(m=>m.sections.forEach(s=>s.items.forEach(i=>{const t=[i.name,i.desc,s.name,(i.options||[]).map(o=>o.name).join(' ')].join(' ').toLowerCase();if(t.includes(q))hs.push(item(i,`${m.meal} · ${s.name}`))})));n+=hs.length;return hs.length?`<section class="sec sgrp"><h3>${esc(r.name)}${d!=null?` <span class="sd ${distCls(d)}">${distLbl(d)}</span>`:''}</h3><div class="items">${hs.join('')}</div></section>`:''}).join('');
+    const vc=vh.length?`<section class="sec"><h3>Places</h3><div class="svl">${vh.map(({r,ix,d})=>`<button class="sv" data-v="${ix}"><span><b>${esc(r.name)}</b><small>${esc(r.sub||(r.info||'').split('\n')[0]||'')}</small></span>${d!=null?`<span class="sd ${distCls(d)}">${distLbl(d)}</span>`:''}</button>`).join('')}</div></section>`:'';
+    stView('search');$('#main').innerHTML=`<div class="venue"><h2>${vh.length+n} match${vh.length+n==1?'':'es'}</h2><p class="meta">for “${esc(st.q)}”${near?' · closest first':''}${!near?' · pick where you’re staying in the menu to sort by distance':''}</p></div>`+vc+(n?groups:'')+(!n&&!vh.length?`<p class="empty">No place or menu item matches that.</p>`:'');return}
   tabBar();stView(st.tabv?'tab':st.now?'now':st.plan?'cal':st.favs?'favs':st.map?'map':DATA[st.v]?'v:'+DATA[st.v].key:'');
   if(st.tabv){renderTab();return}
   if(st.now){renderNow();return}
