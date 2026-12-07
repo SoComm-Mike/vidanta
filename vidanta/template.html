@@ -807,7 +807,7 @@ function renderTab(){if(SH())sySeenAll();const sub=tabSub(),ss=spaSub(),tip=tabT
  <div class="tl big"><span>Total</span><span>${both(tot)}</span></div>
  <div class="tl"><span>Split between</span><span class="qty"><button data-ppl="-1" aria-label="Fewer people">−</button><span>${TAB.ppl} ${TAB.ppl==1?'person':'people'}</span><button data-ppl="1" aria-label="More people">+</button></span></div>
  ${TAB.ppl>1?`<div class="tl big"><span>Each person</span><span>${both(tot/TAB.ppl)}</span></div>`:''}
- <p class="note">Dollar amounts use ${st.rate} pesos per dollar, ${fxNote()}</p>
+ <p class="note">Dollar amounts use ${st.rate.toFixed(2)} pesos per dollar, ${fxNote()}</p>
  <div class="tabact"><button class="close" id="tabclose">Done, add to trip</button><button class="clr" id="tabclr">${st.clr?'Tap again to clear':'Clear tab'}</button></div><p class="note">Saves this meal to trip spending and starts a fresh tab.</p></section>`+creditHTML()+logHTML()+syLink();
  $('#main').innerHTML=h;check67([tot,Math.round(tot/st.rate),tot/TAB.ppl,Math.round(tot/TAB.ppl/st.rate),sub,Math.round(sub/st.rate),LOG.reduce((a,e)=>a+e.tot,0)])}
 
@@ -922,14 +922,18 @@ function sySeenAll(){const u=syUnseen();if(!u.length)return;u.forEach(e=>{HL.add
 // ===== Daily exchange rate: Frankfurter (backup: open.er-api.com). A rate the person types always wins. =====
 let FX=store.get('fx',null),fxTried=0;
 if(store.get('ratemine',null)==null)store.set('ratemine',store.get('rate',19)!=19);
-if(!store.get('ratemine',false)&&FX&&FX.r)st.rate=FX.r;
+// Vidanta restaurants settle checks in dollars at their own rate (855 MXN = $46.72 on Dec 6), so that's the trip default.
+const CHECK_RATE=18.30;
+if(!store.get('ratemine',false))st.rate=CHECK_RATE||(FX&&FX.r)||st.rate;
 const fxMine=()=>store.get('ratemine',false);
+const fxBase=()=>CHECK_RATE||(FX&&FX.r)||null;
 function fxApply(r,d,src){r=Math.round(r*100)/100;if(!(r>5&&r<60))return;FX={r,t:Date.now(),d,src};store.set('fx',FX);
- if(!fxMine()&&r!==st.rate){st.rate=r;save();if(document.activeElement?.id!=='rate')render()}}
+ if(!fxMine()&&!CHECK_RATE&&r!==st.rate){st.rate=r;save();if(document.activeElement?.id!=='rate')render()}}
 async function fxLoad(force){if(fxMine()&&!force)return;if(!force&&FX&&Date.now()-FX.t<6*3600e3)return;if(Date.now()-fxTried<10*60e3&&!force)return;fxTried=Date.now();
  try{const r=await fetch('https://api.frankfurter.dev/v2/rate/usd/mxn',{cache:'no-store'});const j=await r.json();if(j&&j.rate)return fxApply(+j.rate,j.date||'','Frankfurter')}catch(e){}
  try{const r=await fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const j=await r.json();if(j&&j.rates&&j.rates.MXN)return fxApply(+j.rates.MXN,(j.time_last_update_utc?new Date(j.time_last_update_utc).toISOString().slice(0,10):''),'ExchangeRate-API')}catch(e){}}
-function fxNote(){if(fxMine())return`your own rate.${FX&&FX.r&&FX.r!==st.rate?` <button class="golink fxr" id="fxreset">Use the market rate (${FX.r})</button>`:''}`;
+function fxNote(){if(fxMine())return`your own rate.${fxBase()&&fxBase()!==st.rate?` <button class="golink fxr" id="fxreset">Use the ${CHECK_RATE?'Vidanta check':'market'} rate (${fxBase().toFixed(2)})</button>`:''}`;
+ if(CHECK_RATE)return`the Vidanta check rate, what restaurants use when they settle in dollars.${FX&&FX.r?` The market rate is ${FX.r}.`:''}`;
  return FX&&FX.d?`the latest market rate (${dayLbl(FX.d)}).`:'a typical rate. It switches to the latest market rate when you\'re online.'}
 
 // ===== Trip plan: day-by-day meals, shared "Just us" (party code) or "Whole group" (group code) =====
@@ -1366,7 +1370,7 @@ function render(){
   ${r.menus.length>1?`<div class="tabs" role="tablist">${r.menus.map((x,k)=>`<button data-m="${k}" aria-pressed="${k==st.m}">${esc(x.meal)}</button>`).join('')}</div>`:''}
   ${m.hours?`<p class="hh"><b>${esc(m.meal)}:</b> ${esc(m.hours)}${m.deal?' · '+esc(m.deal):''}</p>`:''}
   <p class="legend"><span><b class="lg add">+</b> adds to your tab</span><span><b class="lg">★</b> saves a favorite</span></p><div class="menubg mb-${cat(r)=='spa'?'spa':mkind(m.meal)}">${m.sections.map(s=>`<section class="sec"><h3>${esc(s.name)}</h3>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<div class="items">${s.items.map(i=>item(i)).join('')}</div></section>`).join('')}</div>
-  <p class="note fxn foot1">Dollar prices use ${st.rate} pesos per dollar (${fxMine()?'your own rate':'market rate'}). <button class="golink" data-dopen="#rate">Change</button></p>`;
+  <p class="note fxn foot1">Dollar prices use ${st.rate.toFixed(2)} pesos per dollar (${fxMine()?'your own rate':CHECK_RATE?'Vidanta check rate':'market rate'}). <button class="golink" data-dopen="#rate">Change</button></p>`;
 }
 const TEEC={Black:'#111',Blue:'#2563eb',White:'#fff',Gold:'#e0a400',Red:'#dc2626'};
 function renderGolf(r){const pb=DATA.findIndex(x=>x.key=='par-break'),ptz=DATA.findIndex(x=>x.key=='par-tee-zone'),course=r.key!='par-tee-zone';
@@ -1399,7 +1403,7 @@ document.addEventListener('click',e=>{const gp=$('#glpop');if(gp&&!gp.hidden&&!e
   if(b.id=='glx'){$('#glpop').hidden=true;return}
   if(b.dataset.shs){const r=DATA.find(x=>x.key==b.dataset.shs);share(r.name,`${r.name} at Vidanta Vallarta`,'s='+r.key);return}
   if(b.dataset.shd!=null){const x=FL[+b.dataset.shd];share(x.i.name,`${x.i.name} at ${DATA[x.k].name} (${fmt(x.i.price)} MXN)`,'d='+encodeURIComponent(x.id));return}
-  if(b.id=='fxreset'){store.set('ratemine',false);if(FX&&FX.r){st.rate=FX.r;save()}render();fxLoad(true);toast('Using the market rate');return}
+  if(b.id=='fxreset'){store.set('ratemine',false);if(fxBase()){st.rate=fxBase();save()}render();fxLoad(true);toast(CHECK_RATE?'Using the Vidanta check rate':'Using the market rate');return}
   if(b.id=='updgo'){updGo();return}
   if(b.id=='updx'){$('#upd').hidden=true;return}
   if(b.id=='tabclose'){closeTab();render();return}

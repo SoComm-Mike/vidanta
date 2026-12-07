@@ -60,6 +60,7 @@ R("Tickets are sold by Cirque du Soleil. Prices and times change, so check the t
 # --- demo mode: nothing syncs, group items live on this phone ---
 R("const DATA = /*DATA*/[];","const DEMO=true;\nconst DATA = /*DATA*/[];")
 R("const DBURL='https://vidanta-guide-default-rtdb.firebaseio.com';","const DBURL='';")
+R("const CHECK_RATE=18.30;","const CHECK_RATE=null;")
 R("const AUTO_GROUP='r95-bq7';","const AUTO_GROUP='';")
 R("function GH(){return!!(DBURL&&GR&&GR.code)}","function GH(){return DEMO||!!(DBURL&&GR&&GR.code)}\nif(DEMO)GR={code:'demo'};")
 R("function grOp(u){GOUT.push(","function grOp(u){if(DEMO){Object.entries(u).forEach(([p,x])=>setPath(GSV,p,x));store.set('grsv',GSV);planRefresh();return}GOUT.push(")
