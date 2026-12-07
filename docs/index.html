@@ -755,9 +755,9 @@ function asNum(x){return parseFloat(String(x).replace(/,/g,'').replace(/[^0-9.]/
 function asConv(){const v=asNum(AS&&AS.amt);if(!(v>0))return'';return AS.cur=='USD'?`≈ ${fmt(v*st.rate)} MXN`:`≈ ${usd(v)} USD`}
 function asRender(first){const el=$('#asin');if(!el||!AS)return;const m=AS.mode;
  let h=`<h2 id="ash">${m=='price'?'Change the price':m=='tip'?'Tip in your own amount':m=='credit'?'Are you starting with a credit?':'Add to your tab'}</h2>`;
- if(m=='credit')h+=`<p class="meta">Some stays come with resort credit, like a prepaid package or a promotion. Enter the full amount, including any bonus. Everything in trip spending comes off it, except tips.${SH()?' Shared with your trip.':''}</p>`;
+ if(m=='credit')h+=`<p class="meta">Some stays come with resort credit, like a prepaid package or a promotion. Enter the full amount, including any bonus. Everything in trip spending comes off it, tips included, since they're charged to your room.${SH()?' Shared with your trip.':''}</p>`;
  if(m=='price')h+=`<p class="meta">${esc(AS.n)}${AS.orig!=null?`. The menu price is ${one(AS.orig)}`:''}.</p>`;
- if(m=='tip')h+=`<p class="meta">For the tip you add to the check. Tips are not included at Vidanta restaurants and bars.</p>`;
+ if(m=='tip')h+=`<p class="meta">For the tip you add to the check. Tips are not included at Vidanta restaurants and bars, and they're charged to your room.</p>`;
  if(m=='charge'&&AS.v)h+=`<p class="meta">${esc(AS.v)}</p>`;
  if(AS.opts)h+=`<div class="asopts" role="group" aria-label="Pick one">${AS.opts.map(([n,inc,p],i)=>`<button data-aso="${i}" aria-pressed="${AS.oi===i}"><span><b>${esc(n)}</b><small>${esc(inc)}</small></span><span class="ap">${one(p)}<small>each</small></span></button>`).join('')}</div>`;
  if(m=='charge')h+=`<label class="jlbl first" for="asn">What is it?</label><div class="jrow"><input id="asn" maxlength="40" autocomplete="off" value="${esc(AS.n)}" placeholder="${esc(AS.ph||'Taxi, tour, gift shop')}"></div>`;
@@ -886,7 +886,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='76a305c69316';let updShown=false,updLast=0;
+const BUILD='6a7f7c1f4947';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1253,11 +1253,11 @@ function resortDate(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Amer
 function dayLbl(d){const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})}
 function closeTab(){if(TAB.items.length)stA('close');const sub=tabSub(),tip=tabTip(),xt=tabXtip();if(SH()){if(!TAB.items.length)return;const lk=nk();SEEN.add(lk);seenSave();syOp({['log/'+lk]:{who:SY.name||'',d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,xt,tot:sub+tip+xt,it:TAB.items.map(x=>({n:x.n,o:x.o||'',q:x.q,p:x.p,v:x.v}))}});TAB.items=[];TAB.ppl=1;TAB.xt=null;tabSave();toast('Saved to trip spending');return}LOG.push({d:resortDate(),t:fm(now().t),v:[...new Set(TAB.items.map(x=>x.v))].join(', '),n:tabCount(),sub,tip,xt,tot:sub+tip+xt,it:TAB.items.map(x=>({n:x.n,o:x.o,q:x.q,p:x.p,v:x.v}))});logSave();TAB.items=[];TAB.ppl=1;TAB.xt=null;tabSave();toast('Saved to trip spending')}
 function lbg(v){const r=DATA.find(x=>x.name==v);return r&&r.bg||''}
-// ===== Prepaid resort credit: everything in trip spending comes off it except additional tips (paid in cash) =====
+// ===== Prepaid resort credit: everything in trip spending comes off it, tips included (tips are charged to the room) =====
 function crGet(){return SH()?((SV&&SV.credit)||null):store.get('credit',null)}
 function crSet(x){if(SH())syOp({credit:x});else store.set('credit',x);render();try{drawerRender()}catch(e){}}
 function crTotal(c){return c.c=='USD'?c.a*st.rate:c.a}
-function crUsed(){return LOG.reduce((a,e)=>a+e.tot-(e.xt||0),0)}
+function crUsed(){return LOG.reduce((a,e)=>a+e.tot,0)}
 function crDaysLeft(){const t=Date.parse(resortDate()),s=Date.parse(TRIP[0]),e=Date.parse(TRIP[1]);if(t<s)return Math.round((e-s)/864e5);if(t>e)return 0;return Math.max(1,Math.round((e-t)/864e5))}
 function creditHTML(){const c=crGet();if(!c)return'';
  const tot=crTotal(c),used=crUsed(),left=tot-used,pct=Math.max(0,Math.min(100,tot?used/tot*100:0)),dl=crDaysLeft(),started=Date.parse(resortDate())>=Date.parse(TRIP[0]);
@@ -1268,7 +1268,7 @@ function creditHTML(){const c=crGet();if(!c)return'';
  return`<section class="sec credit"><div class="crh"><h3>Resort credit</h3><button class="tep" id="crset" aria-label="Edit resort credit">${c.c=='USD'?usd(tot):fmt(tot)} ${c.c} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>
  <div class="crbar${left<0?' over':''}" role="progressbar" aria-label="Credit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div>
  <div class="tl"><span>Used</span><span>${both(used)}</span></div><div class="tl big"><span>${left<0?'Over by':'Left'}</span><span>${both(Math.abs(left))}</span></div>
- <p class="note">${msg} Tips don't count against it.</p></section>`}
+ <p class="note">${msg} Tips you add in the app count too.</p></section>`}
 function logHTML(){if(!LOG.length)return'';const days={};LOG.forEach((e,ix)=>(days[e.d]=days[e.d]||[]).push([e,ix]));const all=LOG.reduce((a,e)=>a+e.tot,0);
  return`<section class="sec"><h3>Trip spending</h3><div class="tl big tripall"><span>Trip total</span><span>${both(all)}</span></div>${Object.keys(days).sort().reverse().map(d=>{const es=days[d];const dt=es.reduce((a,[e])=>a+e.tot,0);return`<div class="day"><div class="tl dayh"><span>${dayLbl(d)}</span><span>${both(dt)}</span></div>${es.map(([e,ix])=>`<div class="lrow${HL.has(e.key)?' new':''}${lbg(e.v)?' art':''}"${lbg(e.v)?` style="--lbg:url(&quot;${lbg(e.v)}&quot;)"`:''}><span class="lv"><b>${esc(e.v)}</b>${(()=>{const meta=`${e.who?esc(e.who)+' · ':''}${e.t} · ${e.n} item${e.n==1?'':'s'}${e.tip?' · incl. spa tip '+one(e.tip):''}${e.xt?' · incl. tip '+one(e.xt):''}`;if(!e.it||!e.it.length)return`<small>${meta}</small>`;const multi=new Set(e.it.map(x=>x.v)).size>1;return`<details class="lit"><summary><small>${meta}</small></summary><ul>${e.it.map(x=>`<li><span>${x.q>1?x.q+' × ':''}${esc(x.n)}${x.o?' <i>('+esc(x.o)+')</i>':''}${multi?`<em>${esc(x.v)}</em>`:''}</span><span>${one(x.p*x.q)}</span></li>`).join('')}${e.tip?`<li class="tipl"><span>Spa tip (15%)</span><span>${one(e.tip)}</span></li>`:''}${e.xt?`<li class="tipl"><span>Tip</span><span>${one(e.xt)}</span></li>`:''}</ul></details>`})()}</span><span class="lt">${one(e.tot)}<small>${other(e.tot)}</small></span><button class="ldel${st.ldel==ix?' conf':''}" data-ldel="${ix}" aria-label="Remove ${esc(e.v)} from trip spending">${st.ldel==ix?'Remove':'×'}</button></div>`).join('')}</div>`}).join('')}</section>`}
 
