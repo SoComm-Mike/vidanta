@@ -948,7 +948,8 @@ function stA(k){try{const x=stDay();x.a[k]=(x.a[k]||0)+1;stSave()}catch(e){}}
 function stV(k){try{const x=stDay();x.v[k]=(x.v[k]||0)+1;stSave()}catch(e){}}
 function stView(sig){if(!sig||sig===staLast)return;staLast=sig;if(sig.startsWith('v:'))stV(sig.slice(2));else stA(sig)}
 function stOpen(){try{const x=stDay();x.o++;if(syStandalone())x.sa++;if(!navigator.onLine)x.off++;x.b=BUILD;stSave();setTimeout(()=>stSend(false),4000)}catch(e){}}
-async function stSend(leaving){if(!DBURL||!DID)return;const sent=store.get('statsent',{});const days=Object.keys(STA).filter(d=>JSON.stringify(STA[d])!==sent[d]);if(!days.length)return;
+async function stSend(leaving){if(!DBURL||!DID)return;try{if(/^test$/i.test((myName()||'').trim()))Object.values(STA).forEach(d=>{if(!d.t){d.t=1;stSave()}})}catch(e){}
+ const sent=store.get('statsent',{});const days=Object.keys(STA).filter(d=>JSON.stringify(STA[d])!==sent[d]);if(!days.length)return;
  if(leaving){days.forEach(d=>{try{fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body:JSON.stringify(STA[d]),keepalive:true}).catch(()=>{})}catch(e){}});return}
  if(staBusy)return;staBusy=true;try{for(const d of days){const body=JSON.stringify(STA[d]);const r=await fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body});if(!r.ok)throw 0;sent[d]=body;store.set('statsent',sent)}}catch(e){}finally{staBusy=false}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){staHid=Date.now();stSend(true)}else if(staHid&&Date.now()-staHid>15*60e3){staLast='';stOpen()}});

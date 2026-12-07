@@ -886,7 +886,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='6a7f7c1f4947';let updShown=false,updLast=0;
+const BUILD='35a69e7cbf72';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -969,7 +969,8 @@ function stA(k){try{const x=stDay();x.a[k]=(x.a[k]||0)+1;stSave()}catch(e){}}
 function stV(k){try{const x=stDay();x.v[k]=(x.v[k]||0)+1;stSave()}catch(e){}}
 function stView(sig){if(!sig||sig===staLast)return;staLast=sig;if(sig.startsWith('v:'))stV(sig.slice(2));else stA(sig)}
 function stOpen(){try{const x=stDay();x.o++;if(syStandalone())x.sa++;if(!navigator.onLine)x.off++;x.b=BUILD;stSave();setTimeout(()=>stSend(false),4000)}catch(e){}}
-async function stSend(leaving){if(!DBURL||!DID)return;const sent=store.get('statsent',{});const days=Object.keys(STA).filter(d=>JSON.stringify(STA[d])!==sent[d]);if(!days.length)return;
+async function stSend(leaving){if(!DBURL||!DID)return;try{if(/^test$/i.test((myName()||'').trim()))Object.values(STA).forEach(d=>{if(!d.t){d.t=1;stSave()}})}catch(e){}
+ const sent=store.get('statsent',{});const days=Object.keys(STA).filter(d=>JSON.stringify(STA[d])!==sent[d]);if(!days.length)return;
  if(leaving){days.forEach(d=>{try{fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body:JSON.stringify(STA[d]),keepalive:true}).catch(()=>{})}catch(e){}});return}
  if(staBusy)return;staBusy=true;try{for(const d of days){const body=JSON.stringify(STA[d]);const r=await fetch(`${DBURL}/stats/${DID}/${d}.json`,{method:'PUT',body});if(!r.ok)throw 0;sent[d]=body;store.set('statsent',sent)}}catch(e){}finally{staBusy=false}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){staHid=Date.now();stSend(true)}else if(staHid&&Date.now()-staHid>15*60e3){staLast='';stOpen()}});
